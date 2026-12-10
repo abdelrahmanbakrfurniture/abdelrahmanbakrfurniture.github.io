@@ -33,9 +33,9 @@ const CONFIG = {
     whatsapp: "201111262632",          // دولي بدون + أو أصفار
     phone: "+201111262632",
     email: "info@abdelrahmanbakr.com",
-    instagram: "https://instagram.com/",
-    facebook: "https://facebook.com/",
-    tiktok: "https://tiktok.com/",
+    instagram: "https://www.instagram.com/a.bakr.furniture/",
+    facebook: "https://www.facebook.com/share/1A5MZWpJp7/",
+    tiktok: "",                       // ضيف لينك التيك توك هنا — فاضي = مش بيظهر
     maps_url: "https://maps.google.com/",
     address_ar: "القاهرة، مصر",
     address_en: "Cairo, Egypt",
@@ -448,7 +448,7 @@ const DATA = {"dict":{"ar":{"brand":"Abdelrahman Bakr Furniture","brandAr":"عب
       <div class="space-y-px lg:col-span-5">
         ${R(`<a href="${wa(c.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="flex items-center justify-between bg-burgundy p-7 text-ivory transition-colors hover:bg-maroon"><span class="flex items-center gap-4">${WA_ICON}<span class="font-display text-2xl">${esc(c.whatsapp)}</span></span><span dir="ltr" class="text-white">${esc(C.phone)}</span></a>`)}
         ${cards.map(([ic, label, val, href, ltr, cta], i) => R(`<span class="mt-1 w-5 text-center text-wood">${ic}</span><div><p class="label">${esc(label)}</p>${href ? `<a href="${esc(href)}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} class="text-lg text-charcoal hover:text-maroon"${ltr ? ' dir="ltr"' : ""}>${esc(val)}</a>` : `<p class="text-lg text-charcoal">${esc(val)}</p>`}${cta ? `<br><a href="${esc(href)}" target="_blank" rel="noopener" class="link-underline mt-2 !text-xs">${esc(cta)}</a>` : ""}</div>`, "flex items-start gap-4 border-b border-sand/80 py-6", i * 60)).join("")}
-        <div class="flex gap-6 pt-6 text-xs tracking-[0.2em] uppercase"><a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-maroon">Instagram</a><a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-maroon">Facebook</a><a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-maroon">TikTok</a></div>
+        <div class="flex gap-6 pt-6 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-maroon">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-maroon">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-maroon">TikTok</a>` : ""}</div>
       </div>
       ${R(`${eyebrow(c.quick, "mb-6")}<div class="mb-10 flex flex-wrap gap-2">${kinds.map((k) => `<a href="${go("contact?kind=" + k)}" data-noscroll class="chip${kind === k ? " chip-active" : ""}">${esc(c.kinds[k])}</a>`).join("")}</div>${leadForm({ compact: true, kind })}`, "lg:col-span-6 lg:col-start-7", 120)}
     </div></section>`;
@@ -497,7 +497,7 @@ const DATA = {"dict":{"ar":{"brand":"Abdelrahman Bakr Furniture","brandAr":"عب
             <li><a href="mailto:${esc(C.email)}" class="text-white/80 hover:text-ivory">${esc(C.email)}</a></li>
             <li class="text-white/80">${esc(L === "ar" ? C.address_ar : C.address_en)}</li><li class="text-white/60">${esc(L === "ar" ? C.hours_ar : C.hours_en)}</li>
           </ul>
-          <div class="mt-6 flex gap-5 text-xs tracking-[0.2em] uppercase"><a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-ivory">Instagram</a><a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-ivory">Facebook</a><a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-ivory">TikTok</a></div>
+          <div class="mt-6 flex gap-5 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-ivory">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-ivory">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-ivory">TikTok</a>` : ""}</div>
         </div>
       </div>
       <div class="border-t border-ivory/10"><div class="container-lux flex flex-col justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row"><span>${esc(x.footer.group)}</span><span>© ${new Date().getFullYear()} <bdi>Abdelrahman Bakr Furniture</bdi> — ${esc(x.footer.rights)}</span></div></div>
