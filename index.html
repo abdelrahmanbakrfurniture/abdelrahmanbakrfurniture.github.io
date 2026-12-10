@@ -245,6 +245,8 @@ const CONFIG = {
      الحقول: name (اسم العميل) · quote_ar / quote_en (الرأي) · rating (1-5) · location_ar / location_en
              video (رابط YouTube/Shorts أو ملف MP4 — فيديو رأي العميل) · photo (صورة الأثاث في بيته) · project (slug المشروع) */
   testimonials: [
+    { name: "رأي عميل", name_en: "Client review", rating: 0, quote_ar: "", quote_en: "",
+      video: "https://www.facebook.com/share/v/14wp1dCkZun/", photo: "", project: "" },
     // { name: "أ/ أحمد محمود", location_ar: "التجمع الخامس", location_en: "New Cairo", rating: 5,
     //   quote_ar: "...", quote_en: "...", video: "https://youtube.com/shorts/XXXX", photo: "", project: "sample-walnut-kitchen" },
   ],
@@ -313,13 +315,15 @@ const DATA = {"dict":{"ar":{"brand":"Abdelrahman Bakr Furniture","brandAr":"عب
   const ytEmbed = (u) => u.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/").replace("/shorts/", "/embed/");
   function testimonialCard(t, i) {
     const q = tr(t, "quote"), p = t.project ? PROJECTS.find((x) => x.slug === t.project) : null;
-    const vid = t.video ? (/youtube\.com|youtu\.be/.test(t.video)
+    const fb = t.video && /facebook\.com|fb\.watch/.test(t.video);
+    const vid = fb ? `<div class="relative mb-3 aspect-[9/16] max-h-[460px] overflow-hidden bg-black"><iframe class="absolute inset-0 h-full w-full" src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(t.video)}&show_text=false&width=560" title="${esc(rv().video)}" loading="lazy" style="border:none;overflow:hidden" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><a href="${esc(t.video)}" target="_blank" rel="noopener" class="link-underline mb-6 inline-block !text-xs">${L === "ar" ? "شاهد الفيديو على فيسبوك" : "Watch on Facebook"}</a>`
+      : t.video ? (/youtube\.com|youtu\.be/.test(t.video)
       ? `<div class="relative mb-6 aspect-[9/16] max-h-[460px] overflow-hidden bg-black"><iframe class="absolute inset-0 h-full w-full" src="${esc(ytEmbed(t.video))}" title="${esc(rv().video)}" loading="lazy" allowfullscreen></iframe></div>`
       : `<div class="relative mb-6 aspect-[9/16] max-h-[460px] overflow-hidden bg-black"><video class="absolute inset-0 h-full w-full object-cover" src="${esc(t.video)}" controls playsinline preload="metadata"></video></div>`) : "";
     const photo = !t.video && t.photo ? `<div class="img-zoom relative mb-6 aspect-[4/3] overflow-hidden">${media(t.photo, t.name)}</div>` : "";
     return R(`<div>${vid}${photo}${q ? `<p class="font-display text-xl leading-relaxed text-charcoal">${L === "ar" ? "«" : "“"}${esc(q)}${L === "ar" ? "»" : "”"}</p>` : ""}</div>
       <div class="mt-8 border-t border-sand pt-4 text-sm">
-        <div class="flex items-center justify-between gap-3"><span class="font-medium text-charcoal">${esc(t.name)}</span>${t.rating ? `<span class="text-maroon" aria-label="${t.rating}/5">${"★".repeat(t.rating)}</span>` : ""}</div>
+        <div class="flex items-center justify-between gap-3"><span class="font-medium text-charcoal">${esc(L === "en" && t.name_en ? t.name_en : t.name)}</span>${t.rating ? `<span class="text-maroon" aria-label="${t.rating}/5">${"★".repeat(t.rating)}</span>` : ""}</div>
         ${tr(t, "location") ? `<p class="mt-1 text-stone">${esc(tr(t, "location"))}</p>` : ""}
         ${p ? `<a href="${go("projects/" + p.slug)}" class="link-underline mt-3 !text-xs">${esc(rv().project)}: ${esc(tr(p, "title"))}</a>` : ""}
       </div>`, "flex flex-col justify-between border border-sand/80 bg-ivory p-6 sm:p-8", (i % 3) * 80);
