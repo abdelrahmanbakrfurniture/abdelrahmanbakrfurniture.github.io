@@ -47,6 +47,7 @@ public class MainActivity extends Activity {
     private static final String P_IP = "tv_ip";
     private static final String P_KEY = "client_key";
     private static final String P_CHANNELS = "channels_json";
+    private static final String P_LAST_GOOD = "last_good_ip";
     private static final int REQ_AUDIO = 11;
 
     private static final int COLOR_DARK = 0xFF0B1F3A;
@@ -60,8 +61,19 @@ public class MainActivity extends Activity {
     private SpeechRecognizer speech;
     private boolean listening = false;
     private boolean pairingRetry = false;
+    private int lastPort = 3000;
+    private boolean lastSecure = false;
+    private final List<String> candidates = new ArrayList<String>();
+    private boolean discoveryDone = false;
+    private boolean waitingForDiscovery = false;
+    private String currentHost = "";
 
-    private TextView statusText;
+    private TextView statusChip;
+    private TextView infoText;
+    private TextView micHint;
+    private android.animation.Animator micPulse;
+    private final java.util.Map<String, android.graphics.Bitmap> iconCache =
+            new java.util.HashMap<String, android.graphics.Bitmap>();
     private TextView heardText;
     private TextView resultText;
     private TextView volumeText;
@@ -90,8 +102,24 @@ public class MainActivity extends Activity {
         buildUi();
         tv.setListener(new SsapClient.Listener() {
             @Override
-            public void onConnected() {
-                setStatus("متصل بالشاشة", COLOR_OK);
+            public void onAttempt(String host, int port, boolean secure, int attemptNumber) {
+                setStatus("بجرب " + host + ":" + port + (secure ? " (اتصال آمن)" : "")
+                        + " - محاولة " + attemptNumber, COLOR_WARN);
+            }
+
+            @Override
+            public void onPairingPrompt() {
+                setStatus("ظهرت رسالة على الشاشة - وافق عليها بزرار الريموت", COLOR_WARN);
+            }
+
+            @Override
+            public void onConnected(int port, boolean secure) {
+                lastPort = port;
+                lastSecure = secure;
+                if (currentHost != null && currentHost.length() > 0) {
+                    prefs.edit().putString(P_LAST_GOOD, currentHost).apply();
+                }
+                setStatus("متصل بالشاشة - بورت " + port + (secure ? " (آمن)" : ""), COLOR_OK);
                 result("تم الاتصال. جرب تقول: شغل يوتيوب");
                 refreshInfo();
                 refreshApps();
@@ -106,37 +134,68 @@ public class MainActivity extends Activity {
             @Override
             public void onDisconnected(String reason) {
                 setStatus("مش متصل: " + reason, COLOR_ERR);
+                if (reason != null && reason.contains("رفضت المفتاح المحفوظ") && !pairingRetry) {
+                    prefs.edit().remove(P_KEY).apply();
+                    setStatus("المفتاح القديم مش مقبول، باقترن من جديد - وافق على الرسالة على الشاشة",
+                            COLOR_WARN);
+                    connect(true);
+                }
             }
 
             @Override
-            public void onPairingError(String error) {
-                if (!pairingRetry) {
-                    prefs.edit().remove(P_KEY).apply();
-                    setStatus("المفتاح القديم مش مقبول، بجرب اقترن من جديد", COLOR_WARN);
-                    connect(true);
-                } else {
-                    setStatus("الشاشة رفضت الاقتران: " + error, COLOR_ERR);
+            public void onFailed(String summary, int lastFailCode, String lastDetail) {
+                if (!discoveryDone) {
+                    waitingForDiscovery = true;
+                    setStatus("مش قدرت أتصل: " + summary + " - بدور على الشاشة...", COLOR_WARN);
+                    return;
                 }
+                if (!candidates.isEmpty()) {
+                    tryNextCandidate();
+                    return;
+                }
+                setStatus("فشل الاتصال: " + summary, COLOR_ERR);
+                result("مفيش شاشة استجابت. اتأكد إن الموبايل والتلفزيون على نفس الواي فاي، "
+                        + "وشغّل LG Connect Apps (أو Mobile TV On) من إعدادات الشاشة.");
             }
         });
 
-        String savedIp = prefs.getString(P_IP, "");
-        if (savedIp != null && savedIp.length() > 0) {
-            ipEdit.setText(savedIp);
-            statusText.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    connect(false);
-                }
-            }, 500);
-        }
         renderChannels();
+        ui.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                autoConnect();
+            }
+        }, 400);
     }
 
     // ---------------------------------------------------------------- UI
 
+    /** Colours taken from his own site: deep burgundy, cream, mauve accent. */
+    private static final int BURGUNDY = 0xFF6B1E2E;
+    private static final int DEEP = 0xFF4E1521;
+    private static final int DARKEST = 0xFF2A0A12;
+    private static final int CREAM = 0xFFF6F2EB;
+    private static final int CARD_WHITE = 0xFFFFFFFF;
+    private static final int BORDER = 0xFFE6DCDE;
+    private static final int MAUVE = 0xFFC9B2B7;
+    private static final int CHARCOAL = 0xFF2B2925;
+    private static final int GREEN = 0xFF2E6B3F;
+
     private int dp(float v) {
         return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
+    private android.graphics.drawable.GradientDrawable rounded(int fill, int strokeWidthDp,
+                                                              int strokeColor, float radiusDp) {
+        android.graphics.drawable.GradientDrawable g =
+                new android.graphics.drawable.GradientDrawable();
+        g.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
+        g.setColor(fill);
+        g.setCornerRadius(dp(radiusDp));
+        if (strokeWidthDp > 0) {
+            g.setStroke(dp(strokeWidthDp), strokeColor);
+        }
+        return g;
     }
 
     private TextView label(String text, int sp, int color, boolean bold) {
@@ -151,12 +210,20 @@ public class MainActivity extends Activity {
         return t;
     }
 
-    private Button button(String text, final Runnable action) {
+    private Button primaryButton(String text, int iconRes, final Runnable action) {
         Button b = new Button(this);
         b.setText(text);
         b.setAllCaps(false);
-        b.setTextSize(16);
-        b.setPadding(dp(6), dp(10), dp(6), dp(10));
+        b.setTextSize(15);
+        b.setTextColor(CREAM);
+        b.setBackground(rounded(BURGUNDY, 0, 0, 14f));
+        b.setPadding(dp(10), dp(12), dp(10), dp(12));
+        b.setMinHeight(dp(48));
+        b.setStateListAnimator(null);
+        if (iconRes != 0) {
+            b.setCompoundDrawablesWithIntrinsicBounds(iconRes, 0, 0, 0);
+            b.setCompoundDrawablePadding(dp(8));
+        }
         b.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -166,21 +233,43 @@ public class MainActivity extends Activity {
         return b;
     }
 
+    private Button outlineButton(String text, int iconRes, final Runnable action) {
+        Button b = new Button(this);
+        b.setText(text);
+        b.setAllCaps(false);
+        b.setTextSize(15);
+        b.setTextColor(BURGUNDY);
+        b.setBackground(rounded(0x00000000, 2, BURGUNDY, 14f));
+        b.setPadding(dp(10), dp(12), dp(10), dp(12));
+        b.setMinHeight(dp(48));
+        b.setStateListAnimator(null);
+        if (iconRes != 0) {
+            b.setCompoundDrawablesWithIntrinsicBounds(iconRes, 0, 0, 0);
+            b.setCompoundDrawablePadding(dp(8));
+        }
+        b.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                action.run();
+            }
+        });
+        return b;
+    }
+
+    private Button button(String text, final Runnable action) {
+        return outlineButton(text, 0, action);
+    }
+
     private EditText field(String hint, int inputType) {
         EditText e = new EditText(this);
         e.setHint(hint);
         e.setInputType(inputType);
-        e.setTextSize(16);
+        e.setTextSize(15);
+        e.setTextColor(CHARCOAL);
+        e.setHintTextColor(MAUVE);
+        e.setBackground(rounded(CARD_WHITE, 1, BORDER, 12f));
+        e.setPadding(dp(14), dp(12), dp(14), dp(12));
         return e;
-    }
-
-    private void section(LinearLayout root, String title) {
-        TextView t = label(title, 17, COLOR_DARK, true);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(18);
-        lp.bottomMargin = dp(6);
-        root.addView(t, lp);
     }
 
     private LinearLayout row(LinearLayout root) {
@@ -188,7 +277,7 @@ public class MainActivity extends Activity {
         r.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(4);
+        lp.topMargin = dp(8);
         root.addView(r, lp);
         return r;
     }
@@ -196,12 +285,16 @@ public class MainActivity extends Activity {
     private void addWeighted(LinearLayout parent, View child, float weight) {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, weight);
-        lp.setMargins(dp(3), 0, dp(3), 0);
+        lp.setMargins(dp(4), 0, dp(4), 0);
         parent.addView(child, lp);
     }
 
     private void gridAdd(LinearLayout grid, View v) {
-        if (gridRow == null || gridRowCount >= 2) {
+        gridAdd(grid, v, 2);
+    }
+
+    private void gridAdd(LinearLayout grid, View v, int perRow) {
+        if (gridRow == null || gridRowCount >= perRow) {
             gridRow = new LinearLayout(this);
             gridRow.setOrientation(LinearLayout.HORIZONTAL);
             grid.addView(gridRow, new LinearLayout.LayoutParams(
@@ -212,195 +305,432 @@ public class MainActivity extends Activity {
         gridRowCount++;
     }
 
+    /** A white card with a burgundy icon + heading, the way the site lays sections out. */
+    private LinearLayout card(LinearLayout root, String title, int iconRes) {
+        LinearLayout cardBox = new LinearLayout(this);
+        cardBox.setOrientation(LinearLayout.VERTICAL);
+        cardBox.setBackground(rounded(CARD_WHITE, 1, BORDER, 18f));
+        cardBox.setPadding(dp(16), dp(14), dp(16), dp(16));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = dp(14);
+        root.addView(cardBox, lp);
+
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        if (iconRes != 0) {
+            android.widget.ImageView icon = new android.widget.ImageView(this);
+            icon.setImageResource(iconRes);
+            icon.setColorFilter(BURGUNDY);
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(dp(22), dp(22));
+            ip.leftMargin = dp(0);
+            ip.rightMargin = dp(8);
+            head.addView(icon, ip);
+        }
+        TextView t = label(title, 17, BURGUNDY, true);
+        head.addView(t);
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hlp.bottomMargin = dp(6);
+        cardBox.addView(head, hlp);
+        return cardBox;
+    }
+
     private void buildUi() {
         ScrollView scroll = new ScrollView(this);
+        scroll.setBackgroundColor(CREAM);
+        scroll.setFillViewport(true);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        root.setPadding(dp(14), dp(14), dp(14), dp(28));
+        root.setPadding(dp(14), dp(0), dp(14), dp(28));
         scroll.addView(root, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         setContentView(scroll);
 
-        TextView title = label(getString(R.string.app_name), 24, COLOR_DARK, true);
-        root.addView(title);
-        statusText = label("مش متصل", 15, COLOR_ERR, false);
-        root.addView(statusText);
+        // ---- header bar
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        header.setBackgroundColor(DEEP);
+        header.setPadding(dp(18), dp(18), dp(18), dp(18));
+        LinearLayout.LayoutParams headerLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        headerLp.leftMargin = dp(-14);
+        headerLp.rightMargin = dp(-14);
+        root.addView(header, headerLp);
 
-        section(root, "١) الشاشة");
-        LinearLayout ipRow = row(root);
-        ipEdit = field("IP الشاشة مثال: 192.168.1.20", InputType.TYPE_CLASS_PHONE);
+        LinearLayout titleBox = new LinearLayout(this);
+        titleBox.setOrientation(LinearLayout.VERTICAL);
+        TextView title = label(getString(R.string.app_name), 23, CREAM, true);
+        titleBox.addView(title);
+        TextView sub = label("شاشة LG على نفس الواي فاي", 12, MAUVE, false);
+        titleBox.addView(sub);
+        header.addView(titleBox, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        statusChip = label("غير متصل", 13, CREAM, true);
+        statusChip.setGravity(android.view.Gravity.CENTER);
+        statusChip.setPadding(dp(14), dp(7), dp(14), dp(7));
+        statusChip.setBackground(rounded(BURGUNDY, 1, MAUVE, 20f));
+        header.addView(statusChip);
+
+        infoText = label("", 12, CHARCOAL, false);
+        infoText.setPadding(dp(4), dp(10), dp(4), dp(2));
+        root.addView(infoText);
+
+        // ---- TV card
+        LinearLayout tvCard = card(root, "الشاشة", R.drawable.ic_tv);
+        LinearLayout ipRow = new LinearLayout(this);
+        ipRow.setOrientation(LinearLayout.HORIZONTAL);
+        ipRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        ipEdit = field("IP الشاشة (اختياري)", InputType.TYPE_CLASS_PHONE);
         addWeighted(ipRow, ipEdit, 1f);
-        addWeighted(ipRow, button("اتصال", new Runnable() {
+        addWeighted(ipRow, primaryButton("اتصال", 0, new Runnable() {
             @Override
             public void run() {
                 connect(false);
             }
-        }), 0.45f);
-        LinearLayout scanRow = row(root);
-        addWeighted(scanRow, button("ابحث عن الشاشة في الشبكة", new Runnable() {
+        }), 0.5f);
+        tvCard.addView(ipRow, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        LinearLayout findRow = new LinearLayout(this);
+        findRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams findLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        findLp.topMargin = dp(8);
+        findRow.addView(primaryButton("دوّر على الشاشة تاني", R.drawable.ic_refresh, new Runnable() {
             @Override
             public void run() {
                 scanNetwork();
             }
-        }), 1f);
+        }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        tvCard.addView(findRow, findLp);
 
-        section(root, "٢) الأوامر بالصوت");
-        micButton = button("🎤 اضغط واتكلم", new Runnable() {
+        // ---- voice card
+        LinearLayout voiceCard = card(root, "الأوامر بالصوت", R.drawable.ic_mic);
+        LinearLayout micWrap = new LinearLayout(this);
+        micWrap.setOrientation(LinearLayout.HORIZONTAL);
+        micWrap.setGravity(android.view.Gravity.CENTER);
+        micButton = new Button(this);
+        micButton.setBackground(rounded(BURGUNDY, 3, DEEP, 60f));
+        micButton.setPadding(0, 0, 0, 0);
+        micButton.setStateListAnimator(null);
+        LinearLayout.LayoutParams micLp = new LinearLayout.LayoutParams(dp(112), dp(112));
+        micLp.topMargin = dp(6);
+        micLp.bottomMargin = dp(10);
+        micButton.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void run() {
+            public void onClick(View v) {
                 startListening();
             }
         });
-        micButton.setTextSize(20);
-        LinearLayout.LayoutParams micLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(84));
-        micLp.topMargin = dp(6);
-        root.addView(micButton, micLp);
+        micButton.setGravity(android.view.Gravity.CENTER);
+        android.graphics.drawable.Drawable micIcon =
+                getResources().getDrawable(R.drawable.ic_mic, getTheme());
+        micIcon.setBounds(0, 0, dp(44), dp(44));
+        micButton.setCompoundDrawables(null, micIcon, null, null);
+        micWrap.addView(micButton, micLp);
+        voiceCard.addView(micWrap);
 
-        heardText = label("", 16, COLOR_MUTED, false);
-        LinearLayout.LayoutParams heardLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        heardLp.topMargin = dp(8);
-        root.addView(heardText, heardLp);
-        resultText = label("", 16, COLOR_DARK, true);
-        root.addView(resultText);
+        micHint = label("دوس واتكلم: شغل يوتيوب، قناة ٥، وطي الصوت", 13, CHARCOAL, false);
+        micHint.setGravity(android.view.Gravity.CENTER);
+        voiceCard.addView(micHint);
 
-        LinearLayout cmdRow = row(root);
-        cmdEdit = field("أو اكتب الأمر: شغل يوتيوب / قناة ٥ / وطي الصوت",
-                InputType.TYPE_CLASS_TEXT);
+        heardText = label("", 14, BURGUNDY, false);
+        heardText.setGravity(android.view.Gravity.CENTER);
+        heardText.setPadding(0, dp(6), 0, 0);
+        voiceCard.addView(heardText);
+        resultText = label("", 14, CHARCOAL, true);
+        resultText.setGravity(android.view.Gravity.CENTER);
+        resultText.setPadding(0, dp(4), 0, dp(4));
+        voiceCard.addView(resultText);
+
+        LinearLayout cmdRow = new LinearLayout(this);
+        cmdRow.setOrientation(LinearLayout.HORIZONTAL);
+        cmdRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        cmdEdit = field("أو اكتب الأمر هنا", InputType.TYPE_CLASS_TEXT);
         addWeighted(cmdRow, cmdEdit, 1f);
-        addWeighted(cmdRow, button("نفّذ", new Runnable() {
+        addWeighted(cmdRow, primaryButton("نفّذ", 0, new Runnable() {
             @Override
             public void run() {
                 String t = cmdEdit.getText().toString();
                 heardText.setText(t);
                 execute(VoiceCommands.parse(t));
             }
-        }), 0.4f);
+        }), 0.45f);
+        LinearLayout.LayoutParams cmdLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cmdLp.topMargin = dp(8);
+        voiceCard.addView(cmdRow, cmdLp);
 
-        section(root, "٣) التحكم");
-        LinearLayout volRow = row(root);
-        addWeighted(volRow, button("🔊 صوت أعلى", new Runnable() {
+        // ---- control card
+        LinearLayout controlCard = card(root, "التحكم", R.drawable.ic_vol_up);
+        LinearLayout volRow = new LinearLayout(this);
+        volRow.setOrientation(LinearLayout.HORIZONTAL);
+        addWeighted(volRow, primaryButton("أعلى", R.drawable.ic_vol_up, new Runnable() {
             @Override
             public void run() {
                 volumeUp();
             }
         }), 1f);
-        addWeighted(volRow, button("🔉 صوت أوطى", new Runnable() {
+        addWeighted(volRow, primaryButton("أوطى", R.drawable.ic_vol_down, new Runnable() {
             @Override
             public void run() {
                 volumeDown();
             }
         }), 1f);
-        addWeighted(volRow, button("🔇 كتم", new Runnable() {
+        addWeighted(volRow, outlineButton("كتم", R.drawable.ic_mute, new Runnable() {
             @Override
             public void run() {
                 toggleMute();
             }
         }), 0.8f);
+        controlCard.addView(volRow);
 
-        volumeText = label("", 14, COLOR_MUTED, false);
-        root.addView(volumeText);
+        volumeText = label("", 13, CHARCOAL, false);
+        volumeText.setPadding(dp(4), dp(8), dp(4), 0);
+        controlCard.addView(volumeText);
 
-        LinearLayout chRow = row(root);
-        addWeighted(chRow, button("قناة +", new Runnable() {
+        channelEdit = field("القناة", InputType.TYPE_CLASS_NUMBER);
+        channelEdit.setTextSize(20);
+        channelEdit.setGravity(android.view.Gravity.CENTER);
+        LinearLayout.LayoutParams chLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        chLp.topMargin = dp(12);
+        controlCard.addView(channelEdit, chLp);
+
+        LinearLayout pad = new LinearLayout(this);
+        pad.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams padLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        padLp.topMargin = dp(6);
+        controlCard.addView(pad, padLp);
+        String[][] keys = {{"1", "2", "3"}, {"4", "5", "6"}, {"7", "8", "9"}, {"C", "0", "روح"}};
+        for (int r = 0; r < keys.length; r++) {
+            LinearLayout padRow = new LinearLayout(this);
+            padRow.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout.LayoutParams prLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            prLp.topMargin = dp(6);
+            pad.addView(padRow, prLp);
+            for (int c = 0; c < keys[r].length; c++) {
+                final String key = keys[r][c];
+                Button k = new Button(this);
+                k.setText(key);
+                k.setTextSize(19);
+                k.setAllCaps(false);
+                k.setStateListAnimator(null);
+                k.setMinHeight(dp(52));
+                if ("روح".equals(key)) {
+                    k.setTextColor(CREAM);
+                    k.setBackground(rounded(BURGUNDY, 0, 0, 14f));
+                } else {
+                    k.setTextColor(BURGUNDY);
+                    k.setBackground(rounded(CREAM, 1, BORDER, 14f));
+                }
+                k.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        onKeypad(key);
+                    }
+                });
+                addWeighted(padRow, k, 1f);
+            }
+        }
+
+        LinearLayout chStepRow = new LinearLayout(this);
+        chStepRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams csLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        csLp.topMargin = dp(10);
+        addWeighted(chStepRow, outlineButton("قناة +", 0, new Runnable() {
             @Override
             public void run() {
                 channelStep(true);
             }
-        }), 0.8f);
-        addWeighted(chRow, button("قناة -", new Runnable() {
+        }), 1f);
+        addWeighted(chStepRow, outlineButton("قناة -", 0, new Runnable() {
             @Override
             public void run() {
                 channelStep(false);
             }
-        }), 0.8f);
-        channelEdit = field("رقم القناة", InputType.TYPE_CLASS_NUMBER);
-        addWeighted(chRow, channelEdit, 1f);
-        addWeighted(chRow, button("روح", new Runnable() {
-            @Override
-            public void run() {
-                String s = channelEdit.getText().toString().trim();
-                if (s.length() == 0) {
-                    result("اكتب رقم القناة");
-                    return;
-                }
-                try {
-                    setChannel(Integer.parseInt(s));
-                } catch (NumberFormatException e) {
-                    result("رقم القناة مش صح");
-                }
-            }
-        }), 0.5f);
+        }), 1f);
+        controlCard.addView(chStepRow, csLp);
 
-        LinearLayout powerRow = row(root);
-        Button power = button("⏻ إطفاء الشاشة", new Runnable() {
+        LinearLayout powerRow = new LinearLayout(this);
+        powerRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams pwLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        pwLp.topMargin = dp(10);
+        powerRow.addView(outlineButton("إطفاء الشاشة", R.drawable.ic_power, new Runnable() {
             @Override
             public void run() {
                 powerOff();
             }
-        });
-        power.setTextColor(COLOR_ERR);
-        addWeighted(powerRow, power, 1f);
+        }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        controlCard.addView(powerRow, pwLp);
 
-        section(root, "٤) المدخلات");
+        // ---- inputs
+        LinearLayout inputCard = card(root, "المدخلات", R.drawable.ic_input);
         inputsGrid = new LinearLayout(this);
         inputsGrid.setOrientation(LinearLayout.VERTICAL);
-        root.addView(inputsGrid);
-        LinearLayout inRow = row(root);
-        addWeighted(inRow, button("تحديث المدخلات", new Runnable() {
+        inputCard.addView(inputsGrid);
+        inputCard.addView(outlineButton("تحديث المدخلات", R.drawable.ic_refresh, new Runnable() {
             @Override
             public void run() {
                 refreshInputs();
             }
-        }), 1f);
+        }));
 
-        section(root, "٥) التطبيقات");
+        // ---- apps
+        LinearLayout appsCard = card(root, "التطبيقات", R.drawable.ic_apps);
         appsGrid = new LinearLayout(this);
         appsGrid.setOrientation(LinearLayout.VERTICAL);
-        root.addView(appsGrid);
-        LinearLayout appRow = row(root);
-        addWeighted(appRow, button("تحديث قائمة التطبيقات", new Runnable() {
+        appsCard.addView(appsGrid);
+        appsCard.addView(outlineButton("تحديث التطبيقات", R.drawable.ic_refresh, new Runnable() {
             @Override
             public void run() {
                 refreshApps();
             }
-        }), 1f);
+        }));
 
-        section(root, "٦) أسماء القنوات");
-        root.addView(label("أضف اسم القناة زي ما بتقولها ورقمها، وبعد كده قول: شغل نايل دراما",
-                13, COLOR_MUTED, false));
+        // ---- channel names
+        LinearLayout namesCard = card(root, "أسماء القنوات", R.drawable.ic_apps);
+        namesCard.addView(label("اكتب اسم القناة زي ما بتقولها ورقمها، وبعد كده قول: شغل نايل دراما",
+                12, CHARCOAL, false));
         channelsBox = new LinearLayout(this);
         channelsBox.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams boxLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         boxLp.topMargin = dp(6);
-        root.addView(channelsBox, boxLp);
+        namesCard.addView(channelsBox, boxLp);
 
-        LinearLayout addRow = row(root);
+        LinearLayout addRow = new LinearLayout(this);
+        addRow.setOrientation(LinearLayout.HORIZONTAL);
+        addRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
         nameEdit = field("اسم القناة", InputType.TYPE_CLASS_TEXT);
         addWeighted(addRow, nameEdit, 1f);
         numberEdit = field("الرقم", InputType.TYPE_CLASS_NUMBER);
-        addWeighted(addRow, numberEdit, 0.6f);
-        addWeighted(addRow, button("إضافة", new Runnable() {
+        addWeighted(addRow, numberEdit, 0.55f);
+        addWeighted(addRow, primaryButton("إضافة", 0, new Runnable() {
             @Override
             public void run() {
                 addChannelFromFields();
             }
-        }), 0.6f);
+        }), 0.55f);
+        LinearLayout.LayoutParams addLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        addLp.topMargin = dp(8);
+        namesCard.addView(addRow, addLp);
 
-        section(root, "٧) الاقتران");
-        root.addView(label("أول مرة بس: لما تدوس اتصال هتظهر رسالة على الشاشة تسأل هل تسمح بالاتصال، "
-                + "وافق بزرار الريموت. بعد كده التطبيق بيحفظ المفتاح وبيتصل لوحده.",
-                13, COLOR_MUTED, false));
+        TextView foot = label("أول مرة بس: وافق على الرسالة اللي تظهر على الشاشة بزرار الريموت. "
+                + "بعد كده التطبيق بيتصل لوحده.", 12, CHARCOAL, false);
+        foot.setGravity(android.view.Gravity.CENTER);
+        foot.setPadding(dp(8), dp(4), dp(8), dp(10));
+        root.addView(foot);
+    }
+
+    private void setMicListening(boolean on) {
+        if (micButton == null) {
+            return;
+        }
+        if (on) {
+            micButton.setBackground(rounded(MAUVE, 3, BURGUNDY, 60f));
+            if (micHint != null) {
+                micHint.setText("بسمعك... اتكلم");
+                micHint.setTextColor(BURGUNDY);
+            }
+            startPulse();
+        } else {
+            micButton.setBackground(rounded(BURGUNDY, 3, DEEP, 60f));
+            if (micHint != null) {
+                micHint.setText("دوس واتكلم: شغل يوتيوب، قناة ٥، وطي الصوت");
+                micHint.setTextColor(CHARCOAL);
+            }
+            stopPulse();
+        }
+    }
+
+    private void onKeypad(String key) {
+        String cur = channelEdit.getText().toString();
+        if ("C".equals(key)) {
+            channelEdit.setText("");
+            return;
+        }
+        if ("روح".equals(key)) {
+            if (cur.length() == 0) {
+                result("اكتب رقم القناة الأول");
+                return;
+            }
+            try {
+                setChannel(Integer.parseInt(cur));
+            } catch (NumberFormatException e) {
+                result("رقم القناة مش صح");
+            }
+            return;
+        }
+        if (cur.length() >= 4) {
+            return;
+        }
+        channelEdit.setText(cur + key);
+        channelEdit.setSelection(channelEdit.getText().length());
+    }
+
+    private void startPulse() {
+        if (micButton == null) {
+            return;
+        }
+        stopPulse();
+        android.animation.ObjectAnimator sx = android.animation.ObjectAnimator
+                .ofFloat(micButton, "scaleX", 1f, 1.1f);
+        android.animation.ObjectAnimator sy = android.animation.ObjectAnimator
+                .ofFloat(micButton, "scaleY", 1f, 1.1f);
+        android.animation.AnimatorSet set = new android.animation.AnimatorSet();
+        set.playTogether(sx, sy);
+        set.setDuration(650);
+        set.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
+        sx.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+        sx.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+        sy.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+        sy.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+        micPulse = set;
+        set.start();
+    }
+
+    private void stopPulse() {
+        if (micPulse != null) {
+            micPulse.cancel();
+            micPulse = null;
+        }
+        if (micButton != null) {
+            micButton.setScaleX(1f);
+            micButton.setScaleY(1f);
+        }
     }
 
     // ---------------------------------------------------------------- status helpers
 
     private void setStatus(String text, int color) {
-        statusText.setText(text);
-        statusText.setTextColor(color);
+        if (infoText != null) {
+            infoText.setText(text);
+        }
+        if (statusChip == null) {
+            return;
+        }
+        statusChip.setTextColor(CREAM);
+        if (color == COLOR_OK) {
+            statusChip.setText("متصل");
+            statusChip.setBackground(rounded(GREEN, 0, 0, 20f));
+        } else if (color == COLOR_WARN) {
+            statusChip.setText("بيحاول");
+            statusChip.setBackground(rounded(BURGUNDY, 1, MAUVE, 20f));
+        } else {
+            statusChip.setText("غير متصل");
+            statusChip.setBackground(rounded(DARKEST, 1, MAUVE, 20f));
+        }
     }
 
     private void result(String text) {
@@ -414,15 +744,80 @@ public class MainActivity extends Activity {
     // ---------------------------------------------------------------- connection
 
     private void connect(final boolean retry) {
-        final String ip = ipEdit.getText().toString().trim();
-        if (ip.length() == 0) {
+        connectTo(ipEdit.getText().toString().trim(), retry);
+    }
+
+    private void connectTo(final String ip, final boolean retry) {
+        if (ip == null || ip.length() == 0) {
             toast("اكتب IP الشاشة الأول");
             return;
         }
         pairingRetry = retry;
+        currentHost = ip;
         prefs.edit().putString(P_IP, ip).apply();
-        setStatus("بجرب أتصل بـ " + ip + " ... لو ظهرت رسالة على الشاشة وافق عليها", COLOR_WARN);
+        setStatus("بجرب أتصل بـ " + ip + " ...", COLOR_WARN);
         tv.connect(ip, prefs.getString(P_KEY, null));
+    }
+
+    /** No typing: remember the last TV that worked, and find one with SSDP. */
+    private void autoConnect() {
+        String last = prefs.getString(P_LAST_GOOD, "");
+        if (last == null || last.length() == 0) {
+            last = "";
+        }
+        if (last.length() > 0) {
+            ipEdit.setText(last);
+            setStatus("بجرب الشاشة المحفوظة " + last + " ...", COLOR_WARN);
+            connectTo(last, false);
+        } else {
+            setStatus("بدور على الشاشة على الشبكة ...", COLOR_WARN);
+        }
+        startDiscovery(last);
+    }
+
+    private void startDiscovery(final String skipIp) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final List<String> found = SsdpDiscovery.discover(4500);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        discoveryDone = true;
+                        candidates.clear();
+                        for (int i = 0; i < found.size(); i++) {
+                            if (skipIp == null || !skipIp.equals(found.get(i))) {
+                                candidates.add(found.get(i));
+                            }
+                        }
+                        if (!found.isEmpty()) {
+                            setStatus("لقيت الشاشة على " + found.get(0), COLOR_WARN);
+                        }
+                        if (waitingForDiscovery || skipIp == null || skipIp.length() == 0) {
+                            tryNextCandidate();
+                        }
+                    }
+                });
+            }
+        }, "lg-ssdp").start();
+    }
+
+    private void tryNextCandidate() {
+        if (tv.isConnected()) {
+            return;
+        }
+        if (candidates.isEmpty()) {
+            noTvFound();
+            return;
+        }
+        String ip = candidates.remove(0);
+        ipEdit.setText(ip);
+        setStatus("بجرب " + ip + " ...", COLOR_WARN);
+        connectTo(ip, false);
+    }
+
+    private void noTvFound() {
+        setStatus("مفيش شاشة على الشبكة، اتأكد إن الموبايل والتلفزيون على نفس الواي فاي", COLOR_ERR);
     }
 
     private void refreshInfo() {
@@ -432,7 +827,8 @@ public class MainActivity extends Activity {
                 if (ok && payload != null) {
                     String model = payload.optString("modelName", "");
                     if (model.length() > 0) {
-                        setStatus("متصل بـ " + model, COLOR_OK);
+                        setStatus("متصل بـ " + model + " - بورت " + lastPort
+                                + (lastSecure ? " (آمن)" : ""), COLOR_OK);
                     }
                 }
             }
@@ -469,7 +865,11 @@ public class MainActivity extends Activity {
                         if (id.length() == 0 || name.length() == 0) {
                             continue;
                         }
-                        apps.add(new String[]{id, name});
+                        String icon = app.optString("icon", "");
+                        if (icon.length() == 0) {
+                            icon = app.optString("largeIcon", "");
+                        }
+                        apps.add(new String[]{id, name, icon});
                     }
                 }
                 Collections.sort(apps, new Comparator<String[]>() {
@@ -491,16 +891,75 @@ public class MainActivity extends Activity {
         for (int i = 0; i < apps.size(); i++) {
             final String id = apps.get(i)[0];
             String name = apps.get(i)[1];
-            gridAdd(appsGrid, button(name, new Runnable() {
+            String iconUrl = apps.get(i).length > 2 ? apps.get(i)[2] : "";
+
+            LinearLayout tile = new LinearLayout(this);
+            tile.setOrientation(LinearLayout.VERTICAL);
+            tile.setGravity(android.view.Gravity.CENTER);
+            tile.setPadding(dp(6), dp(10), dp(6), dp(10));
+            tile.setBackground(rounded(CREAM, 1, BORDER, 14f));
+            tile.setOnClickListener(new View.OnClickListener() {
                 @Override
-                public void run() {
+                public void onClick(View v) {
                     launchApp(id, null);
                 }
-            }));
+            });
+
+            android.widget.ImageView icon = new android.widget.ImageView(this);
+            icon.setImageResource(R.drawable.ic_apps);
+            icon.setColorFilter(MAUVE);
+            tile.addView(icon, new LinearLayout.LayoutParams(dp(40), dp(40)));
+            if (iconUrl != null && iconUrl.length() > 0) {
+                loadAppIcon(icon, iconUrl);
+            }
+
+            TextView tv = label(name, 12, CHARCOAL, false);
+            tv.setGravity(android.view.Gravity.CENTER);
+            tv.setMaxLines(2);
+            LinearLayout.LayoutParams tvLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            tvLp.topMargin = dp(6);
+            tile.addView(tv, tvLp);
+
+            gridAdd(appsGrid, tile, 3);
         }
         if (apps.isEmpty()) {
             appsGrid.addView(label("اضغط تحديث بعد الاتصال", 13, COLOR_MUTED, false));
         }
+    }
+
+    private void loadAppIcon(final android.widget.ImageView view, final String url) {
+        android.graphics.Bitmap cached = iconCache.get(url);
+        if (cached != null) {
+            view.clearColorFilter();
+            view.setImageBitmap(cached);
+            return;
+        }
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    java.net.URL u = new java.net.URL(url);
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) u.openConnection();
+                    c.setConnectTimeout(4000);
+                    c.setReadTimeout(4000);
+                    java.io.InputStream is = c.getInputStream();
+                    final android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeStream(is);
+                    is.close();
+                    if (bmp != null) {
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                iconCache.put(url, bmp);
+                                view.clearColorFilter();
+                                view.setImageBitmap(bmp);
+                            }
+                        });
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+        }, "lg-icon").start();
     }
 
     private void refreshInputs() {
@@ -645,6 +1104,7 @@ public class MainActivity extends Activity {
                             result("مش قدرت أبعت الزرار: " + error);
                             return;
                         }
+                        boolean secure = path.startsWith("wss");
                         String hostPort = path;
                         int idx = hostPort.indexOf("//");
                         if (idx >= 0) {
@@ -656,7 +1116,7 @@ public class MainActivity extends Activity {
                         }
                         int colon = hostPort.indexOf(':');
                         String host = colon > 0 ? hostPort.substring(0, colon) : hostPort;
-                        int port = 3000;
+                        int port = secure ? 3001 : 3000;
                         if (colon > 0) {
                             try {
                                 port = Integer.parseInt(hostPort.substring(colon + 1));
@@ -664,7 +1124,7 @@ public class MainActivity extends Activity {
                             }
                         }
                         final MiniWebSocket keySocket = new MiniWebSocket();
-                        keySocket.connect(host, port, new MiniWebSocket.Listener() {
+                        keySocket.connect(host, port, secure, new MiniWebSocket.Listener() {
                             @Override
                             public void onOpen() {
                                 keySocket.sendText("type:button\nname:" + keyName + "\n\n");
@@ -682,7 +1142,7 @@ public class MainActivity extends Activity {
                             }
 
                             @Override
-                            public void onClosed(String reason) {
+                            public void onClosed(int failCode, String detail) {
                             }
                         });
                     }
@@ -1017,7 +1477,7 @@ public class MainActivity extends Activity {
         intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
         speech.startListening(intent);
         listening = true;
-        micButton.setText("🎙 بسمعك... اتكلم");
+        setMicListening(true);
         heardText.setText("");
     }
 
@@ -1047,20 +1507,20 @@ public class MainActivity extends Activity {
             @Override
             public void onEndOfSpeech() {
                 listening = false;
-                micButton.setText("🎤 اضغط واتكلم");
+                setMicListening(false);
             }
 
             @Override
             public void onError(int error) {
                 listening = false;
-                micButton.setText("🎤 اضغط واتكلم");
+                setMicListening(false);
                 result("مش سمعت كويس (" + errorText(error) + "). جرب تاني أو اكتب الأمر.");
             }
 
             @Override
             public void onResults(Bundle results) {
                 listening = false;
-                micButton.setText("🎤 اضغط واتكلم");
+                setMicListening(false);
                 ArrayList<String> matches =
                         results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                 if (matches == null || matches.isEmpty()) {
@@ -1121,62 +1581,70 @@ public class MainActivity extends Activity {
     // ---------------------------------------------------------------- network scan
 
     private void scanNetwork() {
-        setStatus("ببحث في الشبكة عن الشاشة ...", COLOR_WARN);
+        setStatus("بدور على الشاشة على الشبكة ...", COLOR_WARN);
         new Thread(new Runnable() {
             @Override
             public void run() {
-                final List<String> found = Collections.synchronizedList(new ArrayList<String>());
-                String myIp = localIpv4();
-                if (myIp == null) {
-                    runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            setStatus("مش لاقي شبكة واي فاي. تأكد إن الموبايل متصل.", COLOR_ERR);
-                        }
-                    });
-                    return;
+                List<String> found = SsdpDiscovery.discover(4500);
+                if (found.isEmpty()) {
+                    found = tcpScan();
                 }
-                String prefix = myIp.substring(0, myIp.lastIndexOf('.') + 1);
-                ExecutorService pool = Executors.newFixedThreadPool(24);
-                for (int i = 1; i <= 254; i++) {
-                    final String ip = prefix + i;
-                    pool.submit(new Runnable() {
-                        @Override
-                        public void run() {
-                            Socket s = new Socket();
-                            try {
-                                s.connect(new InetSocketAddress(ip, 3000), 500);
-                                found.add(ip);
-                            } catch (Exception ignored) {
-                            } finally {
-                                try {
-                                    s.close();
-                                } catch (Exception ignored) {
-                                }
-                            }
-                        }
-                    });
-                }
-                pool.shutdown();
-                try {
-                    pool.awaitTermination(40, TimeUnit.SECONDS);
-                } catch (InterruptedException ignored) {
-                }
+                final List<String> result = found;
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        if (found.isEmpty()) {
-                            setStatus("مالقيتش شاشة على الشبكة. اكتب IP بنفسك.", COLOR_ERR);
+                        discoveryDone = true;
+                        if (result.isEmpty()) {
+                            noTvFound();
                             return;
                         }
-                        String first = found.get(0);
-                        ipEdit.setText(first);
-                        setStatus("لقيت " + found.size() + " جهاز. بجرب " + first, COLOR_WARN);
-                        connect(false);
+                        ipEdit.setText(result.get(0));
+                        setStatus("لقيت الشاشة على " + result.get(0), COLOR_OK);
+                        connectTo(result.get(0), false);
                     }
                 });
             }
         }, "lg-scan").start();
+    }
+
+    /** Last resort: try every address on this /24 on the two SSAP ports. */
+    private List<String> tcpScan() {
+        final List<String> found = Collections.synchronizedList(new ArrayList<String>());
+        String myIp = localIpv4();
+        if (myIp == null) {
+            return found;
+        }
+        String prefix = myIp.substring(0, myIp.lastIndexOf('.') + 1);
+        ExecutorService pool = Executors.newFixedThreadPool(24);
+        for (int i = 1; i <= 254; i++) {
+            final String ip = prefix + i;
+            pool.submit(new Runnable() {
+                @Override
+                public void run() {
+                    int[] ports = {3000, 3001};
+                    for (int p = 0; p < ports.length; p++) {
+                        Socket s = new Socket();
+                        try {
+                            s.connect(new InetSocketAddress(ip, ports[p]), 500);
+                            found.add(ip);
+                            break;
+                        } catch (Exception ignored) {
+                        } finally {
+                            try {
+                                s.close();
+                            } catch (Exception ignored) {
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        pool.shutdown();
+        try {
+            pool.awaitTermination(40, TimeUnit.SECONDS);
+        } catch (InterruptedException ignored) {
+        }
+        return found;
     }
 
     private String localIpv4() {

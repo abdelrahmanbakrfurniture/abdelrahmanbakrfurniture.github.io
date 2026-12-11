@@ -5,42 +5,61 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.ConnectException;
 import java.net.InetSocketAddress;
+import java.net.NoRouteToHostException;
 import java.net.Socket;
+import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
+import java.security.cert.X509Certificate;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLException;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.X509TrustManager;
+
 /**
- * Very small RFC 6455 WebSocket client, enough for the LG webOS SSAP service on port 3000.
- * Plain ws:// only, text frames, no extensions, no compression.
+ * Small RFC 6455 WebSocket client for the LG webOS SSAP service.
+ * Supports ws:// (port 3000) and wss:// (port 3001, self-signed certificate).
  */
 final class MiniWebSocket {
 
+    static final int FAIL_UNKNOWN = 0;
+    static final int FAIL_REFUSED = 1;
+    static final int FAIL_TIMEOUT = 2;
+    static final int FAIL_RESET = 3;
+    static final int FAIL_HTTP = 4;
+    static final int FAIL_TLS = 5;
+    static final int FAIL_NETWORK = 6;
+
     interface Listener {
         void onOpen();
+
         void onMessage(String text);
-        void onClosed(String reason);
+
+        void onClosed(int failCode, String detail);
     }
 
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final AtomicBoolean open = new AtomicBoolean(false);
-    private final AtomicBoolean closedNotified = new AtomicBoolean(false);
+    private final AtomicBoolean notified = new AtomicBoolean(false);
     private Socket socket;
     private InputStream in;
     private OutputStream out;
     private Listener listener;
 
-    void connect(final String host, final int port, final Listener l) {
+    void connect(final String host, final int port, final boolean secure, final Listener l) {
         this.listener = l;
         Thread t = new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
-                    socket = new Socket();
-                    socket.connect(new InetSocketAddress(host, port), 6000);
-                    socket.setTcpNoDelay(true);
+                    socket = openSocket(host, port, secure);
                     in = new BufferedInputStream(socket.getInputStream());
                     out = socket.getOutputStream();
                     handshake(host, port);
@@ -50,10 +69,10 @@ final class MiniWebSocket {
                     }
                     readLoop();
                     closeQuietly();
-                    notifyClosed("انتهى الاتصال");
+                    notifyClosed(FAIL_RESET, "الشاشة قطعت الاتصال");
                 } catch (Exception e) {
                     closeQuietly();
-                    notifyClosed(describe(e));
+                    notifyClosed(codeFor(e), messageOf(e));
                 }
             }
         }, "lg-ws");
@@ -61,21 +80,82 @@ final class MiniWebSocket {
         t.start();
     }
 
-    private static String describe(Exception e) {
+    private Socket openSocket(String host, int port, boolean secure) throws Exception {
+        if (!secure) {
+            Socket s = new Socket();
+            s.connect(new InetSocketAddress(host, port), 6000);
+            s.setTcpNoDelay(true);
+            return s;
+        }
+        SSLContext ctx = SSLContext.getInstance("TLS");
+        ctx.init(null, new TrustManager[]{TRUST_ALL}, new SecureRandom());
+        SSLSocket s = (SSLSocket) ctx.getSocketFactory().createSocket();
+        s.connect(new InetSocketAddress(host, port), 6000);
+        s.setTcpNoDelay(true);
+        s.startHandshake();
+        return s;
+    }
+
+    /** LG TVs present a self-signed certificate on 3001, so the chain is not verified. */
+    private static final X509TrustManager TRUST_ALL = new X509TrustManager() {
+        @Override
+        public void checkClientTrusted(X509Certificate[] chain, String authType) {
+        }
+
+        @Override
+        public void checkServerTrusted(X509Certificate[] chain, String authType) {
+        }
+
+        @Override
+        public X509Certificate[] getAcceptedIssuers() {
+            return new X509Certificate[0];
+        }
+    };
+
+    private static int codeFor(Exception e) {
+        String m = e.getMessage() == null ? "" : e.getMessage().toLowerCase();
+        if (e instanceof ConnectException) {
+            return FAIL_REFUSED;
+        }
+        if (e instanceof SocketTimeoutException) {
+            return FAIL_TIMEOUT;
+        }
+        if (e instanceof UnknownHostException || e instanceof NoRouteToHostException) {
+            return FAIL_NETWORK;
+        }
+        if (e instanceof SSLException) {
+            return FAIL_TLS;
+        }
+        if (m.startsWith("http_reject")) {
+            return FAIL_HTTP;
+        }
+        if (m.contains("reset")) {
+            return FAIL_RESET;
+        }
+        if (m.contains("refused")) {
+            return FAIL_REFUSED;
+        }
+        if (m.contains("timed out") || m.contains("timeout")) {
+            return FAIL_TIMEOUT;
+        }
+        if (m.contains("unreachable") || m.contains("network is down") || m.contains("no route")) {
+            return FAIL_NETWORK;
+        }
+        if (m.contains("closed") || m.contains("eof") || m.contains("انتهى")) {
+            return FAIL_RESET;
+        }
+        return FAIL_UNKNOWN;
+    }
+
+    private static String messageOf(Exception e) {
         String m = e.getMessage();
-        if (m == null) {
-            return "فشل الاتصال";
+        if (m == null || m.length() == 0) {
+            return e.getClass().getSimpleName();
         }
-        if (m.toLowerCase().contains("timed out")) {
-            return "انتهت المهلة - تأكد إن الموبايل على نفس شبكة الشاشة";
+        if (m.startsWith("http_reject")) {
+            return m.substring("http_reject".length()).trim();
         }
-        if (m.toLowerCase().contains("refused")) {
-            return "الشاشة رفضت الاتصال على البورت 3000";
-        }
-        if (m.toLowerCase().contains("unreachable") || m.toLowerCase().contains("network")) {
-            return "الشبكة غير متاحة - راجع الواي فاي";
-        }
-        return "فشل الاتصال: " + m;
+        return m;
     }
 
     private void handshake(String host, int port) throws IOException {
@@ -93,7 +173,7 @@ final class MiniWebSocket {
         out.flush();
         String status = readLine();
         if (status == null || status.indexOf(" 101") < 0) {
-            throw new IOException("الشاشة لم تقبل الاتصال (HTTP: " + (status == null ? "?" : status) + ")");
+            throw new IOException("http_reject " + (status == null ? "no response" : status));
         }
         while (true) {
             String line = readLine();
@@ -126,7 +206,7 @@ final class MiniWebSocket {
     private int readByte() throws IOException {
         int c = in.read();
         if (c < 0) {
-            throw new IOException("انتهى الاتصال");
+            throw new IOException("connection closed");
         }
         return c & 0xFF;
     }
@@ -136,7 +216,7 @@ final class MiniWebSocket {
         while (read < len) {
             int n = in.read(buf, read, len - read);
             if (n < 0) {
-                throw new IOException("انتهى الاتصال");
+                throw new IOException("connection closed");
             }
             read += n;
         }
@@ -165,7 +245,7 @@ final class MiniWebSocket {
                 readFully(mask, 4);
             }
             if (len < 0 || len > 4L * 1024L * 1024L) {
-                throw new IOException("إطار كبير جدا");
+                throw new IOException("frame too large");
             }
             byte[] payload = new byte[(int) len];
             readFully(payload, payload.length);
@@ -179,7 +259,7 @@ final class MiniWebSocket {
             } else if (opcode == 0x9) {
                 sendFrame(0xA, payload);
             } else if (opcode == 0xA) {
-                // pong, ignore
+                // pong
             } else if (opcode == 0x1 || opcode == 0x2 || opcode == 0x0) {
                 if (opcode != 0x0) {
                     message.reset();
@@ -236,7 +316,6 @@ final class MiniWebSocket {
                 out.flush();
             }
         } catch (Exception ignored) {
-            // connection is going away; the reader thread reports it
         }
     }
 
@@ -254,9 +333,9 @@ final class MiniWebSocket {
         }
     }
 
-    private void notifyClosed(String reason) {
-        if (closedNotified.compareAndSet(false, true) && listener != null) {
-            listener.onClosed(reason);
+    private void notifyClosed(int code, String detail) {
+        if (notified.compareAndSet(false, true) && listener != null) {
+            listener.onClosed(code, detail);
         }
     }
 }

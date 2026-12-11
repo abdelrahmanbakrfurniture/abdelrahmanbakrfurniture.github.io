@@ -12,8 +12,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Talks to the LG webOS TV over the SSAP protocol (WebSocket on port 3000).
- * Handles pairing (client key) and request/response matching.
+ * SSAP client for LG webOS TVs.
+ *
+ * Tries ws:// on port 3000 first and wss:// on port 3001 (self-signed certificate)
+ * second, retries each port once, and reports the stage it failed at so the UI can
+ * tell the user what actually went wrong.
  */
 final class SsapClient {
 
@@ -22,11 +25,52 @@ final class SsapClient {
     }
 
     interface Listener {
-        void onConnected();
+        void onAttempt(String host, int port, boolean secure, int attemptNumber);
+
+        void onPairingPrompt();
+
+        void onConnected(int port, boolean secure);
+
         void onClientKey(String clientKey);
+
         void onDisconnected(String reason);
-        void onPairingError(String error);
+
+        void onFailed(String summary, int lastFailCode, String lastDetail);
     }
+
+    private static final int[] PORTS = {3000, 3001};
+    private static final int MAX_ATTEMPTS_PER_PORT = 2;
+    private static final long RETRY_DELAY_MS = 1200L;
+
+    /** Same manifest webOS clients use; the TV ignores a register without it. */
+    private static final String SIGNATURE =
+            "eyJhbGdvcml0aG0iOiJSU0EtU0hBMjU2Iiwia2V5SWQiOiJ0ZXN0LXNpZ25pbm"
+                    + "ctY2VydCIsInNpZ25hdHVyZVZlcnNpb24iOjF9.hrVRgjCwXVvE2OOSpDZ58hR"
+                    + "+59aFNwYDyjQgKk3auukd7pcegmE2CzPCa0bJ0ZsRAcKkCTJrWo5iDzNhMBWRy"
+                    + "aMOv5zWSrthlf7G128qvIlpMT0YNY+n/FaOHE73uLrS/g7swl3/qH/BGFG2Hu4"
+                    + "RlL48eb3lLKqTt2xKHdCs6Cd4RMfJPYnzgvI4BNrFUKsjkcu+WD4OO2A27Pq1n"
+                    + "50cMchmcaXadJhGrOqH5YmHdOCj5NSHzJYrsW0HPlpuAx/ECMeIZYDh6RMqaFM"
+                    + "2DXzdKX9NmmyqzJ3o/0lkk/N97gfVRLW5hA29yeAwaCViZNCP8iC9aO0q9fQoj"
+                    + "oa7NQnAtw==";
+
+    private static final String[] PERMISSIONS = {
+            "LAUNCH", "LAUNCH_WEBAPP", "APP_TO_APP", "CLOSE", "TEST_OPEN", "TEST_PROTECTED",
+            "CONTROL_AUDIO", "CONTROL_DISPLAY", "CONTROL_INPUT_JOYSTICK",
+            "CONTROL_INPUT_MEDIA_RECORDING", "CONTROL_INPUT_MEDIA_PLAYBACK", "CONTROL_INPUT_TV",
+            "CONTROL_POWER", "CONTROL_TV_SCREEN", "READ_APP_STATUS", "READ_CURRENT_CHANNEL",
+            "READ_INPUT_DEVICE_LIST", "READ_NETWORK_STATE", "READ_RUNNING_APPS",
+            "READ_TV_CHANNEL_LIST", "WRITE_NOTIFICATION_TOAST", "READ_POWER_STATE",
+            "READ_COUNTRY_INFO", "CONTROL_INPUT_TEXT", "CONTROL_MOUSE_AND_KEYBOARD",
+            "READ_INSTALLED_APPS", "READ_SETTINGS"
+    };
+
+    private static final String[] SIGNED_PERMISSIONS = {
+            "TEST_SECURE", "CONTROL_INPUT_TEXT", "CONTROL_MOUSE_AND_KEYBOARD",
+            "READ_INSTALLED_APPS", "READ_LGE_SDX", "READ_NOTIFICATIONS", "SEARCH",
+            "WRITE_SETTINGS", "WRITE_NOTIFICATION_ALERT", "CONTROL_POWER",
+            "READ_CURRENT_CHANNEL", "READ_RUNNING_APPS", "READ_UPDATE_INFO",
+            "UPDATE_FROM_REMOTE_APP", "READ_LGE_TV_INPUT_EVENTS", "READ_TV_CURRENT_TIME"
+    };
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Map<String, Callback> pending = new HashMap<String, Callback>();
@@ -35,7 +79,17 @@ final class SsapClient {
     private Listener listener;
     private int counter = 0;
     private volatile boolean connected = false;
+
+    private String host = "";
+    private String clientKey;
     private String registerId = "";
+    private int portIndex = 0;
+    private int attemptNo = 0;
+    private boolean registered = false;
+    private boolean handshakeOk = false;
+    private int lastCode = MiniWebSocket.FAIL_UNKNOWN;
+    private String lastDetail = "";
+    private boolean stopped = false;
 
     boolean isConnected() {
         return connected;
@@ -45,28 +99,42 @@ final class SsapClient {
         this.listener = l;
     }
 
-    void connect(final String host, final String storedClientKey) {
+    void connect(String host, String storedClientKey) {
         close();
+        stopped = false;
+        this.host = host;
+        this.clientKey = storedClientKey;
+        this.portIndex = 0;
+        this.attemptNo = 0;
+        this.registered = false;
+        this.lastCode = MiniWebSocket.FAIL_UNKNOWN;
+        this.lastDetail = "";
+        attempt();
+    }
+
+    private void attempt() {
+        if (stopped) {
+            return;
+        }
+        if (portIndex >= PORTS.length) {
+            if (listener != null) {
+                listener.onFailed(summaryFor(lastCode, lastDetail), lastCode, lastDetail);
+            }
+            return;
+        }
+        final int port = PORTS[portIndex];
+        final boolean secure = port == 3001;
+        attemptNo++;
+        handshakeOk = false;
+        if (listener != null) {
+            listener.onAttempt(host, port, secure, attemptNo);
+        }
         ws = new MiniWebSocket();
-        ws.connect(host, 3000, new MiniWebSocket.Listener() {
+        ws.connect(host, port, secure, new MiniWebSocket.Listener() {
             @Override
             public void onOpen() {
-                JSONObject payload = new JSONObject();
-                JSONObject msg = new JSONObject();
-                try {
-                    payload.put("forcePairing", false);
-                    payload.put("pairingType", "PROMPT");
-                    if (storedClientKey != null && storedClientKey.length() > 0) {
-                        payload.put("client-key", storedClientKey);
-                    }
-                    payload.put("manifest", manifest());
-                    registerId = nextId();
-                    msg.put("id", registerId);
-                    msg.put("type", "register");
-                    msg.put("payload", payload);
-                } catch (Exception ignored) {
-                }
-                ws.sendText(msg.toString());
+                handshakeOk = true;
+                sendRegister();
             }
 
             @Override
@@ -80,52 +148,107 @@ final class SsapClient {
             }
 
             @Override
-            public void onClosed(final String reason) {
+            public void onClosed(final int code, final String detail) {
                 handler.post(new Runnable() {
                     @Override
                     public void run() {
-                        connected = false;
-                        failPending(reason);
-                        if (listener != null) {
-                            listener.onDisconnected(reason);
-                        }
+                        onSocketFailed(code, detail);
                     }
                 });
             }
         });
     }
 
-    private static JSONObject manifest() throws Exception {
-        JSONObject m = new JSONObject();
-        m.put("manifestVersion", 1);
-        JSONObject app = new JSONObject();
-        app.put("name", "LG Voice Remote");
-        app.put("id", "com.lgvoice.remote");
-        app.put("version", "1.0.0");
-        app.put("vendor", "Instinct");
-        m.put("app", app);
-        JSONObject permissions = new JSONObject();
-        JSONArray fileSystem = new JSONArray();
-        fileSystem.put("read");
-        permissions.put("fileSystem", fileSystem);
-        JSONArray signed = new JSONArray();
-        signed.put("READ_INSTALLED_APPS");
-        signed.put("READ_INPUT_DEVICE_LIST");
-        signed.put("READ_TV_CURRENT_CHANNEL");
-        signed.put("CONTROL_TV_POWER");
-        signed.put("CONTROL_AUDIO");
-        signed.put("CONTROL_INPUT_TV");
-        signed.put("CONTROL_INPUT_JOYSTICK");
-        signed.put("CONTROL_INPUT_MEDIA_PLAYBACK");
-        signed.put("CONTROL_POWER");
-        permissions.put("signed", signed);
-        m.put("permissions", permissions);
-        return m;
+    private void sendRegister() {
+        JSONObject msg = new JSONObject();
+        try {
+            msg.put("id", registerId());
+            msg.put("type", "register");
+            msg.put("payload", registrationPayload());
+        } catch (Exception ignored) {
+        }
+        ws.sendText(msg.toString());
     }
 
-    private String nextId() {
+    private String registerId() {
         counter++;
-        return "c" + counter;
+        registerId = "register_" + counter;
+        return registerId;
+    }
+
+    private static JSONObject registrationPayload() throws Exception {
+        JSONObject payload = new JSONObject();
+        payload.put("forcePairing", false);
+        payload.put("pairingType", "PROMPT");
+
+        JSONObject manifest = new JSONObject();
+        manifest.put("manifestVersion", 1);
+        manifest.put("appVersion", "1.1");
+
+        JSONArray perms = new JSONArray();
+        for (int i = 0; i < PERMISSIONS.length; i++) {
+            perms.put(PERMISSIONS[i]);
+        }
+        manifest.put("permissions", perms);
+
+        JSONObject signed = new JSONObject();
+        signed.put("appId", "com.lge.test");
+        signed.put("created", "20140509");
+        signed.put("vendorId", "com.lge");
+        signed.put("serial", "2f930e2d2cfe083771f68e4fe7bb07");
+        JSONObject appNames = new JSONObject();
+        appNames.put("", "LG Remote App");
+        appNames.put("ko-KR", "리모컨 앱");
+        signed.put("localizedAppNames", appNames);
+        JSONObject vendorNames = new JSONObject();
+        vendorNames.put("", "LG Electronics");
+        signed.put("localizedVendorNames", vendorNames);
+        JSONArray signedPerms = new JSONArray();
+        for (int i = 0; i < SIGNED_PERMISSIONS.length; i++) {
+            signedPerms.put(SIGNED_PERMISSIONS[i]);
+        }
+        signed.put("permissions", signedPerms);
+        manifest.put("signed", signed);
+
+        JSONArray signatures = new JSONArray();
+        JSONObject sig = new JSONObject();
+        sig.put("signature", SIGNATURE);
+        sig.put("signatureVersion", 1);
+        signatures.put(sig);
+        manifest.put("signatures", signatures);
+
+        payload.put("manifest", manifest);
+        return payload;
+    }
+
+    private void onSocketFailed(int code, String detail) {
+        if (stopped) {
+            return;
+        }
+        if (registered || connected) {
+            connected = false;
+            failPending("انقطع الاتصال بالشاشة");
+            if (listener != null) {
+                listener.onDisconnected(describeFailure(code, detail));
+            }
+            return;
+        }
+        lastCode = code;
+        lastDetail = detail;
+        if (code == MiniWebSocket.FAIL_REFUSED) {
+            // Nothing is listening on this port; no point retrying it.
+            attemptNo = MAX_ATTEMPTS_PER_PORT;
+        }
+        if (attemptNo >= MAX_ATTEMPTS_PER_PORT) {
+            portIndex++;
+            attemptNo = 0;
+        }
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                attempt();
+            }
+        }, RETRY_DELAY_MS);
     }
 
     private void handle(String text) {
@@ -141,24 +264,36 @@ final class SsapClient {
 
         if (payload != null && payload.has("client-key")) {
             String key = payload.optString("client-key", "");
-            if (key.length() > 0 && listener != null) {
-                listener.onClientKey(key);
+            if (key.length() > 0) {
+                clientKey = key;
+                if (listener != null) {
+                    listener.onClientKey(key);
+                }
             }
         }
 
         if ("registered".equals(type)) {
             connected = true;
+            registered = true;
             if (listener != null) {
-                listener.onConnected();
+                listener.onConnected(PORTS[portIndex], PORTS[portIndex] == 3001);
+            }
+            return;
+        }
+
+        if ("response".equals(type) && id.equals(registerId) && payload != null
+                && "PROMPT".equals(payload.optString("pairingType", ""))) {
+            if (listener != null) {
+                listener.onPairingPrompt();
             }
             return;
         }
 
         if ("error".equals(type)) {
             String error = msg.optString("error", "خطأ غير معروف");
-            if (id.length() > 0 && id.equals(registerId) && error.contains("401")) {
+            if (id.equals(registerId) && error.contains("401")) {
                 if (listener != null) {
-                    listener.onPairingError(error);
+                    listener.onDisconnected("الشاشة رفضت المفتاح المحفوظ: " + error);
                 }
                 return;
             }
@@ -235,12 +370,42 @@ final class SsapClient {
         ws.sendText(msg.toString());
     }
 
+    private String nextId() {
+        counter++;
+        return "c" + counter;
+    }
+
     void close() {
+        stopped = true;
         connected = false;
+        registered = false;
         failPending("تم قطع الاتصال");
         if (ws != null) {
             ws.close();
             ws = null;
         }
+    }
+
+    static String describeFailure(int code, String detail) {
+        switch (code) {
+            case MiniWebSocket.FAIL_REFUSED:
+                return "الشاشة رفضت الاتصال (البورت مقفول)";
+            case MiniWebSocket.FAIL_TIMEOUT:
+                return "انتهت المهلة والشاشة مش بترد";
+            case MiniWebSocket.FAIL_RESET:
+                return "الشاشة قطعت الاتصال بعد ما اتصلنا";
+            case MiniWebSocket.FAIL_HTTP:
+                return "الشاشة رفضت طلب الاتصال: " + detail;
+            case MiniWebSocket.FAIL_TLS:
+                return "فشل الاتصال الآمن (TLS)";
+            case MiniWebSocket.FAIL_NETWORK:
+                return "الشبكة غير متاحة - راجع الواي فاي";
+            default:
+                return "خطأ غير متوقع: " + detail;
+        }
+    }
+
+    private static String summaryFor(int code, String detail) {
+        return describeFailure(code, detail);
     }
 }
