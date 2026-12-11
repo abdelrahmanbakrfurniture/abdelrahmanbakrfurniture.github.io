@@ -57,6 +57,20 @@ const CONFIG = {
   heroSlides: ["images/reception-arch-wall-1.webp", "images/kitchen-green-walnut-1.webp", "images/master-wave-headboard-1.webp", "images/dining-glass-walnut-1.webp", "images/kitchen-white-fluted-2.webp", "images/kids-triple-beds-1.webp", "images/reception-curved-1.webp"],     // صورة أو فيديو MP4 للواجهة الرئيسية
   aboutImage: "images/reception-l-sofa-1.webp",
 
+  /* الفيديوهات — مسار الفيديو (mp4) + صورة الغلاف + عنوان ووصف قصير. لو فاضي، السكشن مش بيظهر */
+  videos: [
+    {
+      src: "videos/wave-headboard-bedroom.mp4", poster: "videos/wave-headboard-bedroom-poster.jpg",
+      title_ar: "غرفة نوم رئيسية بظهر سرير موجي مضاء", title_en: "Master bedroom with a lit wave headboard",
+      note_ar: "إضاءة مخفية على الحائط مع كومودينو خشب الجوز", note_en: "Concealed wall lighting with walnut bedside units",
+    },
+    {
+      src: "videos/bedroom-tour-builtin-wardrobe.mp4", poster: "videos/bedroom-tour-builtin-wardrobe-poster.jpg",
+      title_ar: "غرفة نوم بحائط خطوط ومكتب معلق", title_en: "Bedroom with a contour wall and floating desk",
+      note_ar: "دولاب ومكتب مدمجين على حائط بتصميم خطوط", note_en: "Built-in wardrobe and desk against a contour-line feature wall",
+    },
+  ],
+
   // ترتيب التصنيفات حسب الأهمية (أول 3 بيظهروا في الواجهة الرئيسية)
   categoryOrder: ["kitchens", "dressing-rooms", "master-bedrooms", "dining-rooms", "living-rooms", "sofas", "kids-bedrooms", "tv-units", "home-offices", "custom-furniture", "complete-home"],
 
@@ -447,6 +461,7 @@ const DATA = {"dict":{"ar":{"brand":"Abdelrahman Bakr Furniture","brandAr":"عب
       ],
       colEb: "التصنيفات", colTitle: "ابدأ من المكان اللي بتحلم بيه",
       revEb: "بكلام عملائنا", revTitle: "اسمعها منهم",
+      vidEb: "من جوه البيوت", vidTitle: "شوف الشغل على الطبيعة", vidLead: "لقطات حقيقية من بيوت عملائنا بعد التركيب — شغّل الفيديو وشوف كل تفصيلة.",
       endTitle: "جاهز تبدأ حكاية بيتك؟", endBody: "كلمنا على الواتساب، وخلّي أول خطوة علينا.", endWa: "كلمنا على واتساب",
     },
     en: {
@@ -475,6 +490,7 @@ const DATA = {"dict":{"ar":{"brand":"Abdelrahman Bakr Furniture","brandAr":"عب
       ],
       colEb: "Collections", colTitle: "Start with the space you dream of",
       revEb: "In our clients' words", revTitle: "Hear it from them",
+      vidEb: "Inside the homes", vidTitle: "See the work in motion", vidLead: "Real footage from our clients' homes after installation — press play and look at every detail.",
       endTitle: "Ready to start your home's story?", endBody: "Message us on WhatsApp and let the first step be on us.", endWa: "Chat on WhatsApp",
     },
   };
@@ -532,6 +548,22 @@ const DATA = {"dict":{"ar":{"brand":"Abdelrahman Bakr Furniture","brandAr":"عب
         </div>
       </div>
     </section>
+
+    ${(CONFIG.videos || []).length ? `<section id="videos" class="bg-cream/60 py-24 md:py-32"><div class="container-lux grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4"><div class="lg:sticky lg:top-32">${heading(t.vidEb, t.vidTitle, t.vidLead)}</div></div>
+      <div class="grid gap-10 sm:grid-cols-2 lg:col-span-8">
+        ${CONFIG.videos.map((v, i) => `<figure class="w-full">
+          <div class="relative aspect-[9/16] overflow-hidden border border-sand/80 bg-charcoal">
+            <video class="absolute inset-0 h-full w-full object-contain" poster="${esc(v.poster || "")}" controls playsinline preload="none" aria-label="${esc(tr(v, "title"))}"><source src="${esc(v.src)}" type="video/mp4"></video>
+          </div>
+          <figcaption class="mt-4 flex items-start gap-3">
+            <span class="font-display shrink-0 pt-1 text-xl text-maroon/25" ${plex}>${pad(i + 1)}</span>
+            <span class="flex-1"><span class="font-display block text-lg text-charcoal sm:text-xl">${esc(tr(v, "title"))}</span>${tr(v, "note") ? `<span class="mt-1 block text-sm leading-7 text-stone">${esc(tr(v, "note"))}</span>` : ""}</span>
+          </figcaption>
+        </figure>`).join("")}
+      </div>
+    </div></section>` : ""}
+
 
     ${ba.length ? `<section class="py-24 md:py-32"><div class="container-lux">${heading(t.baEb, t.baTitle)}
       <div class="mt-12 grid gap-10 ${ba.length > 1 ? "lg:grid-cols-2" : ""}">${ba.map((b) => `<figure>
