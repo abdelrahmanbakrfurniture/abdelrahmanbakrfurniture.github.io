@@ -36,6 +36,10 @@ final class MiniWebSocket {
     static final int FAIL_TLS = 5;
     static final int FAIL_NETWORK = 6;
 
+    interface Stage {
+        void stage(String text);
+    }
+
     interface Listener {
         void onOpen();
 
@@ -52,24 +56,29 @@ final class MiniWebSocket {
     private InputStream in;
     private OutputStream out;
     private Listener listener;
+    private Stage stage;
 
-    void connect(final String host, final int port, final boolean secure, final Listener l) {
+    void connect(final String host, final int port, final boolean secure, final Stage stage,
+                 final Listener l) {
         this.listener = l;
+        this.stage = stage;
         Thread t = new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
                     socket = openSocket(host, port, secure);
+                    report(secure ? "TCP ok, TLS ok" : "TCP ok");
                     in = new BufferedInputStream(socket.getInputStream());
                     out = socket.getOutputStream();
                     handshake(host, port);
+                    report("WS handshake 101");
                     open.set(true);
                     if (listener != null) {
                         listener.onOpen();
                     }
                     readLoop();
                     closeQuietly();
-                    notifyClosed(FAIL_RESET, "الشاشة قطعت الاتصال");
+                    notifyClosed(FAIL_RESET, "server closed the websocket");
                 } catch (Exception e) {
                     closeQuietly();
                     notifyClosed(codeFor(e), messageOf(e));
@@ -78,6 +87,12 @@ final class MiniWebSocket {
         }, "lg-ws");
         t.setDaemon(true);
         t.start();
+    }
+
+    private void report(String text) {
+        if (stage != null) {
+            stage.stage(text);
+        }
     }
 
     private Socket openSocket(String host, int port, boolean secure) throws Exception {
@@ -90,9 +105,38 @@ final class MiniWebSocket {
         SSLContext ctx = SSLContext.getInstance("TLS");
         ctx.init(null, new TrustManager[]{TRUST_ALL}, new SecureRandom());
         SSLSocket s = (SSLSocket) ctx.getSocketFactory().createSocket();
-        s.connect(new InetSocketAddress(host, port), 6000);
+        s.connect(new InetSocketAddress(host, port), 8000);
         s.setTcpNoDelay(true);
+        java.util.List<String> allowed = new java.util.ArrayList<String>();
+        String[] supported = s.getSupportedProtocols();
+        for (int i = 0; i < supported.length; i++) {
+            String name = supported[i];
+            if ("TLSv1".equals(name) || "TLSv1.1".equals(name) || "TLSv1.2".equals(name)
+                    || "TLSv1.3".equals(name)) {
+                allowed.add(name);
+            }
+        }
+        if (!allowed.isEmpty()) {
+            s.setEnabledProtocols(allowed.toArray(new String[0]));
+        }
+        // LG firmware still offers old ciphers; offer everything the device supports.
+        try {
+            s.setEnabledCipherSuites(s.getSupportedCipherSuites());
+        } catch (Exception ignored) {
+        }
+        try {
+            javax.net.ssl.SSLParameters params = s.getSSLParameters();
+            params.setEndpointIdentificationAlgorithm(null);
+            java.util.List<javax.net.ssl.SNIServerName> names =
+                    new java.util.ArrayList<javax.net.ssl.SNIServerName>();
+            names.add(new javax.net.ssl.SNIHostName(host));
+            params.setServerNames(names);
+            s.setSSLParameters(params);
+        } catch (Exception ignored) {
+        }
         s.startHandshake();
+        report("TLS " + s.getSession().getProtocol() + " / " + s.getSession().getCipherSuite()
+                + " / cert " + s.getSession().getPeerCertificates()[0].getPublicKey().getAlgorithm());
         return s;
     }
 

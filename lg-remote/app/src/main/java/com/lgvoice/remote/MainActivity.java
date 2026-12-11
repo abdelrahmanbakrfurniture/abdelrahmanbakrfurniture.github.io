@@ -72,6 +72,8 @@ public class MainActivity extends Activity {
     private TextView infoText;
     private TextView micHint;
     private android.animation.Animator micPulse;
+    private TextView logText;
+    private final StringBuilder logBuffer = new StringBuilder();
     private final java.util.Map<String, android.graphics.Bitmap> iconCache =
             new java.util.HashMap<String, android.graphics.Bitmap>();
     private TextView heardText;
@@ -143,6 +145,11 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onLog(String line) {
+                appendLog(line);
+            }
+
+            @Override
             public void onFailed(String summary, int lastFailCode, String lastDetail) {
                 if (!discoveryDone) {
                     waitingForDiscovery = true;
@@ -154,8 +161,15 @@ public class MainActivity extends Activity {
                     return;
                 }
                 setStatus("فشل الاتصال: " + summary, COLOR_ERR);
-                result("مفيش شاشة استجابت. اتأكد إن الموبايل والتلفزيون على نفس الواي فاي، "
-                        + "وشغّل LG Connect Apps (أو Mobile TV On) من إعدادات الشاشة.");
+                result("آخر خطأ: " + summary + " - بص على كارت التشخيص تحت");
+                if (lastFailCode == MiniWebSocket.FAIL_RESET
+                        || lastFailCode == MiniWebSocket.FAIL_TIMEOUT
+                        || lastFailCode == MiniWebSocket.FAIL_HTTP) {
+                    appendLog("خلاصة: الشاشة بتقفل أو مش بترد على الاقتران. جرّب تشغيل "
+                            + "LG Connect Apps / Mobile TV On من إعدادات الشاشة > الشبكة.");
+                } else if (lastFailCode == MiniWebSocket.FAIL_REFUSED) {
+                    appendLog("خلاصة: البورتات 3000 و 3001 مقفولين. الشاشة غالبا LG Connect Apps مقفول.");
+                }
             }
         });
 
@@ -409,6 +423,39 @@ public class MainActivity extends Activity {
         }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         tvCard.addView(findRow, findLp);
 
+        // ---- diagnostics
+        LinearLayout diagCard = card(root, "التشخيص", R.drawable.ic_refresh);
+        diagCard.addView(label("لو الاتصال فشل، ابعتلي الكلام اللي هنا زي ما هو",
+                12, CHARCOAL, false));
+        logText = label("", 11, CHARCOAL, false);
+        logText.setTypeface(android.graphics.Typeface.MONOSPACE);
+        logText.setTextIsSelectable(true);
+        logText.setBackground(rounded(CREAM, 1, BORDER, 10f));
+        logText.setPadding(dp(10), dp(8), dp(10), dp(8));
+        LinearLayout.LayoutParams logLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        logLp.topMargin = dp(8);
+        diagCard.addView(logText, logLp);
+        LinearLayout logRow = new LinearLayout(this);
+        logRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams lrLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lrLp.topMargin = dp(8);
+        addWeighted(logRow, outlineButton("نسخ التشخيص", 0, new Runnable() {
+            @Override
+            public void run() {
+                copyLog();
+            }
+        }), 1f);
+        addWeighted(logRow, outlineButton("امسح", 0, new Runnable() {
+            @Override
+            public void run() {
+                logBuffer.setLength(0);
+                logText.setText("");
+            }
+        }), 0.6f);
+        diagCard.addView(logRow, lrLp);
+
         // ---- voice card
         LinearLayout voiceCard = card(root, "الأوامر بالصوت", R.drawable.ic_mic);
         LinearLayout micWrap = new LinearLayout(this);
@@ -631,6 +678,30 @@ public class MainActivity extends Activity {
         foot.setGravity(android.view.Gravity.CENTER);
         foot.setPadding(dp(8), dp(4), dp(8), dp(10));
         root.addView(foot);
+    }
+
+    private void appendLog(String line) {
+        String ts = new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
+                .format(new java.util.Date());
+        logBuffer.append(ts).append("  ").append(line).append('\n');
+        if (logBuffer.length() > 9000) {
+            logBuffer.delete(0, logBuffer.length() - 9000);
+        }
+        if (logText != null) {
+            logText.setText(logBuffer.toString());
+        }
+    }
+
+    private void copyLog() {
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                    getSystemService(Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("lg-remote-log",
+                    logBuffer.toString()));
+            toast("تم نسخ التشخيص");
+        } catch (Exception e) {
+            toast("مش قدرت أنسخ");
+        }
     }
 
     private void setMicListening(boolean on) {
@@ -1124,7 +1195,11 @@ public class MainActivity extends Activity {
                             }
                         }
                         final MiniWebSocket keySocket = new MiniWebSocket();
-                        keySocket.connect(host, port, secure, new MiniWebSocket.Listener() {
+                        keySocket.connect(host, port, secure, new MiniWebSocket.Stage() {
+                            @Override
+                            public void stage(String text) {
+                            }
+                        }, new MiniWebSocket.Listener() {
                             @Override
                             public void onOpen() {
                                 keySocket.sendText("type:button\nname:" + keyName + "\n\n");

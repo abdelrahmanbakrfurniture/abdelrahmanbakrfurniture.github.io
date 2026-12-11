@@ -36,9 +36,12 @@ final class SsapClient {
         void onDisconnected(String reason);
 
         void onFailed(String summary, int lastFailCode, String lastDetail);
+
+        void onLog(String line);
     }
 
-    private static final int[] PORTS = {3000, 3001};
+    /** Newer firmware serves SSAP over TLS on 3001, so that is tried first. */
+    private static final int[] PORTS = {3001, 3000};
     private static final int MAX_ATTEMPTS_PER_PORT = 2;
     private static final long RETRY_DELAY_MS = 1200L;
 
@@ -90,6 +93,9 @@ final class SsapClient {
     private int lastCode = MiniWebSocket.FAIL_UNKNOWN;
     private String lastDetail = "";
     private boolean stopped = false;
+    private int attemptToken = 0;
+    private int currentPort = 3000;
+    private boolean currentSecure = false;
 
     boolean isConnected() {
         return connected;
@@ -112,6 +118,16 @@ final class SsapClient {
         attempt();
     }
 
+    private void log(String line) {
+        if (listener != null) {
+            listener.onLog(line);
+        }
+    }
+
+    private String prefix() {
+        return currentPort + (currentSecure ? " wss" : " ws") + ": ";
+    }
+
     private void attempt() {
         if (stopped) {
             return;
@@ -124,17 +140,38 @@ final class SsapClient {
         }
         final int port = PORTS[portIndex];
         final boolean secure = port == 3001;
+        currentPort = port;
+        currentSecure = secure;
         attemptNo++;
         handshakeOk = false;
+        final int token = ++attemptToken;
         if (listener != null) {
             listener.onAttempt(host, port, secure, attemptNo);
         }
+        log(prefix() + "محاولة " + attemptNo + (attemptNo == 1 ? " (manifest كامل)" : " (payload قديم)"));
         ws = new MiniWebSocket();
-        ws.connect(host, port, secure, new MiniWebSocket.Listener() {
+        ws.connect(host, port, secure, new MiniWebSocket.Stage() {
+            @Override
+            public void stage(String text) {
+                log(prefix() + text);
+            }
+        }, new MiniWebSocket.Listener() {
             @Override
             public void onOpen() {
                 handshakeOk = true;
                 sendRegister();
+                handler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (token != attemptToken || registered || stopped) {
+                            return;
+                        }
+                        log(prefix() + "مفيش رد على رسالة الاقتران بعد 20 ثانية");
+                        if (ws != null) {
+                            ws.close();
+                        }
+                    }
+                }, 20000);
             }
 
             @Override
@@ -164,10 +201,19 @@ final class SsapClient {
         try {
             msg.put("id", registerId());
             msg.put("type", "register");
-            msg.put("payload", registrationPayload());
+            msg.put("payload", attemptNo >= 2 ? legacyPayload() : registrationPayload());
         } catch (Exception ignored) {
         }
         ws.sendText(msg.toString());
+        log(prefix() + "اتبعت register id=" + registerId);
+    }
+
+    /** What webOS 2.x expects: no manifest, just ask for the prompt. */
+    private static JSONObject legacyPayload() throws Exception {
+        JSONObject payload = new JSONObject();
+        payload.put("forcePairing", false);
+        payload.put("pairingType", "PROMPT");
+        return payload;
     }
 
     private String registerId() {
@@ -235,6 +281,7 @@ final class SsapClient {
         }
         lastCode = code;
         lastDetail = detail;
+        log(prefix() + "فشل: " + describeFailure(code, detail) + " [" + detail + "]");
         if (code == MiniWebSocket.FAIL_REFUSED) {
             // Nothing is listening on this port; no point retrying it.
             attemptNo = MAX_ATTEMPTS_PER_PORT;
@@ -275,6 +322,7 @@ final class SsapClient {
         if ("registered".equals(type)) {
             connected = true;
             registered = true;
+            log(prefix() + "تم الاقتران، الشاشة قبلت المفتاح");
             if (listener != null) {
                 listener.onConnected(PORTS[portIndex], PORTS[portIndex] == 3001);
             }
@@ -283,6 +331,7 @@ final class SsapClient {
 
         if ("response".equals(type) && id.equals(registerId) && payload != null
                 && "PROMPT".equals(payload.optString("pairingType", ""))) {
+            log(prefix() + "الشاشة طلبت موافقة (PROMPT) - وافق بالريموت");
             if (listener != null) {
                 listener.onPairingPrompt();
             }
@@ -377,6 +426,7 @@ final class SsapClient {
 
     void close() {
         stopped = true;
+        attemptToken++;
         connected = false;
         registered = false;
         failPending("تم قطع الاتصال");
