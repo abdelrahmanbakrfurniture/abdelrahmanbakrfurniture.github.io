@@ -1,0 +1,197 @@
+/* محرك الحساب: من المقاسات الخارجية إلى قائمة قطع التصنيع */
+(function (global) {
+  'use strict';
+
+  var EPS = 1e-6;
+  function r1(x) { return Math.round(x * 10) / 10; }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+
+  function byId(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return list[0];
+  }
+
+  var TYPES_BY_ID = {};
+  (global.KAT_DATA ? global.KAT_DATA.TYPES : []).forEach(function (t) { TYPES_BY_ID[t.id] = t; });
+
+  function typeSpec(id) { return TYPES_BY_ID[id] || TYPES_BY_ID.custom; }
+
+  /* ---------------- التحقق ---------------- */
+
+  function validate(u) {
+    var errs = [], warns = [];
+    var W = num(u.w), H = num(u.h), D = num(u.d);
+    if (!(W > 0) || !(H > 0) || !(D > 0)) errs.push({ ar: 'لازم تدخل العرض والارتفاع والعمق.', en: 'Width, height and depth are required.' });
+    if (W && (W < 150 || W > 6000)) errs.push({ ar: 'العرض لازم يكون بين 15 و600 سم.', en: 'Width must be between 150 and 6000 mm.' });
+    if (H && (H < 150 || H > 3000)) errs.push({ ar: 'الارتفاع لازم يكون بين 15 و300 سم.', en: 'Height must be between 150 and 3000 mm.' });
+    if (D && (D < 80 || D > 1200)) errs.push({ ar: 'العمق لازم يكون بين 8 و120 سم.', en: 'Depth must be between 80 and 1200 mm.' });
+    if (!(Math.round(num(u.count)) >= 1)) errs.push({ ar: 'عدد الوحدات لازم 1 على الأقل.', en: 'Repeat count must be at least 1.' });
+    return { errors: errs, warnings: warns };
+  }
+
+  /* ---------------- حساب القطع ---------------- */
+
+  function buildUnitParts(u, ctx) {
+    var mats = ctx.materials, st = ctx.settings;
+    var spec = typeSpec(u.type);
+    var body = byId(mats, u.bodyMat), back = byId(mats, u.backMat), door = byId(mats, u.doorMat || u.bodyMat);
+    var t = num(body.thickness), bt = num(back.thickness);
+    var W = num(u.w), H = num(u.h), D = num(u.d);
+    var gap = num(u.doorGap != null ? u.doorGap : st.doorGap);
+    var dgap = num(u.drawerGap != null ? u.drawerGap : st.drawerGap);
+    var edgeBody = u.edgeBody || 'edge-pvc1', edgeDoor = u.edgeDoor || edgeBody;
+    var grainOn = (u.grain !== 'free');
+    var assembly = u.assembly || 'sidesFull';
+    var backMode = u.backMode || 'inset';
+    var plinthH = spec.plinth ? num(st.plinthH) : 0;
+    var railW = spec.rails ? num(st.railW) : 0;
+
+    var parts = [], warns = [], errs = [];
+    var seq = 0;
+    var codePrefix = (u.code || 'U');
+
+    function add(nameAr, nameEn, w, h, qty, mat, grainLocked, edge, kind) {
+      if (!(qty > 0) || w <= EPS || h <= EPS) return;
+      if (!mat.grain) grainLocked = false; // خامة من غير عرق: القطعة تتقلب عادي
+      parts.push({
+        code: codePrefix + '-' + String(++seq).padStart(2, '0'),
+        nameAr: nameAr, nameEn: nameEn,
+        w: r1(w), h: r1(h), qty: Math.round(qty),
+        mat: mat.id, grainLocked: !!grainLocked,
+        edge: edge || { l: 0, s: 0 }, edgeId: (edge && edge.l + edge.s > 0) ? (kind === 'door' ? edgeDoor : edgeBody) : null,
+        kind: kind || 'body'
+      });
+    }
+
+    var v = validate(u);
+    errs = errs.concat(v.errors);
+    if (errs.length) return { parts: [], errors: errs, warnings: warns, layout: null };
+
+    var innerW = W - 2 * t;
+    var plinth = plinthH;
+    var frontH = H - plinth;
+    var topT = (assembly === 'topBottomFull') ? 0 : t;
+    var innerH = H - 2 * t;
+    if (spec.rails) innerH = H - plinth - t; // من القاعدة السفلية للسقف
+
+    if (innerW < 50) errs.push({ ar: 'العرض أصغر من سمك الجانبين.', en: 'Width is smaller than the two sides.' });
+    if (frontH < 100) errs.push({ ar: 'الارتفاع أقل من ارتفاع القاعدة.', en: 'Height is below the plinth height.' });
+
+    // الأقسام
+    var compsIn = (u.comps && u.comps.length) ? u.comps : [{ shelves: num(u.shelves), drawers: num(u.drawers), doors: num(u.doors) }];
+    var nC = compsIn.length;
+    var divs = nC - 1;
+    var avail = innerW - divs * t;
+    if (avail < 100) errs.push({ ar: 'عدد الفواصل أكبر من اللازم لهذا العرض.', en: 'Too many dividers for this width.' });
+    if (errs.length) return { parts: [], errors: errs, warnings: warns, layout: null };
+
+    var widths = [];
+    var sumW = 0;
+    var custom = (u.compWidths && u.compWidths.length === nC);
+    for (var i = 0; i < nC; i++) { var cw = custom ? num(u.compWidths[i]) : 1; widths.push(cw); sumW += cw; }
+    var compW = [], acc = 0;
+    for (var j = 0; j < nC; j++) {
+      var wj = custom ? widths[j] * (avail / sumW) : avail / nC;
+      compW.push(wj);
+      acc += wj;
+    }
+
+    var shelfD = D - (backMode === 'overlay' ? 0 : bt + 1) - num(st.shelfSetback);
+    var backInsetW = innerW;
+    var backInsetH = spec.rails ? (H - plinth - t) : (H - 2 * t);
+
+    /* --- الجسم --- */
+    if (assembly === 'topBottomFull') {
+      add('سقف', 'Top', W, D, 1, body, grainOn, { l: 1, s: 0 });
+      add('قاعدة', 'Bottom', W, D, 1, body, grainOn, { l: 1, s: 0 });
+      add('جانب', 'Side', H - 2 * t, D, 2, body, grainOn, { l: 1, s: 0 });
+      add('فاصل رأسي', 'Divider', H - 2 * t, D, divs, body, grainOn, { l: 1, s: 0 });
+    } else {
+      add('جانب', 'Side', H, D, 2, body, grainOn, { l: 1, s: 0 });
+      if (spec.rails) {
+        add('قاعدة سفلية', 'Bottom panel', innerW, D, 1, body, false, { l: 1, s: 0 });
+        add('عارضة علوية', 'Top rail', innerW, railW, 2, body, false, { l: 0, s: 0 });
+        add('فاصل رأسي', 'Divider', H - plinth - t, D, divs, body, grainOn, { l: 1, s: 0 });
+      } else {
+        add('سقف', 'Top', innerW, D, 1, body, false, { l: 1, s: 0 });
+        add('قاعدة', 'Bottom', innerW, D, 1, body, false, { l: 1, s: 0 });
+        add('فاصل رأسي', 'Divider', H - 2 * t, D, divs, body, grainOn, { l: 1, s: 0 });
+      }
+    }
+
+    // وزرة
+    if (plinthH > 0) add('وزرة', 'Plinth', W, plinthH, 1, body, false, { l: 0, s: 0 });
+
+    // الظهر (بيتقسم شرايح لو أعرض من اللوح)
+    var buw = num(back.sheetW) - 2 * num(back.trim), buh = num(back.sheetH) - 2 * num(back.trim);
+    function addBack(w, h) {
+      var fits = (w <= buw + EPS && h <= buh + EPS) || (h <= buw + EPS && w <= buh + EPS);
+      if (fits) { add('ظهر', 'Back', w, h, 1, back, false, { l: 0, s: 0 }); return; }
+      var strips = Math.ceil(w / buh);
+      if (strips < 2) { add('ظهر', 'Back', w, h, 1, back, false, { l: 0, s: 0 }); return; }
+      var sw = w / strips;
+      for (var i = 0; i < strips; i++) add('ظهر ' + (i + 1) + '/' + strips, 'Back ' + (i + 1) + '/' + strips, sw, h, 1, back, false, { l: 0, s: 0 });
+    }
+    if (backMode === 'overlay') addBack(W, H); else addBack(backInsetW, backInsetH);
+
+    // الأرفف + الدرج + الضلف لكل قسم
+    var layoutComps = [];
+    var x = t;
+    for (var c = 0; c < nC; c++) {
+      var comp = compsIn[c] || {};
+      var sh = Math.max(0, Math.round(num(comp.shelves)));
+      var dr = Math.max(0, Math.round(num(comp.drawers)));
+      var dor = Math.max(0, Math.round(num(comp.doors)));
+      add('رف', 'Shelf', compW[c], shelfD, sh, body, grainOn, { l: 1, s: 0 });
+      if (sh > 0 && num(st.stiffenOver) > 0 && compW[c] > num(st.stiffenOver)) {
+        add('تدعيم رف', 'Shelf stiffener', compW[c], 80, sh, body, false, { l: 0, s: 0 });
+      }
+      // الضلف
+      var frontW = W * compW[c] / (innerW || 1);
+      if (dor > 0 && dr === 0) {
+        if (u.doorType === 'sliding') {
+          var sdW = frontW / dor + 25;
+          add('ضلفة جرار', 'Sliding door', frontH - 2 * gap - 40, sdW, dor, door, false, { l: 2, s: 2 }, 'door');
+        } else {
+          var dW = (frontW - (dor + 1) * gap) / dor;
+          var dH = frontH - 2 * gap;
+          add('ضلفة', 'Door', dH, dW, dor, door, grainOn, { l: 2, s: 2 }, 'door');
+        }
+      }
+      // الأدراج
+      if (dr > 0) {
+        var fh = (frontH - (dr + 1) * dgap) / dr;
+        var boxW = compW[c] - 2 * num(st.slideClear);
+        var boxD = Math.max(150, D - num(st.drawerDepthCut));
+        var boxH = Math.min(num(st.drawerBoxH), Math.max(80, fh - 40));
+        add('وش درج', 'Drawer front', fh, frontW - gap, dr, door, grainOn, { l: 2, s: 2 }, 'door');
+        add('جانب درج', 'Drawer side', boxD, boxH, 2 * dr, body, false, { l: 0, s: 0 });
+        add('مقدمة/خلف درج', 'Drawer front/back', boxW - 2 * t, boxH, 2 * dr, body, false, { l: 0, s: 0 });
+        add('قاع درج', 'Drawer bottom', boxW, boxD, dr, back, false, { l: 0, s: 0 });
+      }
+      layoutComps.push({ x: x, w: compW[c], shelves: sh, drawers: dr, doors: dor, frontW: frontW });
+      x += compW[c] + t;
+    }
+
+    // تحذيرات
+    var usableW = num(body.sheetW) - 2 * num(body.trim), usableH = num(body.sheetH) - 2 * num(body.trim);
+    parts.forEach(function (p) {
+      var m = byId(mats, p.mat);
+      var uw = num(m.sheetW) - 2 * num(m.trim), uh = num(m.sheetH) - 2 * num(m.trim);
+      var fits = (p.w <= uw && p.h <= uh) || (!p.grainLocked && p.h <= uw && p.w <= uh);
+      if (!fits) warns.push({ ar: 'القطعة ' + p.nameAr + ' ' + p.w + '×' + p.h + ' أكبر من اللوح.', en: p.nameEn + ' ' + p.w + '×' + p.h + ' exceeds the board.' });
+    });
+
+    var layout = {
+      type: u.type, W: W, H: H, D: D, t: t,
+      plinthH: plinthH, railW: railW, frontH: frontH,
+      comps: layoutComps, dividers: divs,
+      doorType: u.doorType || 'hinged',
+      backMode: backMode, assembly: assembly
+    };
+
+    return { parts: parts, errors: [], warnings: warns, layout: layout };
+  }
+
+  global.KAT_ENGINE = { buildUnitParts: buildUnitParts, validate: validate, typeSpec: typeSpec, byId: byId };
+})(typeof window !== 'undefined' ? window : globalThis);
