@@ -41,7 +41,7 @@
       settings: 'إعدادات', plinthH: 'ارتفاع الوزرة', railW: 'عرض العارضة', shelfSetback: 'خصم عمق الرف',
       slideClear: 'خلوص المجرى', drawerBoxH: 'ارتفاع صندوق الدرج', drawerDepthCut: 'خصم عمق الدرج',
       stiffenOver: 'تدعيم الأرفف الأعرض من', minOffcut: 'أقل مقاس للبواقي',
-      cuttingCostPerSheet: 'تكلفة تقطيع اللوح', reset: 'استرجاع الافتراضي',
+      cuttingCostPerSheet: 'تكلفة تقطيع اللوح', edgeWaste: 'هدر مكنة الشريط %', reset: 'استرجاع الافتراضي',
       unitParts: 'قطع الوحدة', back: 'ظهر', side: 'جانب', top: 'سقف', bottom: 'قاعدة',
       shelf: 'رف', divider: 'فاصل', door: 'ضلفة', dfront: 'وش درج', plinth: 'وزرة', rail: 'عارضة',
       z: 'تكبير', eAll: 'الأربعة', eFront: 'الأمامي', eFrontSides: 'أمامي + جانبين', eEnds: 'الجانبين', eLongs: 'أمامي وخلفي', eBack: 'الخلفي', eLeft: 'يمين', eRight: 'شمال'
@@ -81,7 +81,7 @@
       settings: 'Settings', plinthH: 'Plinth height', railW: 'Rail width', shelfSetback: 'Shelf setback',
       slideClear: 'Slide clearance', drawerBoxH: 'Drawer box height', drawerDepthCut: 'Drawer depth cut',
       stiffenOver: 'Stiffener over', minOffcut: 'Min offcut size',
-      cuttingCostPerSheet: 'Cutting cost / sheet', reset: 'Reset defaults',
+      cuttingCostPerSheet: 'Cutting cost / sheet', edgeWaste: 'Edge bander waste %', reset: 'Reset defaults',
       unitParts: 'Unit parts', back: 'Back', side: 'Side', top: 'Top', bottom: 'Bottom',
       shelf: 'Shelf', divider: 'Divider', door: 'Door', dfront: 'Drawer front', plinth: 'Plinth', rail: 'Rail',
       z: 'Zoom', eAll: 'All 4', eFront: 'Front', eFrontSides: 'Front + ends', eEnds: 'Ends', eLongs: 'Front + back', eBack: 'Back', eLeft: 'Left', eRight: 'Right'
@@ -198,7 +198,7 @@
       for (var i = 0; i < Math.max(1, Math.round(o.qty || 1)); i++) offByMat[o.mat].push({ w: o.w, h: o.h });
     });
     var nest = N.nest(parts, S.materials, S.settings, offByMat);
-    var edgeTot = R.edgeTotals(parts, S.edges);
+    var edgeTot = R.edgeTotals(parts, S.edges, S.settings.edgeWaste);
     var costs = R.costs(nest, edgeTot, S.settings);
     var totals = R.totals(parts);
     last.parts = parts; last.nest = nest; last.edgeTot = edgeTot; last.costs = costs; last.totals = totals;
@@ -427,7 +427,7 @@
       '<div class="card"><h2>' + t('settings') + '</h2><div class="grid">' +
         setRow('plinthH', 'plinthH') + setRow('railW', 'railW') + setRow('shelfSetback', 'shelfSetback') +
         setRow('slideClear', 'slideClear') + setRow('drawerBoxH', 'drawerBoxH') + setRow('drawerDepthCut', 'drawerDepthCut') +
-        setRow('stiffenOver', 'stiffenOver') + setRow('minOffcut', 'minOffcut') + setRow('cuttingCost', 'cuttingCostPerSheet') +
+        setRow('stiffenOver', 'stiffenOver') + setRow('minOffcut', 'minOffcut') + setRow('cuttingCost', 'cuttingCostPerSheet') + setRow('edgeWaste', 'edgeWaste') +
       '</div><button class="btn ghost" id="resetAll">' + t('reset') + '</button></div>';
   }
 
