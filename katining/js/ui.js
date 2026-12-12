@@ -1006,8 +1006,10 @@
           if (f === 'w' || f === 'h' || f === 'd') {
             u[f] = cm2mm(el.value);
             setHint(el, u[f]);
+          } else if (f === 'base') {
+            u.base = cm2mm(el.value);
           } else {
-            u[f] = (f === 'name' || f === 'code' || f === 'bodyMat' || f === 'backMat' || f === 'doorMat' || f === 'assembly' || f === 'backMode' || f === 'doorType' || f === 'grain' || f === 'edgeBody' || f === 'edgeDoor') ? el.value : n(el.value);
+            u[f] = (f === 'name' || f === 'code' || f === 'bodyMat' || f === 'backMat' || f === 'doorMat' || f === 'assembly' || f === 'backMode' || f === 'doorType' || f === 'grain' || f === 'edgeBody' || f === 'edgeDoor' || f === 'appliance') ? el.value : n(el.value);
           }
           save();
           var prev = card.querySelector('.u-preview');
