@@ -46,6 +46,7 @@
     stiffenOver: 0,
     minOffcut: 300,
     cuttingCost: 0,
+    edgeWaste: 0,
     projectName: '',
     clientName: ''
   };
