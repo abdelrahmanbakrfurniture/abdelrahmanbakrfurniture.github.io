@@ -257,3 +257,18 @@ td.num { white-space: nowrap; }
   touch-action: none; cursor: grab;
 }
 .u-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* ---------- المسودة ---------- */
+.draftrow { display: flex; gap: 8px; align-items: center; margin: 6px 0 10px; flex-wrap: wrap; }
+.draftrow .chk { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--burgundy); font-weight: 700; white-space: nowrap; }
+.draftrow .chk input { width: 18px; height: 18px; margin: 0; }
+.u-note { flex: 1 1 160px; min-width: 120px; font-size: 13px; padding: 7px 8px; }
+.flags { border: 2px solid var(--burgundy); background: #fdf6f7; }
+.flags h2 { color: var(--burgundy); font-size: 15px; }
+.flags.ok { border-color: #1c6b3a; background: #f4faf5; color: #1c6b3a; }
+.flaglist { margin: 8px 0 0; padding: 0 18px 0 0; font-size: 13px; }
+.flaglist li { margin-bottom: 6px; line-height: 1.45; }
+.flaglist .mini { margin-inline-end: 4px; }
+.draftline { background: var(--burgundy); color: #fff; font-weight: 800; font-size: 12.5px; text-align: center; padding: 7px; border-radius: 8px; margin: 0 0 10px; }
+.v3draft { background: var(--burgundy); color: #fff; font-weight: 800; font-size: 13px; text-align: center; padding: 8px; border-radius: 8px; margin-bottom: 8px; }
+.project .projnote { grid-column: 1 / -1; }
