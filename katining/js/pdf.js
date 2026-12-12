@@ -74,7 +74,13 @@
     setFont(x, size, o.weight);
     x.fillStyle = o.color || INK;
     x.textAlign = o.align || 'right';
-    x.fillText(String(s == null ? '' : s), xPt * K, yPt * K);
+    if (o.ltr) {
+      try { x.direction = 'ltr'; } catch (e) {}
+      x.fillText(String(s == null ? '' : s), xPt * K, yPt * K);
+      try { x.direction = 'rtl'; } catch (e) {}
+    } else {
+      x.fillText(String(s == null ? '' : s), xPt * K, yPt * K);
+    }
   }
   function fit(x, s, maxW, size, weight) {
     setFont(x, size, weight);
@@ -309,7 +315,7 @@
     var x = pg.cur.ctx;
     var top = pg.y;
     txt(x, t('sheet') + ' ' + no + ' — ' + g.mat.name + ' ' + g.mat.thickness + 'mm — ' + num(bin.util) + '%', PW - 14, top + 10, 9.5, { weight: 'bold' });
-    txt(x, num(bin.w) + ' × ' + num(bin.h) + ' mm', 14, top + 10, 8.5, { color: MID, align: 'left' });
+    txt(x, num(bin.w) + ' × ' + num(bin.h) + ' mm', 14, top + 10, 8.5, { color: MID, align: 'left', ltr: true });
 
     var boxW = 400, boxH = 196, bx = PW - 14 - boxW, by = top + 15;
     var s = Math.min(boxW / bin.w, boxH / bin.h);
@@ -395,7 +401,7 @@
       x.fillRect((lx + 5 + b.x * sc) * K, byy * K, Math.max(0.6, b.w * sc) * K, bh * K);
     });
     txt(x, (S.lang === 'en' ? p.nameEn : p.nameAr) + ' · ' + p.unit, cx, byy + bh + 8, 6.8, { align: 'center' });
-    txt(x, num(p.w) + ' × ' + num(p.h) + ' mm', cx, byy + bh + 19, 9.5, { weight: 'bold', align: 'center' });
+    txt(x, num(p.w) + ' × ' + num(p.h) + ' mm', cx, byy + bh + 19, 9.5, { weight: 'bold', align: 'center', ltr: true });
     txt(x, (m ? m.name : '') + ' · ' + t('sheet') + ' ' + (sheetOf[p.codes[0]] || '-') + (p.edgeId ? ' · ' + edgeName(S, p.edgeId) : ''),
       cx, ly + lh - 3, 6, { color: MID, align: 'center' });
   }
