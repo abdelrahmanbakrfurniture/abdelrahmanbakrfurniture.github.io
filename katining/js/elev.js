@@ -212,13 +212,13 @@
 
   /* ---------- الرسم على كانفس (للـ PDF) ---------- */
 
-  ELEV.drawCanvas = function (x, S, wall, resOf, x0, y0, maxW, maxH, T) {
+  ELEV.drawCanvas = function (x, S, wall, resOf, x0, y0, maxW, maxH, T, forcedSc) {
     var g = ELEV.geom(S, wall, resOf);
     if (!g.W) return null;
     var vh = (g.chainY - g.topY) * 1.12;
-    var sc = Math.min(maxW / g.W, maxH / vh);
-    var ox = x0 + (maxW - g.W * sc) / 2;
-    var oy = y0 + (maxH - vh * sc) / 2 - g.topY * sc;
+    var sc = forcedSc || Math.min(maxW / g.W, maxH / vh);
+    var ox = x0 + (forcedSc ? 0 : (maxW - g.W * sc) / 2);
+    var oy = (forcedSc ? y0 : y0 + (maxH - vh * sc) / 2) - g.topY * sc;
     function X(v) { return ox + v * sc; }
     function Y(v) { return oy + v * sc; }
     g.ops.forEach(function (o) {
