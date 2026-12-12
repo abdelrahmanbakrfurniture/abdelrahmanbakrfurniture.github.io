@@ -198,8 +198,9 @@
 
   /* ---------- ملفات المشروع ---------- */
 
-  function projectFile(S) {
+  function projectFile(S, extra) {
     var payload = { app: 'katining', version: 1, exportedAt: new Date().toISOString(), data: S };
+    if (extra) for (var k in extra) payload[k] = extra[k];
     return new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
   }
 
