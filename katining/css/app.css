@@ -244,3 +244,16 @@ td.num { white-space: nowrap; }
 .drsum.ok { color: #1c6b3a; }
 .drsum.warn { color: #9a6a00; }
 .drsum.bad { color: var(--burgundy); font-weight: 800; }
+
+/* ---------- معاينة 3D ---------- */
+.v3card { padding: 10px; }
+.v3bar { display: flex; gap: 6px; margin-bottom: 8px; }
+.v3bar select { flex: 1 1 auto; }
+.v3bar .mini { flex: 1 1 0; }
+.v3bar .mini.on { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+.v3cv {
+  width: 100%; height: 62vh; min-height: 300px; display: block;
+  background: #fbf8f6; border: 1px solid var(--line); border-radius: 10px;
+  touch-action: none; cursor: grab;
+}
+.u-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
