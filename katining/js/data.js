@@ -18,10 +18,10 @@
 
   // خامات افتراضية (قابلة للتعديل من المكتبة)
   var MATERIALS = [
-    { id: 'mat-mdf18', name: 'MDF أبيض 18', type: 'MDF', supplier: '', code: 'MDF-W18', color: 'أبيض', thickness: 18, sheetW: 2440, sheetH: 1220, price: 1450, grain: false, kerf: 4, trim: 5 },
-    { id: 'mat-mel18', name: 'Melamine بيج 18', type: 'Melamine', supplier: '', code: 'MEL-B18', color: 'بيج', thickness: 18, sheetW: 2440, sheetH: 1220, price: 1600, grain: true, kerf: 4, trim: 5 },
-    { id: 'mat-mdf6', name: 'MDF ظهر 6', type: 'MDF', supplier: '', code: 'MDF-W6', color: 'أبيض', thickness: 6, sheetW: 2440, sheetH: 1220, price: 480, grain: false, kerf: 4, trim: 5 },
-    { id: 'mat-hdf3', name: 'HDF ظهر 3', type: 'HDF', supplier: '', code: 'HDF-W3', color: 'أبيض', thickness: 3, sheetW: 2440, sheetH: 1220, price: 300, grain: false, kerf: 3, trim: 5 }
+    { id: 'mat-mdf18', name: 'MDF أبيض 18', type: 'MDF', supplier: '', code: 'MDF-W18', color: 'أبيض', thickness: 18, sheetW: 2440, sheetH: 1220, price: 1450, grain: false, grainDir: 'length', kerf: 4, trim: 5 },
+    { id: 'mat-mel18', name: 'Melamine بيج 18', type: 'Melamine', supplier: '', code: 'MEL-B18', color: 'بيج', thickness: 18, sheetW: 2440, sheetH: 1220, price: 1600, grain: true, grainDir: 'length', kerf: 4, trim: 5 },
+    { id: 'mat-mdf6', name: 'MDF ظهر 6', type: 'MDF', supplier: '', code: 'MDF-W6', color: 'أبيض', thickness: 6, sheetW: 2440, sheetH: 1220, price: 480, grain: false, grainDir: 'length', kerf: 4, trim: 5 },
+    { id: 'mat-hdf3', name: 'HDF ظهر 3', type: 'HDF', supplier: '', code: 'HDF-W3', color: 'أبيض', thickness: 3, sheetW: 2440, sheetH: 1220, price: 300, grain: false, grainDir: 'length', kerf: 3, trim: 5 }
   ];
 
   var EDGES = [
