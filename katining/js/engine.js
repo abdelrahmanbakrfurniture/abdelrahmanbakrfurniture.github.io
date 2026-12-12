@@ -148,7 +148,6 @@
       var sh = Math.max(0, Math.round(num(comp.shelves)));
       var dr = Math.max(0, Math.round(num(comp.drawers)));
       var dlist = (comp.drawerList && comp.drawerList.length) ? comp.drawerList : null;
-      if (dlist) dr = dlist.length;
       var dor = Math.max(0, Math.round(num(comp.doors)));
       add('رف', 'Shelf', compW[c], shelfD, sh, body, grainOn, { front: 1 });
       if (sh > 0 && num(st.stiffenOver) > 0 && compW[c] > num(st.stiffenOver)) {
@@ -242,7 +241,7 @@
     var drawerFronts = 0;
     compsIn.forEach(function (c) {
       var dl = (c.drawerList && c.drawerList.length) ? c.drawerList : null;
-      var dr = dl ? dl.length : Math.max(0, Math.round(num(c.drawers)));
+      var dr = Math.max(0, Math.round(num(c.drawers)));
       drawerFronts += dr;
       for (var i = 0; i < dr; i++) {
         var ddi = (dl && dl[i] && num(dl[i].d) > 0) ? Math.min(num(dl[i].d), D) : Math.max(150, D - num(st.drawerDepthCut));
