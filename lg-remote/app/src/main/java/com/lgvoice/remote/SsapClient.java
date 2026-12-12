@@ -42,38 +42,8 @@ final class SsapClient {
 
     /** Newer firmware serves SSAP over TLS on 3001, so that is tried first. */
     private static final int[] PORTS = {3001, 3000};
-    private static final int MAX_ATTEMPTS_PER_PORT = 2;
+    private static final int MAX_ATTEMPTS_PER_PORT = 1;
     private static final long RETRY_DELAY_MS = 1200L;
-
-    /** Same manifest webOS clients use; the TV ignores a register without it. */
-    private static final String SIGNATURE =
-            "eyJhbGdvcml0aG0iOiJSU0EtU0hBMjU2Iiwia2V5SWQiOiJ0ZXN0LXNpZ25pbm"
-                    + "ctY2VydCIsInNpZ25hdHVyZVZlcnNpb24iOjF9.hrVRgjCwXVvE2OOSpDZ58hR"
-                    + "+59aFNwYDyjQgKk3auukd7pcegmE2CzPCa0bJ0ZsRAcKkCTJrWo5iDzNhMBWRy"
-                    + "aMOv5zWSrthlf7G128qvIlpMT0YNY+n/FaOHE73uLrS/g7swl3/qH/BGFG2Hu4"
-                    + "RlL48eb3lLKqTt2xKHdCs6Cd4RMfJPYnzgvI4BNrFUKsjkcu+WD4OO2A27Pq1n"
-                    + "50cMchmcaXadJhGrOqH5YmHdOCj5NSHzJYrsW0HPlpuAx/ECMeIZYDh6RMqaFM"
-                    + "2DXzdKX9NmmyqzJ3o/0lkk/N97gfVRLW5hA29yeAwaCViZNCP8iC9aO0q9fQoj"
-                    + "oa7NQnAtw==";
-
-    private static final String[] PERMISSIONS = {
-            "LAUNCH", "LAUNCH_WEBAPP", "APP_TO_APP", "CLOSE", "TEST_OPEN", "TEST_PROTECTED",
-            "CONTROL_AUDIO", "CONTROL_DISPLAY", "CONTROL_INPUT_JOYSTICK",
-            "CONTROL_INPUT_MEDIA_RECORDING", "CONTROL_INPUT_MEDIA_PLAYBACK", "CONTROL_INPUT_TV",
-            "CONTROL_POWER", "CONTROL_TV_SCREEN", "READ_APP_STATUS", "READ_CURRENT_CHANNEL",
-            "READ_INPUT_DEVICE_LIST", "READ_NETWORK_STATE", "READ_RUNNING_APPS",
-            "READ_TV_CHANNEL_LIST", "WRITE_NOTIFICATION_TOAST", "READ_POWER_STATE",
-            "READ_COUNTRY_INFO", "CONTROL_INPUT_TEXT", "CONTROL_MOUSE_AND_KEYBOARD",
-            "READ_INSTALLED_APPS", "READ_SETTINGS"
-    };
-
-    private static final String[] SIGNED_PERMISSIONS = {
-            "TEST_SECURE", "CONTROL_INPUT_TEXT", "CONTROL_MOUSE_AND_KEYBOARD",
-            "READ_INSTALLED_APPS", "READ_LGE_SDX", "READ_NOTIFICATIONS", "SEARCH",
-            "WRITE_SETTINGS", "WRITE_NOTIFICATION_ALERT", "CONTROL_POWER",
-            "READ_CURRENT_CHANNEL", "READ_RUNNING_APPS", "READ_UPDATE_INFO",
-            "UPDATE_FROM_REMOTE_APP", "READ_LGE_TV_INPUT_EVENTS", "READ_TV_CURRENT_TIME"
-    };
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Map<String, Callback> pending = new HashMap<String, Callback>();
@@ -148,7 +118,7 @@ final class SsapClient {
         if (listener != null) {
             listener.onAttempt(host, port, secure, attemptNo);
         }
-        log(prefix() + "محاولة " + attemptNo + (attemptNo == 1 ? " (payload قديم)" : " (manifest كامل)")
+        log(prefix() + "محاولة " + attemptNo + " (payload قديم)"
                 + (clientKey != null && clientKey.length() > 0 ? " مع client-key محفوظ" : " من غير client-key"));
         ws = new MiniWebSocket();
         ws.connect(host, port, secure, new MiniWebSocket.Stage() {
@@ -158,6 +128,16 @@ final class SsapClient {
                     @Override
                     public void run() {
                         log(prefix() + text);
+                    }
+                });
+            }
+
+            @Override
+            public void frame(final String raw) {
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        log("⇐ " + raw);
                     }
                 });
             }
@@ -207,7 +187,9 @@ final class SsapClient {
         try {
             msg.put("id", registerId());
             msg.put("type", "register");
-            JSONObject payload = attemptNo >= 2 ? registrationPayload() : legacyPayload();
+            // The full manifest is never sent: this TV answers it with
+            // "403 Pairing rejected: blacklisted certificate detected".
+            JSONObject payload = legacyPayload();
             if (clientKey != null && clientKey.length() > 0) {
                 payload.put("client-key", clientKey);
             }
@@ -232,57 +214,13 @@ final class SsapClient {
         return registerId;
     }
 
-    private static JSONObject registrationPayload() throws Exception {
-        JSONObject payload = new JSONObject();
-        payload.put("forcePairing", false);
-        payload.put("pairingType", "PROMPT");
-
-        JSONObject manifest = new JSONObject();
-        manifest.put("manifestVersion", 1);
-        manifest.put("appVersion", "1.1");
-
-        JSONArray perms = new JSONArray();
-        for (int i = 0; i < PERMISSIONS.length; i++) {
-            perms.put(PERMISSIONS[i]);
-        }
-        manifest.put("permissions", perms);
-
-        JSONObject signed = new JSONObject();
-        signed.put("appId", "com.lge.test");
-        signed.put("created", "20140509");
-        signed.put("vendorId", "com.lge");
-        signed.put("serial", "2f930e2d2cfe083771f68e4fe7bb07");
-        JSONObject appNames = new JSONObject();
-        appNames.put("", "LG Remote App");
-        appNames.put("ko-KR", "리모컨 앱");
-        signed.put("localizedAppNames", appNames);
-        JSONObject vendorNames = new JSONObject();
-        vendorNames.put("", "LG Electronics");
-        signed.put("localizedVendorNames", vendorNames);
-        JSONArray signedPerms = new JSONArray();
-        for (int i = 0; i < SIGNED_PERMISSIONS.length; i++) {
-            signedPerms.put(SIGNED_PERMISSIONS[i]);
-        }
-        signed.put("permissions", signedPerms);
-        manifest.put("signed", signed);
-
-        JSONArray signatures = new JSONArray();
-        JSONObject sig = new JSONObject();
-        sig.put("signature", SIGNATURE);
-        sig.put("signatureVersion", 1);
-        signatures.put(sig);
-        manifest.put("signatures", signatures);
-
-        payload.put("manifest", manifest);
-        return payload;
-    }
-
     private void onSocketFailed(int code, String detail) {
         if (stopped) {
             return;
         }
         if (registered || connected) {
             connected = false;
+            registered = false;
             failPending("انقطع الاتصال بالشاشة");
             if (listener != null) {
                 listener.onDisconnected(describeFailure(code, detail));
@@ -313,6 +251,7 @@ final class SsapClient {
         try {
             msg = new JSONObject(text);
         } catch (Exception e) {
+            log("⚠ مش قادر أقرا الرد كـ JSON: " + text);
             return;
         }
         String type = msg.optString("type", "");

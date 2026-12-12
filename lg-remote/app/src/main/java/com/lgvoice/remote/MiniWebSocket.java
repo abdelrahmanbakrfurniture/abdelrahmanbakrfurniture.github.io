@@ -38,6 +38,8 @@ final class MiniWebSocket {
 
     interface Stage {
         void stage(String text);
+
+        void frame(String raw);
     }
 
     interface Listener {
@@ -312,6 +314,9 @@ final class MiniWebSocket {
                 if (fin) {
                     String text = new String(message.toByteArray(), StandardCharsets.UTF_8);
                     message.reset();
+                    if (stage != null) {
+                        stage.frame(text.length() > 600 ? text.substring(0, 600) + "..." : text);
+                    }
                     if (listener != null) {
                         listener.onMessage(text);
                     }

@@ -137,11 +137,11 @@ public class MainActivity extends Activity {
             @Override
             public void onDisconnected(String reason) {
                 setStatus("مش متصل: " + reason, COLOR_ERR);
-                if (reason != null && reason.contains("رفضت المفتاح المحفوظ") && !pairingRetry) {
+                appendLog("الاتصال اتقطع. مش هعيد المحاولة لوحدي عشان ما نضربش الشاشة بالطلبات - "
+                        + "دوس اتصال لما تحب تجرب تاني.");
+                if (reason != null && reason.contains("رفضت المفتاح المحفوظ")) {
+                    appendLog("الشاشة رفضت المفتاح المحفوظ، هيتشال وتقدر تقترن من جديد بزرار اتصال.");
                     prefs.edit().remove(P_KEY).apply();
-                    setStatus("المفتاح القديم مش مقبول، باقترن من جديد - وافق على الرسالة على الشاشة",
-                            COLOR_WARN);
-                    connect(true);
                 }
             }
 
@@ -448,6 +448,12 @@ public class MainActivity extends Activity {
                 copyLog();
             }
         }), 1f);
+        addWeighted(logRow, outlineButton("اختبار", 0, new Runnable() {
+            @Override
+            public void run() {
+                testOneRequest();
+            }
+        }), 0.6f);
         addWeighted(logRow, outlineButton("امسح", 0, new Runnable() {
             @Override
             public void run() {
@@ -704,6 +710,21 @@ public class MainActivity extends Activity {
         if (logText != null) {
             logText.setText(logBuffer.toString());
         }
+    }
+
+    /** One controlled request, so a test does not turn into a burst of retries. */
+    private void testOneRequest() {
+        if (!tv.isConnected()) {
+            result("مش متصل، دوس اتصال الأول");
+            return;
+        }
+        appendLog("=== اختبار: getSystemInfo ===");
+        tv.request("ssap://system/getSystemInfo", null, new SsapClient.Callback() {
+            @Override
+            public void onResult(boolean ok, JSONObject payload, String error) {
+                result(ok ? "الشاشة ردت على الاختبار" : "الشاشة ما ردتش: " + error);
+            }
+        });
     }
 
     private void copyLog() {
@@ -1322,6 +1343,11 @@ public class MainActivity extends Activity {
                         keySocket.connect(host, port, secure, new MiniWebSocket.Stage() {
                             @Override
                             public void stage(String text) {
+                                appendLog("pointer: " + text);
+                            }
+
+                            @Override
+                            public void frame(String raw) {
                             }
                         }, new MiniWebSocket.Listener() {
                             @Override
