@@ -35,6 +35,7 @@
       matName: 'اسم اللوح', matType: 'النوع', supplier: 'المورد', color: 'اللون',
       thickness: 'السمك', sheetW: 'طول اللوح', sheetH: 'عرض اللوح', price: 'سعر اللوح',
       grainFlag: 'عرق', kerf: 'سلاح المنشار', trim: 'تنظيف الحواف',
+      grainDir: 'اتجاه عرق اللوح', grainLen: 'بالطول', grainWid: 'بالعرض', grainAxis: 'اتجاه العرق',
       edgeName: 'اسم الشريط', edgeThk: 'السمك', edgePrice: 'سعر المتر',
       noResults: 'ضيف وحدة الأول عشان يطلع الكاتينج.',
       strategy: 'الاستراتيجية', failPart: 'قطعة أكبر من اللوح',
@@ -98,6 +99,7 @@
       matName: 'Board name', matType: 'Type', supplier: 'Supplier', color: 'Colour',
       thickness: 'Thickness', sheetW: 'Board length', sheetH: 'Board width', price: 'Board price',
       grainFlag: 'Grain', kerf: 'Kerf', trim: 'Edge trim',
+      grainDir: 'Sheet grain', grainLen: 'Lengthwise', grainWid: 'Crosswise', grainAxis: 'Grain direction',
       edgeName: 'Edge name', edgeThk: 'Thickness', edgePrice: 'Price / m',
       noResults: 'Add a unit to see the cutting list.',
       strategy: 'Strategy', failPart: 'Part larger than the board',
@@ -374,6 +376,12 @@
         s.push('<path d="M' + (cx - r * 0.35) + ' ' + (cy - r * 0.5) + ' L' + cx + ' ' + (cy - r) + ' L' + (cx + r * 0.35) + ' ' + (cy - r * 0.5) + '" fill="none" stroke="#8a7376" stroke-width="' + (sw * 1.2) + '"/>');
       }
     });
+    // اتجاه عرق اللوح كله: سهم خفيف على محور العرق
+    var gd2 = (g.mat && g.mat.grainDir) || 'length';
+    var ax1 = gd2 === 'width' ? W / 2 : 0, ay1 = gd2 === 'width' ? 0 : H / 2;
+    var ax2 = gd2 === 'width' ? W / 2 : W, ay2 = gd2 === 'width' ? H : H / 2;
+    s.push('<line x1="' + ax1 + '" y1="' + ay1 + '" x2="' + ax2 + '" y2="' + ay2 + '" stroke="#7b1e2b" stroke-width="' + (sw * 3) + '" stroke-dasharray="' + (sw * 14) + ' ' + (sw * 12) + '" opacity="0.28"/>');
+    s.push('<text x="' + (W / 2) + '" y="' + (H - sw * 10) + '" font-size="' + (fs * 0.95) + '" text-anchor="middle" fill="#7b1e2b" opacity="0.75">' + esc(t('grainAxis') + ': ' + (gd2 === 'width' ? t('grainWid') : t('grainLen'))) + '</text>');
     s.push('</svg>');
     return s.join('');
   }
@@ -558,6 +566,7 @@
         '<td><input type="number" step="0.1" data-mf="sheetH" value="' + mm2cm(m.sheetH) + '"></td>' +
         '<td><input type="number" data-mf="price" value="' + m.price + '"></td>' +
         '<td><input type="checkbox" data-mf="grain"' + (m.grain ? ' checked' : '') + '></td>' +
+        '<td><select data-mf="grainDir"><option value="length"' + ((m.grainDir || 'length') === 'length' ? ' selected' : '') + '>' + t('grainLen') + '</option><option value="width"' + (m.grainDir === 'width' ? ' selected' : '') + '>' + t('grainWid') + '</option></select></td>' +
         '<td><input type="number" data-mf="kerf" value="' + m.kerf + '"></td>' +
         '<td><input type="number" data-mf="trim" value="' + m.trim + '"></td>' +
         '<td><button class="mini danger" data-delmat="' + i + '">×</button></td>' +
@@ -584,7 +593,7 @@
     $('view-materials').innerHTML =
       '<div class="card"><h2>' + t('materials') + '</h2>' +
         '<div class="tablewrap"><table class="mtable"><thead><tr>' +
-          ['matName', 'matType', 'code', 'color', 'thickness', 'sheetW', 'sheetH', 'price', 'grainFlag', 'kerf', 'trim', ''].map(function (k) {
+          ['matName', 'matType', 'code', 'color', 'thickness', 'sheetW', 'sheetH', 'price', 'grainFlag', 'grainDir', 'kerf', 'trim', ''].map(function (k) {
             var u2 = (k === 'sheetW' || k === 'sheetH') ? ' (' + t('cm') + ')' : (k === 'thickness' || k === 'kerf' || k === 'trim') ? ' (mm)' : '';
             return '<th>' + t(k) + u2 + '</th>';
           }).join('') +
