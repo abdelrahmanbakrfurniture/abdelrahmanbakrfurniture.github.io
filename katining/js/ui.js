@@ -44,7 +44,7 @@
       cuttingCostPerSheet: 'تكلفة تقطيع اللوح', reset: 'استرجاع الافتراضي',
       unitParts: 'قطع الوحدة', back: 'ظهر', side: 'جانب', top: 'سقف', bottom: 'قاعدة',
       shelf: 'رف', divider: 'فاصل', door: 'ضلفة', dfront: 'وش درج', plinth: 'وزرة', rail: 'عارضة',
-      z: 'تكبير', eAll: 'الأربعة', eFront: 'الأمامي', eFrontSides: 'أمامي + جانبين', eEnds: 'الجانبين', eLongs: 'الطوليين'
+      z: 'تكبير', eAll: 'الأربعة', eFront: 'الأمامي', eFrontSides: 'أمامي + جانبين', eEnds: 'الجانبين', eLongs: 'أمامي وخلفي', eBack: 'الخلفي', eLeft: 'يمين', eRight: 'شمال'
     },
     en: {
       app: 'Cutting list & optimization', brand: 'Abdelrahman Bakr Furniture',
@@ -84,7 +84,7 @@
       cuttingCostPerSheet: 'Cutting cost / sheet', reset: 'Reset defaults',
       unitParts: 'Unit parts', back: 'Back', side: 'Side', top: 'Top', bottom: 'Bottom',
       shelf: 'Shelf', divider: 'Divider', door: 'Door', dfront: 'Drawer front', plinth: 'Plinth', rail: 'Rail',
-      z: 'Zoom', eAll: 'All 4', eFront: 'Front', eFrontSides: 'Front + ends', eEnds: 'Ends', eLongs: 'Both long'
+      z: 'Zoom', eAll: 'All 4', eFront: 'Front', eFrontSides: 'Front + ends', eEnds: 'Ends', eLongs: 'Front + back', eBack: 'Back', eLeft: 'Left', eRight: 'Right'
     }
   };
 
@@ -100,13 +100,18 @@
   function fmt(v) { var x = Math.round(v * 10) / 10; return String(x); }
   function edgeLabel(p) {
     if (!p.edge || !p.edgeId) return '—';
-    var l = p.edge.l, s2 = p.edge.s;
-    if (l === 2 && s2 === 2) return t('eAll');
-    if (l === 1 && s2 === 0) return t('eFront');
-    if (l === 1 && s2 === 2) return t('eFrontSides');
-    if (l === 0 && s2 === 2) return t('eEnds');
-    if (l === 2 && s2 === 0) return t('eLongs');
-    return l + 'L+' + s2 + 'S';
+    var e = p.edge, f = e.front || 0, b = e.back || 0, l = e.left || 0, r = e.right || 0;
+    if (f && b && l && r) return t('eAll');
+    if (f && !b && !l && !r) return t('eFront');
+    if (!f && !b && l && r) return t('eEnds');
+    if (f && !b && l && r) return t('eFrontSides');
+    if (f && b && !l && !r) return t('eLongs');
+    var out = [];
+    if (f) out.push(t('eFront'));
+    if (b) out.push(t('eBack'));
+    if (l) out.push(t('eLeft'));
+    if (r) out.push(t('eRight'));
+    return out.join(' + ') || '—';
   }
 
   function money(v) { return (Math.round(v * 100) / 100).toLocaleString('en-GB', { maximumFractionDigits: 2 }); }
