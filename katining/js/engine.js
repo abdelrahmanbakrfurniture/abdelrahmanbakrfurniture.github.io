@@ -177,7 +177,7 @@
         }
         var autoH = autos ? (space - fixedH) / autos : 0;
         if (autos && autoH <= 0) {
-          warns.push({ ar: 'الأدراج: المقاسات المدخلة أكبر من مساحة القسم.', en: 'Drawers: the entered heights exceed the compartment space.' });
+          warns.push({ ar: 'الأدراج: المقاسات المدخلة أكبر من مساحة القسم.', en: 'Drawers: the entered heights exceed the compartment space.', block: true });
         }
         for (di = 0; di < dr; di++) {
           hh = (dlist && dlist[di] && num(dlist[di].h) > 0) ? num(dlist[di].h) : Math.max(0, autoH);
@@ -189,7 +189,8 @@
             var dfr = r1(sumF - space);
             warns.push({
               ar: 'الأدراج: مجموع الارتفاعات ' + r1(sumF) + ' مم، والمساحة المتاحة ' + r1(space) + ' مم — فرق ' + r1(Math.abs(dfr)) + ' مم ' + (dfr > 0 ? '(زيادة، مش هيدخل)' : '(فاضي)'),
-              en: 'Drawers: heights differ from the opening by ' + r1(Math.abs(dfr)) + ' mm.'
+              en: 'Drawers: heights differ from the opening by ' + r1(Math.abs(dfr)) + ' mm.',
+              block: true
             });
           }
         }
@@ -227,7 +228,7 @@
       var m = byId(mats, p.mat);
       var uw = num(m.sheetW) - 2 * num(m.trim), uh = num(m.sheetH) - 2 * num(m.trim);
       var fits = (p.w <= uw && p.h <= uh) || (!p.grainLocked && p.h <= uw && p.w <= uh);
-      if (!fits) warns.push({ ar: 'القطعة ' + p.nameAr + ' ' + p.w + '×' + p.h + ' أكبر من اللوح.', en: p.nameEn + ' ' + p.w + '×' + p.h + ' exceeds the board.' });
+      if (!fits) warns.push({ ar: 'القطعة ' + p.nameAr + ' ' + p.w + '×' + p.h + ' أكبر من اللوح — محتاج لوح أكبر أو تقسيم معتمد أو تعديل الوحدة.', en: p.nameEn + ' ' + p.w + '×' + p.h + ' exceeds the board - needs a bigger board, an approved split, or a redesigned unit.', block: true });
     });
 
     var doorLeaves = [], drawerDepths = [], shelfTotal = 0;
