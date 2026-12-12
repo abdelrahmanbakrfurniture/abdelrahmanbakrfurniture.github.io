@@ -4,6 +4,10 @@
 
   var EPS = 1e-6;
   function r1(x) { return Math.round(x * 10) / 10; }
+  function edgeLen(e, w, h) {
+    if (!e) return 0;
+    return ((e.front || 0) + (e.back || 0)) * w + ((e.left || 0) + (e.right || 0)) * h;
+  }
   function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
 
   function byId(list, id) {
@@ -53,12 +57,14 @@
     function add(nameAr, nameEn, w, h, qty, mat, grainLocked, edge, kind) {
       if (!(qty > 0) || w <= EPS || h <= EPS) return;
       if (!mat.grain) grainLocked = false; // خامة من غير عرق: القطعة تتقلب عادي
+      var e = edge || {};
+      var elen = edgeLen(e, w, h);
       parts.push({
         code: codePrefix + '-' + String(++seq).padStart(2, '0'),
         nameAr: nameAr, nameEn: nameEn,
         w: r1(w), h: r1(h), qty: Math.round(qty),
         mat: mat.id, grainLocked: !!grainLocked,
-        edge: edge || { l: 0, s: 0 }, edgeId: (edge && edge.l + edge.s > 0) ? (kind === 'door' ? edgeDoor : edgeBody) : null,
+        edge: e, edgeLen: r1(elen), edgeId: elen > 0 ? (kind === 'door' ? edgeDoor : edgeBody) : null,
         kind: kind || 'body'
       });
     }
@@ -102,35 +108,35 @@
 
     /* --- الجسم --- */
     if (assembly === 'topBottomFull') {
-      add('سقف', 'Top', W, D, 1, body, grainOn, { l: 1, s: 0 });
-      add('قاعدة', 'Bottom', W, D, 1, body, grainOn, { l: 1, s: 0 });
-      add('جانب', 'Side', H - 2 * t, D, 2, body, grainOn, { l: 1, s: 0 });
-      add('فاصل رأسي', 'Divider', H - 2 * t, D, divs, body, grainOn, { l: 1, s: 0 });
+      add('سقف', 'Top', W, D, 1, body, grainOn, { front: 1 });
+      add('قاعدة', 'Bottom', W, D, 1, body, grainOn, { front: 1 });
+      add('جانب', 'Side', H - 2 * t, D, 2, body, grainOn, { front: 1 });
+      add('فاصل رأسي', 'Divider', H - 2 * t, D, divs, body, grainOn, { front: 1 });
     } else {
-      add('جانب', 'Side', H, D, 2, body, grainOn, { l: 1, s: 0 });
+      add('جانب', 'Side', H, D, 2, body, grainOn, { front: 1 });
       if (spec.rails) {
-        add('قاعدة سفلية', 'Bottom panel', innerW, D, 1, body, false, { l: 1, s: 0 });
-        add('عارضة علوية', 'Top rail', innerW, railW, 2, body, false, { l: 0, s: 0 });
-        add('فاصل رأسي', 'Divider', H - plinth - t, D, divs, body, grainOn, { l: 1, s: 0 });
+        add('قاعدة سفلية', 'Bottom panel', innerW, D, 1, body, false, { front: 1 });
+        add('عارضة علوية', 'Top rail', innerW, railW, 2, body, false, null);
+        add('فاصل رأسي', 'Divider', H - plinth - t, D, divs, body, grainOn, { front: 1 });
       } else {
-        add('سقف', 'Top', innerW, D, 1, body, false, { l: 1, s: 0 });
-        add('قاعدة', 'Bottom', innerW, D, 1, body, false, { l: 1, s: 0 });
-        add('فاصل رأسي', 'Divider', H - 2 * t, D, divs, body, grainOn, { l: 1, s: 0 });
+        add('سقف', 'Top', innerW, D, 1, body, false, { front: 1 });
+        add('قاعدة', 'Bottom', innerW, D, 1, body, false, { front: 1 });
+        add('فاصل رأسي', 'Divider', H - 2 * t, D, divs, body, grainOn, { front: 1 });
       }
     }
 
     // وزرة
-    if (plinthH > 0) add('وزرة', 'Plinth', W, plinthH, 1, body, false, { l: 0, s: 0 });
+    if (plinthH > 0) add('وزرة', 'Plinth', W, plinthH, 1, body, false, null);
 
     // الظهر (بيتقسم شرايح لو أعرض من اللوح)
     var buw = num(back.sheetW) - 2 * num(back.trim), buh = num(back.sheetH) - 2 * num(back.trim);
     function addBack(w, h) {
       var fits = (w <= buw + EPS && h <= buh + EPS) || (h <= buw + EPS && w <= buh + EPS);
-      if (fits) { add('ظهر', 'Back', w, h, 1, back, false, { l: 0, s: 0 }); return; }
+      if (fits) { add('ظهر', 'Back', w, h, 1, back, false, null); return; }
       var strips = Math.ceil(w / buh);
-      if (strips < 2) { add('ظهر', 'Back', w, h, 1, back, false, { l: 0, s: 0 }); return; }
+      if (strips < 2) { add('ظهر', 'Back', w, h, 1, back, false, null); return; }
       var sw = w / strips;
-      for (var i = 0; i < strips; i++) add('ظهر ' + (i + 1) + '/' + strips, 'Back ' + (i + 1) + '/' + strips, sw, h, 1, back, false, { l: 0, s: 0 });
+      for (var i = 0; i < strips; i++) add('ظهر ' + (i + 1) + '/' + strips, 'Back ' + (i + 1) + '/' + strips, sw, h, 1, back, false, null);
     }
     if (backMode === 'overlay') addBack(W, H); else addBack(backInsetW, backInsetH);
 
@@ -142,20 +148,20 @@
       var sh = Math.max(0, Math.round(num(comp.shelves)));
       var dr = Math.max(0, Math.round(num(comp.drawers)));
       var dor = Math.max(0, Math.round(num(comp.doors)));
-      add('رف', 'Shelf', compW[c], shelfD, sh, body, grainOn, { l: 1, s: 0 });
+      add('رف', 'Shelf', compW[c], shelfD, sh, body, grainOn, { front: 1 });
       if (sh > 0 && num(st.stiffenOver) > 0 && compW[c] > num(st.stiffenOver)) {
-        add('تدعيم رف', 'Shelf stiffener', compW[c], 80, sh, body, false, { l: 0, s: 0 });
+        add('تدعيم رف', 'Shelf stiffener', compW[c], 80, sh, body, false, null);
       }
       // الضلف
       var frontW = W * compW[c] / (innerW || 1);
       if (dor > 0 && dr === 0) {
         if (u.doorType === 'sliding') {
           var sdW = frontW / dor + 25;
-          add('ضلفة جرار', 'Sliding door', frontH - 2 * gap - 40, sdW, dor, door, false, { l: 2, s: 2 }, 'door');
+          add('ضلفة جرار', 'Sliding door', frontH - 2 * gap - 40, sdW, dor, door, false, { front: 1, back: 1, left: 1, right: 1 }, 'door');
         } else {
           var dW = (frontW - (dor + 1) * gap) / dor;
           var dH = frontH - 2 * gap;
-          add('ضلفة', 'Door', dH, dW, dor, door, grainOn, { l: 2, s: 2 }, 'door');
+          add('ضلفة', 'Door', dH, dW, dor, door, grainOn, { front: 1, back: 1, left: 1, right: 1 }, 'door');
         }
       }
       // الأدراج
@@ -164,10 +170,10 @@
         var boxW = compW[c] - 2 * num(st.slideClear);
         var boxD = Math.max(150, D - num(st.drawerDepthCut));
         var boxH = Math.min(num(st.drawerBoxH), Math.max(80, fh - 40));
-        add('وش درج', 'Drawer front', fh, frontW - gap, dr, door, grainOn, { l: 2, s: 2 }, 'door');
-        add('جانب درج', 'Drawer side', boxD, boxH, 2 * dr, body, false, { l: 0, s: 0 });
-        add('مقدمة/خلف درج', 'Drawer front/back', boxW - 2 * t, boxH, 2 * dr, body, false, { l: 0, s: 0 });
-        add('قاع درج', 'Drawer bottom', boxW, boxD, dr, back, false, { l: 0, s: 0 });
+        add('وش درج', 'Drawer front', fh, frontW - gap, dr, door, grainOn, { front: 1, back: 1, left: 1, right: 1 }, 'door');
+        add('جانب درج', 'Drawer side', boxD, boxH, 2 * dr, body, false, null);
+        add('مقدمة/خلف درج', 'Drawer front/back', boxW - 2 * t, boxH, 2 * dr, body, false, null);
+        add('قاع درج', 'Drawer bottom', boxW, boxD, dr, back, false, null);
       }
       layoutComps.push({ x: x, w: compW[c], shelves: sh, drawers: dr, doors: dor, frontW: frontW });
       x += compW[c] + t;
@@ -193,5 +199,5 @@
     return { parts: parts, errors: [], warnings: warns, layout: layout };
   }
 
-  global.KAT_ENGINE = { buildUnitParts: buildUnitParts, validate: validate, typeSpec: typeSpec, byId: byId };
+  global.KAT_ENGINE = { buildUnitParts: buildUnitParts, validate: validate, typeSpec: typeSpec, byId: byId, edgeLen: edgeLen };
 })(typeof window !== 'undefined' ? window : globalThis);
