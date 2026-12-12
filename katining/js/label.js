@@ -49,5 +49,19 @@
     return '<svg class="barcode" viewBox="0 0 ' + x.toFixed(2) + ' ' + height + '" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' + bars.join('') + '</svg>';
   }
 
-  global.KAT_LABEL = { svg: svg, encode: encode };
+  // مصفوفة أشرطة الباركود بوحدات الموديول (للرسم على canvas)
+  function bars(text) {
+    var vals = encode(text), out = [], x = 0;
+    vals.forEach(function (v) {
+      var pat = P[v] || P[0];
+      for (var i = 0; i < pat.length; i++) {
+        var w = parseInt(pat[i], 10);
+        if (i % 2 === 0) out.push({ x: x, w: w });
+        x += w;
+      }
+    });
+    return out;
+  }
+
+  global.KAT_LABEL = { svg: svg, encode: encode, bars: bars };
 })(typeof window !== 'undefined' ? window : globalThis);
