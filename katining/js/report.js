@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  function edgeTotals(parts, edges) {
+  function edgeTotals(parts, edges, wastePct) {
     var byId = {};
     parts.forEach(function (p) {
       if (!p.edgeId || !p.edge) return;
@@ -10,6 +10,7 @@
       if (len <= 0) return;
       byId[p.edgeId] = (byId[p.edgeId] || 0) + len;
     });
+    var wf = 1 + (parseFloat(wastePct) || 0) / 100;
     return Object.keys(byId).map(function (id) {
       var e = null;
       for (var i = 0; i < edges.length; i++) if (edges[i].id === id) e = edges[i];
@@ -20,8 +21,8 @@
         color: e ? e.color : '',
         price: e ? e.price : 0,
         mm: byId[id],
-        meters: byId[id] / 1000,
-        cost: (byId[id] / 1000) * (e ? e.price : 0)
+        meters: (byId[id] / 1000) * wf,
+        cost: (byId[id] / 1000) * wf * (e ? e.price : 0)
       };
     }).sort(function (a, b) { return b.meters - a.meters; });
   }
