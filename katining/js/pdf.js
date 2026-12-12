@@ -251,7 +251,7 @@
           var wt = (S.lang === 'en' ? 'Wall ' : 'حائط ') + w.wall + ' — ' + (gg.W / 1000).toFixed(2) + (S.lang === 'en' ? ' m' : ' م') +
                    (S.project.ceiling ? ('  (' + (S.lang === 'en' ? 'ceiling ' : 'السقف ') + (num(S.project.ceiling) / 1000).toFixed(2) + (S.lang === 'en' ? ' m)' : ' م)')) : '');
           txt(cx0, wt, PW - 14, 100, 11, { weight: 'bold' });
-          ELEV.drawCanvas(cx0, S, w, resOf, 16, 112, PW - 32, 100000, t);
+          ELEV.drawCanvas(cx0, S, w, resOf, 16, 112, PW - 32, 0, t, (PW - 32) / gg.W);
           var legY = 560;
           var items = [
             { c: '#6d6d6d', ar: 'ضلف', en: 'Doors' },
