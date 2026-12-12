@@ -65,6 +65,8 @@
       draftHint: 'أي بند مفتوح تحت بيخلي كل التصدير مكتوب عليه «مسودة — مش للتصنيع» لحد ما يتحل.',
       goUnit: 'اذهب للوحدة', blockedTitle: 'قطع أكبر من اللوح — مش هتتقطع',
       blockedHint: 'مفيش أي قطعة بتتصغر لوحدها. اختار: لوح أكبر، أو تقسيم معتمد، أو تعديل الوحدة.',
+      elev: 'الرسم التوضيحي', wallNo: 'الحيطة', appliance: 'الجهاز في الوحدة', ceiling: 'ارتفاع السقف (سم)',
+      printElev: 'طباعة الرسم', elevNone: 'بدون جهاز', baseH: 'الارتفاع عن الأرض (سم)',
       v3d: 'معاينة 3D', run3d: 'الصف كله (بالترتيب)', unit3d: 'وحدة واحدة',
       openDoors: 'فتح الضلف والأدراج', hideDoors: 'إخفاء الضلف', reset3d: 'إعادة ضبط',
       hint3d: 'اسحب بإصبع للتدوير، إصبعين للتقريب والتحريك. المقاسات بالمليمتر.',
@@ -129,6 +131,8 @@
       draftHint: 'Any open item below marks every export "DRAFT - not for production" until it is cleared.',
       goUnit: 'Go to unit', blockedTitle: 'Parts bigger than the board - they will not be cut',
       blockedHint: 'No part is ever shrunk automatically. Choose: a bigger board, an approved split, or redesign the unit.',
+      elev: 'Elevation', wallNo: 'Wall', appliance: 'Appliance in unit', ceiling: 'Ceiling height (cm)',
+      printElev: 'Print elevation', elevNone: 'No appliance', baseH: 'Height above floor (cm)',
       v3d: '3D preview', run3d: 'Whole run (in order)', unit3d: 'Single unit',
       openDoors: 'Open doors & drawers', hideDoors: 'Hide doors', reset3d: 'Reset view',
       hint3d: 'Drag with one finger to rotate, two fingers to zoom and pan. Sizes in mm.',
@@ -203,7 +207,7 @@
       bodyMat: 'mat-mdf18', backMat: 'mat-mdf6', doorMat: 'mat-mdf18',
       assembly: 'sidesFull', backMode: 'inset', doorType: 'hinged',
       grain: 'lock', edgeBody: 'edge-pvc1', edgeDoor: 'edge-pvc2',
-      doorGap: 3, drawerGap: 3,
+      doorGap: 3, drawerGap: 3, wall: 1, base: typeId === 'kitchenWall' ? 1450 : 0, appliance: '',
       comps: [{ shelves: d.shelves, drawers: d.drawers || 0, doors: d.doors || 0, width: null }]
     };
   }
@@ -516,6 +520,9 @@
         dimField('h', 'h', u.h) +
         dimField('d', 'd', u.d) +
         '<label>' + t('count') + '<input type="number" min="1" step="1" data-f="count" value="' + u.count + '"></label>' +
+        '<label>' + t('wallNo') + '<input type="number" min="1" step="1" data-f="wall" value="' + (u.wall || 1) + '"></label>' +
+        '<label>' + t('baseH') + '<input type="number" min="0" step="1" data-f="base" value="' + mm2cm(u.base || 0) + '"></label>' +
+        '<label>' + t('appliance') + '<select data-f="appliance">' + (window.ELEV ? ELEV.APPS : []).map(function (ap) { return '<option value="' + ap.id + '"' + ((u.appliance || '') === ap.id ? ' selected' : '') + '>' + esc(ap[S.lang] || ap.ar) + '</option>'; }).join('') + '</select></label>' +
         '<label>' + t('bodyMat') + '<select data-f="bodyMat">' + matOpts(u.bodyMat) + '</select></label>' +
         '<label>' + t('backMat') + '<select data-f="backMat">' + matOpts(u.backMat) + '</select></label>' +
         '<label>' + t('doorMat') + '<select data-f="doorMat">' + matOpts(u.doorMat) + '</select></label>' +
@@ -543,6 +550,7 @@
       '<label>' + t('projectName') + '<input id="projName" value="' + esc(S.project.name) + '"></label>' +
       '<label>' + t('clientName') + '<input id="projClient" value="' + esc(S.project.client) + '"></label>' +
       '<label class="projnote">' + t('noteProject') + '<input id="projNote" value="' + esc(S.project.note || '') + '" placeholder="' + esc(t('noteProjectPh')) + '"></label>' +
+      '<label>' + t('ceiling') + '<input id="projCeiling" type="number" step="1" value="' + mm2cm(S.project.ceiling || 2550) + '"></label>' +
       '<div class="addrow"><select id="newType">' + D.TYPES.map(function (tp) { return '<option value="' + tp.id + '">' + esc(tp[S.lang] || tp.ar) + '</option>'; }).join('') + '</select>' +
       '<button class="btn" id="addUnit">+ ' + t('addUnit') + '</button></div>' +
       '<div class="addrow io"><button class="btn ghost" id="impJson2">📂 ' + t('openProject') + '</button>' +
@@ -756,17 +764,42 @@
     renderResults();
   }
 
+  /* ---------------- الرسم التوضيحي ---------------- */
+
+  function renderElev() {
+    var el = $('view-elev');
+    if (!el || !window.ELEV) return;
+    var L = S.lang === 'en';
+    var resOf = function (u) { return E.buildUnitParts(u, { materials: S.materials, settings: S.settings }); };
+    var walls = ELEV.walls(S);
+    var d = new Date();
+    var date = d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
+    var h = '<div class="card elevcard">' +
+      '<div class="ehead">' +
+        '<div class="elogo">AB</div>' +
+        '<div class="etitle"><strong>' + esc(S.project.name || t('projectName')) + '</strong><span>' + esc(S.project.client || '') + '</span></div>' +
+        '<div class="edate">' + (L ? 'Date: ' : 'التاريخ: ') + date + '</div>' +
+      '</div>' +
+      (isDraft() ? '<div class="draftline">⚠ ' + t('draftBadge') + '</div>' : '') +
+      (walls.length ? walls.map(function (w) { return '<div class="ewall">' + ELEV.svg(S, w, resOf) + '</div>'; }).join('') : '<p class="hint">' + (L ? 'Add units first.' : 'ضيف وحدات الأول.') + '</p>') +
+      ELEV.legendHTML(S) +
+      '<div class="addrow no-print" style="margin-top:10px"><button class="btn ghost" id="printElev">🖨 ' + t('printElev') + '</button></div>' +
+      '</div>';
+    el.innerHTML = h;
+  }
+
   /* ---------------- الأحداث ---------------- */
 
   function setView(v) {
     view = v;
     Array.prototype.forEach.call(document.querySelectorAll('.tabbtn'), function (b) { b.classList.toggle('on', b.dataset.view === v); });
-    ['units', 'materials', 'results', '3d'].forEach(function (k) {
+    ['units', 'materials', 'results', 'elev', '3d'].forEach(function (k) {
       var el2 = $('view-' + k);
       if (el2) el2.hidden = (k !== v);
     });
     try { history.replaceState(null, '', '#' + v); } catch (e) {}
     if (v === 'results') refresh();
+    if (v === 'elev') renderElev();
     if (v === '3d') render3d();
   }
 
@@ -882,6 +915,7 @@
       if (e.target.id === 'expJson' || e.target.id === 'expJson2') { exportJson(); return; }
       if (e.target.id === 'impJson' || e.target.id === 'impJson2') { openImport(); return; }
       if (e.target.id === 'doPrint') { exportPdf(); return; }
+      if (e.target.id === 'printElev') { window.print(); return; }
     });
 
     document.addEventListener('change', function (e) {
@@ -916,6 +950,7 @@
       if (el.id === 'projName') { S.project.name = el.value; save(); return; }
       if (el.id === 'projClient') { S.project.client = el.value; save(); return; }
       if (el.id === 'projNote') { S.project.note = el.value; save(); updateFlags(); return; }
+      if (el.id === 'projCeiling') { S.project.ceiling = cm2mm(el.value); save(); if (view === 'elev') renderElev(); return; }
       var card = el.closest('.unit');
       if (card) {
         var i = parseInt(card.dataset.i, 10);
