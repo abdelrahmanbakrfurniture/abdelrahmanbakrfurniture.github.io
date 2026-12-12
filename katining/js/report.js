@@ -5,8 +5,9 @@
   function edgeTotals(parts, edges) {
     var byId = {};
     parts.forEach(function (p) {
-      if (!p.edgeId || !p.edge || (p.edge.l + p.edge.s) === 0) return;
-      var len = (p.edge.l * p.w + p.edge.s * p.h) * p.qty;
+      if (!p.edgeId || !p.edge) return;
+      var len = (((p.edge.front || 0) + (p.edge.back || 0)) * p.w + ((p.edge.left || 0) + (p.edge.right || 0)) * p.h) * p.qty;
+      if (len <= 0) return;
       byId[p.edgeId] = (byId[p.edgeId] || 0) + len;
     });
     return Object.keys(byId).map(function (id) {
