@@ -170,9 +170,15 @@
       var m = g.mat;
       // تكرار القطع حسب العدد
       var inst = [];
+      var gd = (m.grainDir || 'length');
       g.parts.forEach(function (p) {
         var q = Math.max(1, Math.round(p.qty || 1));
-        for (var i = 0; i < q; i++) inst.push({ code: p.code, nameAr: p.nameAr, nameEn: p.nameEn, w: p.w, h: p.h, mat: p.mat, grainLocked: p.grainLocked, edge: p.edge, edgeId: p.edgeId, unit: p.unit, idx: i + 1, total: q });
+        for (var i = 0; i < q; i++) {
+          var one = { code: p.code, nameAr: p.nameAr, nameEn: p.nameEn, w: p.w, h: p.h, mat: p.mat, grainLocked: p.grainLocked, edge: p.edge, edgeId: p.edgeId, unit: p.unit, idx: i + 1, total: q };
+          // لو العرق بيجري بالعرض، القطعة المقفولة عرقها بتتلف 90° على اللوح
+          if (p.grainLocked && gd === 'width') { var tw = one.w; one.w = one.h; one.h = tw; one.grainRotated = true; }
+          inst.push(one);
+        }
       });
       g.parts = inst;
       var kerf = num(m.kerf, settings.kerfDefault);
