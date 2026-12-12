@@ -214,7 +214,7 @@
     pg.y = by + 56;
 
     section(pg, t('totalCost'));
-    table(pg, [{ t: '', w: 380 }, { t: cur, w: 100, a: 'left' }], [
+    table(pg, [{ t: '', w: 400 }, { t: cur, w: 165, a: 'left' }], [
       [t('boardCost'), money(last.costs.boards)],
       [t('edgeCost'), money(last.costs.edge)],
       [t('cuttingCost'), money(last.costs.cutting)],
@@ -228,17 +228,17 @@
       rowsB.push([g.mat.name, g.mat.thickness + ' mm', g.sheets, num(g.util) + '%', num(g.waste) + '%', money(g.sheets * g.mat.price)]);
     });
     table(pg, [
-      { t: t('material'), w: 150 }, { t: t('thickness'), w: 55, a: 'center' },
-      { t: t('sheets'), w: 45, a: 'center' }, { t: t('util'), w: 50, a: 'center' },
-      { t: t('waste'), w: 50, a: 'center' }, { t: t('boardCost'), w: 90, a: 'left' }
+      { t: t('material'), w: 185 }, { t: t('thickness'), w: 62, a: 'center' },
+      { t: t('sheets'), w: 62, a: 'center' }, { t: t('util'), w: 76, a: 'center' },
+      { t: t('waste'), w: 70, a: 'center' }, { t: t('boardCost'), w: 110, a: 'left' }
     ], rowsB);
 
     section(pg, t('edgeTotals'));
     var rowsE = last.edgeTot.map(function (e) { return [e.name, num(e.thickness) + ' mm', num(e.meters) + ' ' + t('meters'), money(e.cost)]; });
     if (!rowsE.length) rowsE.push(['—', '—', '0', '0']);
     table(pg, [
-      { t: t('edgeName'), w: 180 }, { t: t('edgeThk'), w: 70, a: 'center' },
-      { t: t('meters'), w: 130, a: 'center' }, { t: t('boardCost'), w: 100, a: 'left' }
+      { t: t('edgeName'), w: 195 }, { t: t('edgeThk'), w: 80, a: 'center' },
+      { t: t('meters'), w: 140, a: 'center' }, { t: t('boardCost'), w: 150, a: 'left' }
     ], rowsE);
 
     section(pg, t('hardware'));
@@ -247,9 +247,9 @@
     });
     if (!rowsH.length) rowsH.push(['—', '', '', '', '']);
     table(pg, [
-      { t: t('hwName'), w: 210 }, { t: t('qty'), w: 55, a: 'center' },
-      { t: t('hwUnit'), w: 70, a: 'center' }, { t: t('hwPrice'), w: 75, a: 'left' },
-      { t: t('hwCost'), w: 70, a: 'left' }
+      { t: t('hwName'), w: 185 }, { t: t('qty'), w: 55, a: 'center' },
+      { t: t('hwUnit'), w: 70, a: 'center' }, { t: t('hwPrice'), w: 95, a: 'left' },
+      { t: t('hwCost'), w: 160, a: 'left' }
     ], rowsH);
 
     // قائمة القطع
@@ -258,7 +258,7 @@
       g.bins.forEach(function (bin, bi) { bin.items.forEach(function (it) { sheetOf[it.part.code] = bi + 1; }); });
     });
     pg.page();
-    section(pg, t('partsTable') + ' — ' + last.parts.length + ' ' + t('part'));
+    section(pg, t('partsTable') + ' — ' + last.totals.count + ' ' + t('partsCount'));
     table(pg, [
       { t: t('code'), w: 58 }, { t: t('part'), w: 108 }, { t: t('unit'), w: 66 },
       { t: t('size'), w: 88, a: 'center' }, { t: t('qty'), w: 32, a: 'center' },
@@ -284,8 +284,8 @@
       g.bins.forEach(function (bin) {
         if (bin.isOffcut) return;
         sheetNo++;
-        pg.need(330);
-        if (pg.y > PH - 340) pg.page();
+        pg.need(238);
+        if (pg.y + 234 > PH - 32) pg.page();
         drawSheet(pg, bin, g, sheetNo, t);
         pg.y += 6;
       });
@@ -311,7 +311,7 @@
     txt(x, t('sheet') + ' ' + no + ' — ' + g.mat.name + ' ' + g.mat.thickness + 'mm — ' + num(bin.util) + '%', PW - 14, top + 10, 9.5, { weight: 'bold' });
     txt(x, num(bin.w) + ' × ' + num(bin.h) + ' mm', 14, top + 10, 8.5, { color: MID, align: 'left' });
 
-    var boxW = 400, boxH = 230, bx = PW - 14 - boxW, by = top + 16;
+    var boxW = 400, boxH = 196, bx = PW - 14 - boxW, by = top + 15;
     var s = Math.min(boxW / bin.w, boxH / bin.h);
     var w = bin.w * s, h = bin.h * s;
     var ox = bx + (boxW - w) / 2, oy = by + (boxH - h) / 2;
@@ -335,7 +335,7 @@
     var listX = bx - 10, ly = top + 20, n = items.length;
     txt(x, t('partsTable'), listX, ly, 8, { weight: 'bold', color: BURG });
     ly += 10;
-    var maxRows = 22, shown = Math.min(n, maxRows);
+    var maxRows = 19, shown = Math.min(n, maxRows);
     for (var i = 0; i < shown; i++) {
       var it = items[i];
       var line = (i + 1) + '. ' + it.part.code + ' ' + num(it.w) + '×' + num(it.h) + ' (' + it.part.unit + ')';
