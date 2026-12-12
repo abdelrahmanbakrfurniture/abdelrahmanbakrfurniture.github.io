@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  var D = global.KAT_DATA, E = global.KAT_ENGINE, N = global.KAT_NEST, R = global.KAT_REPORT, L = global.KAT_LABEL, X = global.KAT_EXPORT, PD = global.KAT_PDF;
+  var D = global.KAT_DATA, E = global.KAT_ENGINE, N = global.KAT_NEST, R = global.KAT_REPORT, L = global.KAT_LABEL, X = global.KAT_EXPORT, PD = global.KAT_PDF, V3 = global.KAT_3D;
   var LS_KEY = 'katining.v1';
 
   var I18N = {
@@ -58,6 +58,9 @@
       drawerSizes: 'مقاسات الأدراج', addDrawer: 'إضافة درج', drHeight: 'الارتفاع (سم)', drDepth: 'العمق (سم)',
       auto2: 'تلقائي', drSpace: 'المساحة', drAutoN: 'تلقائي بـ', drFits: 'مظبوط — المساحة',
       drOver: 'زيادة عن المساحة', drLeft: 'متبقي فاضي', drUnit: 'سم',
+      v3d: 'معاينة 3D', run3d: 'الصف كله (بالترتيب)', unit3d: 'وحدة واحدة',
+      openDoors: 'فتح الضلف والأدراج', hideDoors: 'إخفاء الضلف', reset3d: 'إعادة ضبط',
+      hint3d: 'اسحب بإصبع للتدوير، إصبعين للتقريب والتحريك. المقاسات بالمليمتر.',
       z: 'تكبير', eAll: 'الأربعة', eFront: 'الأمامي', eFrontSides: 'أمامي + جانبين', eEnds: 'الجانبين', eLongs: 'أمامي وخلفي', eBack: 'الخلفي', eLeft: 'يمين', eRight: 'شمال'
     },
     en: {
@@ -112,6 +115,9 @@
       drawerSizes: 'Drawer sizes', addDrawer: 'Add drawer', drHeight: 'Height (cm)', drDepth: 'Depth (cm)',
       auto2: 'auto', drSpace: 'Space', drAutoN: 'auto at', drFits: 'Fits - space',
       drOver: 'Over the space by', drLeft: 'Left over', drUnit: 'cm',
+      v3d: '3D preview', run3d: 'Whole run (in order)', unit3d: 'Single unit',
+      openDoors: 'Open doors & drawers', hideDoors: 'Hide doors', reset3d: 'Reset view',
+      hint3d: 'Drag with one finger to rotate, two fingers to zoom and pan. Sizes in mm.',
       z: 'Zoom', eAll: 'All 4', eFront: 'Front', eFrontSides: 'Front + ends', eEnds: 'Ends', eLongs: 'Front + back', eBack: 'Back', eLeft: 'Left', eRight: 'Right'
     }
   };
@@ -468,7 +474,8 @@
       (errs.length ? '<div class="u-err">' + errs.map(esc).join('<br>') + '</div>' : '') +
       (warns.length ? '<div class="u-warn">' + warns.map(esc).join('<br>') + '</div>' : '') +
       '<div class="u-preview">' + elevSVG(u, res) + '</div>' +
-      '<div class="u-foot">' + res.parts.reduce(function (s, p) { return s + p.qty; }, 0) + ' ' + t('partsCount') + '</div>' +
+      '<div class="u-foot"><span>' + res.parts.reduce(function (s, p) { return s + p.qty; }, 0) + ' ' + t('partsCount') + '</span>' +
+        '<button class="mini" data-view3d="' + i + '">3D</button></div>' +
     '</div>';
   }
 
@@ -692,11 +699,13 @@
   function setView(v) {
     view = v;
     Array.prototype.forEach.call(document.querySelectorAll('.tabbtn'), function (b) { b.classList.toggle('on', b.dataset.view === v); });
-    ['units', 'materials', 'results'].forEach(function (k) {
-      $('view-' + k).hidden = (k !== v);
+    ['units', 'materials', 'results', '3d'].forEach(function (k) {
+      var el2 = $('view-' + k);
+      if (el2) el2.hidden = (k !== v);
     });
     try { history.replaceState(null, '', '#' + v); } catch (e) {}
     if (v === 'results') refresh();
+    if (v === '3d') render3d();
   }
 
   function bind() {
@@ -782,6 +791,8 @@
         }
         return;
       }
+      var v3b = e.target.closest('[data-view3d]');
+      if (v3b) { v3sel = v3b.dataset.view3d; setView('3d'); return; }
       var zb = e.target.closest('[data-zoom]');
       if (zb) {
         var sh = zb.closest('.sheet');
@@ -1142,6 +1153,68 @@
     });
   }
 
+  /* ---------------- معاينة 3D ---------------- */
+
+  var v3 = null, v3sel = 'run', v3mode = { open: false, hide: false };
+
+  function u3IsBase(lay) { return (lay.plinthH || 0) > 0 || lay.H > 1200; }
+
+  function unit3dModel(u) {
+    var res = E.buildUnitParts(u, { materials: S.materials, settings: S.settings });
+    var m = V3.boxesFor(u, res, v3mode, S.materials);
+    return { boxes: m.boxes, lay: m.lay };
+  }
+
+  function run3dModel() {
+    var all = [], xoff = 0, maxTop = 0, maxD = 0;
+    var models = S.project.units.map(unit3dModel);
+    models.forEach(function (m) {
+      if (!m.lay) return;
+      if (u3IsBase(m.lay)) maxTop = Math.max(maxTop, m.lay.H);
+      maxD = Math.max(maxD, m.lay.D);
+    });
+    models.forEach(function (m) {
+      if (!m.lay) return;
+      var yb = u3IsBase(m.lay) ? 0 : Math.max(0, maxTop - m.lay.H);
+      m.boxes.forEach(function (b) { b.x0 += xoff; b.x1 += xoff; b.y0 += yb; b.y1 += yb; });
+      all = all.concat(m.boxes);
+      xoff += m.lay.W + 2;
+    });
+    return { boxes: all, lay: { W: Math.max(1, xoff - 2), H: Math.max(1, maxTop || 700), D: Math.max(1, maxD || 600) } };
+  }
+
+  function render3d() {
+    if (!$('v3cv')) {
+      var h = '<div class="card v3card">' +
+        '<div class="v3bar"><select id="v3sel"></select></div>' +
+        '<div class="v3bar">' +
+          '<button class="mini" id="v3open">' + t('openDoors') + '</button>' +
+          '<button class="mini" id="v3hide">' + t('hideDoors') + '</button>' +
+          '<button class="mini" id="v3reset">' + t('reset3d') + '</button>' +
+        '</div>' +
+        '<canvas id="v3cv" class="v3cv"></canvas>' +
+        '<p class="hint">' + t('hint3d') + '</p>' +
+        '</div>';
+      $('view-3d').innerHTML = h;
+      v3 = V3.create($('v3cv'), {});
+    }
+    var sel = $('v3sel');
+    if (sel) {
+      sel.innerHTML = S.project.units.map(function (u, i) {
+        return '<option value="' + i + '">' + esc(u.code + ' · ' + u.name + ' · ' + mm2cm(u.w) + '×' + mm2cm(u.h) + '×' + mm2cm(u.d) + ' ' + t('cm')) + '</option>';
+      }).join('') + '<option value="run">' + t('run3d') + '</option>';
+      if (v3sel !== 'run' && !S.project.units[parseInt(v3sel, 10)]) v3sel = 'run';
+      sel.value = v3sel;
+      sel.onchange = function () { v3sel = sel.value; render3d(); };
+    }
+    var b1 = $('v3open'), b2 = $('v3hide'), b3 = $('v3reset');
+    if (b1) { b1.className = 'mini' + (v3mode.open ? ' on' : ''); b1.onclick = function () { v3mode.open = !v3mode.open; v3mode.hide = false; render3d(); }; }
+    if (b2) { b2.className = 'mini' + (v3mode.hide ? ' on' : ''); b2.onclick = function () { v3mode.hide = !v3mode.hide; v3mode.open = false; render3d(); }; }
+    if (b3) b3.onclick = function () { if (v3) v3.reset(); };
+    var model = (v3sel === 'run') ? run3dModel() : unit3dModel(S.project.units[parseInt(v3sel, 10)]);
+    if (v3) { v3.cv = $('v3cv'); v3.ctx = v3.cv.getContext('2d'); v3.setModel(model); }
+  }
+
   /* ---------------- البداية ---------------- */
 
   function init() {
@@ -1158,7 +1231,7 @@
     compute();
     renderResults();
     var h = (location.hash || '').replace('#', '');
-    setView(h === 'materials' || h === 'results' ? h : 'units');
+    setView(h === 'materials' || h === 'results' || h === '3d' ? h : 'units');
     var tb = $('toolbar');
     tb.innerHTML =
       '<button class="mini primary" id="expPdf">' + t('pdfReport') + '</button>' +
