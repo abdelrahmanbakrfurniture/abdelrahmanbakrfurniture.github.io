@@ -24,8 +24,9 @@
 ### لو الاتصال فشل
 
 التطبيق بيجرب بورت **3001** (wss، اتصال آمن بشهادة الشاشة نفسها، والشهادة دي بيقبلها
-التطبيق زي ما هي) الأول، وبعدين **3000** (ws عادي)، وبيمشي على مرحلتين: manifest كامل
-الأول وبعدين payload webOS 2.x القديم. وبيحاول مرتين على كل بورت.
+التطبيق زي ما هي) الأول، وبعدين **3000** (ws عادي). وعلى كل بورت بيبعت الأول
+**payload webOS 2.x القديم** (اللي الشاشات بتقبله)، ولو فشل بيجرب الـ **manifest الكامل**.
+مفتاح الاقتران (client-key) بيتحفظ وبيتبعت في كل مرة، فالموافقة بتتطلب مرة واحدة بس.
 
 في كارت **التشخيص** في التطبيق بيتكتب كل خطوة بالتفصيل: هل الـ TCP اتصل، إيه نسخة
 الـ TLS والـ cipher، هل الـ WebSocket رجع 101، اتبعت register ولا لأ، والشاشة ردت ولا
@@ -78,9 +79,9 @@ cd lg-remote
 
 ## ملاحظات فنية
 
-- `SsapClient` بيعمل register بـ `pairingType: PROMPT` مع الـ manifest الكامل اللي webOS
-  بيطلبه (signed + signatures + permissions) وبيحفظ `client-key`. بيجرب 3001 (wss) ثم 3000 (ws)،
-  وعلى المحاولة التانية لكل بورت بيبعت payload webOS 2.x من غير manifest.
+- `SsapClient` بيعمل register بـ `pairingType: PROMPT`: المحاولة الأولى بـ payload webOS 2.x،
+  والتانية بالـ manifest الكامل (signed + signatures + permissions). بيجرب 3001 (wss) ثم 3000 (ws)
+  وبيحفظ `client-key` ويبعته في كل register بعد كده. كل request ورد بيتكتب في التشخيص.
 - `SsdpDiscovery` بيدوّر على الشاشة بـ M-SEARCH (webos-second-screen و MediaRenderer).
 - `MiniWebSocket` تنفيذ صغير لـ RFC 6455 (ماسك، ping/pong، تجميع الإطارات) بدون أي مكتبات خارجية.
 - الأوامر الصوتية بـ `SpeechRecognizer` بلغة `ar-EG` (محرك جوجل الموجود على الجهاز).

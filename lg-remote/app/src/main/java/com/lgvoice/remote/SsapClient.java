@@ -148,12 +148,18 @@ final class SsapClient {
         if (listener != null) {
             listener.onAttempt(host, port, secure, attemptNo);
         }
-        log(prefix() + "محاولة " + attemptNo + (attemptNo == 1 ? " (manifest كامل)" : " (payload قديم)"));
+        log(prefix() + "محاولة " + attemptNo + (attemptNo == 1 ? " (payload قديم)" : " (manifest كامل)")
+                + (clientKey != null && clientKey.length() > 0 ? " مع client-key محفوظ" : " من غير client-key"));
         ws = new MiniWebSocket();
         ws.connect(host, port, secure, new MiniWebSocket.Stage() {
             @Override
-            public void stage(String text) {
-                log(prefix() + text);
+            public void stage(final String text) {
+                handler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        log(prefix() + text);
+                    }
+                });
             }
         }, new MiniWebSocket.Listener() {
             @Override
@@ -201,7 +207,11 @@ final class SsapClient {
         try {
             msg.put("id", registerId());
             msg.put("type", "register");
-            msg.put("payload", attemptNo >= 2 ? legacyPayload() : registrationPayload());
+            JSONObject payload = attemptNo >= 2 ? registrationPayload() : legacyPayload();
+            if (clientKey != null && clientKey.length() > 0) {
+                payload.put("client-key", clientKey);
+            }
+            msg.put("payload", payload);
         } catch (Exception ignored) {
         }
         ws.sendText(msg.toString());
@@ -356,6 +366,13 @@ final class SsapClient {
     }
 
     private void finish(String id, boolean ok, JSONObject payload, String error) {
+        if (ok && payload != null && payload.has("returnValue") && !payload.optBoolean("returnValue", true)) {
+            ok = false;
+            String text = payload.optString("errorText", "");
+            error = text.length() > 0 ? text : "الشاشة رجعت returnValue=false";
+        }
+        log("← " + id + " " + (ok ? "ok " : "ERROR ") + (payload == null ? "" : payload.toString())
+                + (error == null ? "" : (" [" + error + "]")));
         Callback cb;
         synchronized (pending) {
             cb = pending.remove(id);
@@ -409,6 +426,7 @@ final class SsapClient {
         Runnable timeout = new Runnable() {
             @Override
             public void run() {
+                log("⏱ مفيش رد على " + id + " خلال 10 ثواني");
                 finish(id, false, null, "الشاشة ما ردتش (انتهت المهلة)");
             }
         };
@@ -416,6 +434,7 @@ final class SsapClient {
             timeouts.put(id, timeout);
         }
         handler.postDelayed(timeout, 10000);
+        log("→ " + uri + " " + (payload == null ? "{}" : payload.toString()) + "  (id=" + id + ")");
         ws.sendText(msg.toString());
     }
 

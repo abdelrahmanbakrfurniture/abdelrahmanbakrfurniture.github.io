@@ -67,6 +67,7 @@ public class MainActivity extends Activity {
     private boolean discoveryDone = false;
     private boolean waitingForDiscovery = false;
     private String currentHost = "";
+    private String pendingAppName = null;
 
     private TextView statusChip;
     private TextView infoText;
@@ -680,7 +681,20 @@ public class MainActivity extends Activity {
         root.addView(foot);
     }
 
-    private void appendLog(String line) {
+    private boolean onMainThread() {
+        return android.os.Looper.myLooper() == android.os.Looper.getMainLooper();
+    }
+
+    private void appendLog(final String line) {
+        if (!onMainThread()) {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    appendLog(line);
+                }
+            });
+            return;
+        }
         String ts = new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.US)
                 .format(new java.util.Date());
         logBuffer.append(ts).append("  ").append(line).append('\n');
@@ -784,7 +798,16 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- status helpers
 
-    private void setStatus(String text, int color) {
+    private void setStatus(final String text, final int color) {
+        if (!onMainThread()) {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    setStatus(text, color);
+                }
+            });
+            return;
+        }
         if (infoText != null) {
             infoText.setText(text);
         }
@@ -804,11 +827,31 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void result(String text) {
-        resultText.setText(text);
+    private void result(final String text) {
+        if (!onMainThread()) {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    result(text);
+                }
+            });
+            return;
+        }
+        if (resultText != null) {
+            resultText.setText(text);
+        }
     }
 
-    private void toast(String text) {
+    private void toast(final String text) {
+        if (!onMainThread()) {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    toast(text);
+                }
+            });
+            return;
+        }
         Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
     }
 
@@ -920,39 +963,86 @@ public class MainActivity extends Activity {
             @Override
             public void onResult(boolean ok, JSONObject payload, String error) {
                 if (!ok || payload == null) {
-                    result("مش قدرت أجيب التطبيقات: " + error);
+                    appendLog("listApps فشل: " + error);
+                    refreshLaunchPoints();
                     return;
                 }
                 JSONArray arr = payload.optJSONArray("apps");
-                apps.clear();
-                if (arr != null) {
-                    for (int i = 0; i < arr.length(); i++) {
-                        JSONObject app = arr.optJSONObject(i);
-                        if (app == null) {
-                            continue;
-                        }
-                        String id = app.optString("id", "");
-                        String name = app.optString("title", "");
-                        if (id.length() == 0 || name.length() == 0) {
-                            continue;
-                        }
-                        String icon = app.optString("icon", "");
-                        if (icon.length() == 0) {
-                            icon = app.optString("largeIcon", "");
-                        }
-                        apps.add(new String[]{id, name, icon});
-                    }
+                fillApps(arr, "apps");
+                if (apps.isEmpty()) {
+                    appendLog("listApps رجع فاضي، بجرب listLaunchPoints");
+                    refreshLaunchPoints();
+                    return;
                 }
-                Collections.sort(apps, new Comparator<String[]>() {
-                    @Override
-                    public int compare(String[] a, String[] b) {
-                        return a[1].compareToIgnoreCase(b[1]);
-                    }
-                });
-                renderApps();
-                result("التطبيقات: " + apps.size());
+                afterAppsLoaded();
             }
         });
+    }
+
+    private void refreshLaunchPoints() {
+        tv.request("ssap://com.webos.applicationManager/listLaunchPoints", null,
+                new SsapClient.Callback() {
+                    @Override
+                    public void onResult(boolean ok, JSONObject payload, String error) {
+                        if (!ok || payload == null) {
+                            appendLog("listLaunchPoints فشل: " + error);
+                            afterAppsLoaded();
+                            return;
+                        }
+                        fillApps(payload.optJSONArray("launchPoints"), "launchPoints");
+                        afterAppsLoaded();
+                    }
+                });
+    }
+
+    private void fillApps(JSONArray arr, String source) {
+        apps.clear();
+        if (arr == null) {
+            appendLog("الرد مافيهوش مصفوفة تطبيقات (" + source + ")");
+            return;
+        }
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject app = arr.optJSONObject(i);
+            if (app == null) {
+                continue;
+            }
+            String id = app.optString("id", "");
+            if (id.length() == 0) {
+                id = app.optString("launchPointId", "");
+            }
+            String name = app.optString("title", "");
+            if (name.length() == 0) {
+                name = app.optString("name", "");
+            }
+            if (id.length() == 0 || name.length() == 0) {
+                continue;
+            }
+            String icon = app.optString("icon", "");
+            if (icon.length() == 0) {
+                icon = app.optString("largeIcon", "");
+            }
+            apps.add(new String[]{id, name, icon});
+        }
+        Collections.sort(apps, new Comparator<String[]>() {
+            @Override
+            public int compare(String[] a, String[] b) {
+                return a[1].compareToIgnoreCase(b[1]);
+            }
+        });
+        appendLog("قائمة التطبيقات (" + source + "): " + apps.size());
+        for (int i = 0; i < apps.size() && i < 40; i++) {
+            appendLog("  app " + apps.get(i)[0] + " = " + apps.get(i)[1]);
+        }
+    }
+
+    private void afterAppsLoaded() {
+        renderApps();
+        result("التطبيقات: " + apps.size());
+        if (pendingAppName != null) {
+            String name = pendingAppName;
+            pendingAppName = null;
+            openByName(name);
+        }
     }
 
     private void renderApps() {
@@ -1079,11 +1169,43 @@ public class MainActivity extends Activity {
     // ---------------------------------------------------------------- commands
 
     private void volumeUp() {
-        send("ssap://audio/volumeUp", null, "الصوت أعلى", true);
+        commandWithFallback("ssap://audio/volumeUp", null, "الصوت أعلى", "VOLUMEUP", true);
     }
 
     private void volumeDown() {
-        send("ssap://audio/volumeDown", null, "الصوت أوطى", true);
+        commandWithFallback("ssap://audio/volumeDown", null, "الصوت أوطى", "VOLUMEDOWN", true);
+    }
+
+    /**
+     * Sends the ssap request first; if the TV errors, times out or answers
+     * returnValue:false, sends the same thing as a remote-control key over the
+     * pointer socket, which is what a real remote sends.
+     */
+    private void commandWithFallback(String uri, JSONObject payload, final String okMessage,
+                                     final String keyName, final boolean refreshVolume) {
+        tv.request(uri, payload, new SsapClient.Callback() {
+            @Override
+            public void onResult(boolean ok, JSONObject p, String error) {
+                if (ok) {
+                    result(okMessage);
+                    if (refreshVolume) {
+                        refreshInfo();
+                    }
+                } else {
+                    appendLog("ssap فشل (" + error + ")، بجرب زرار " + keyName);
+                    result(okMessage + " - بجرب زرار الريموت");
+                    sendKey(keyName);
+                    if (refreshVolume) {
+                        ui.postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                refreshInfo();
+                            }
+                        }, 800);
+                    }
+                }
+            }
+        });
     }
 
     private void toggleMute() {
@@ -1116,8 +1238,8 @@ public class MainActivity extends Activity {
     }
 
     private void channelStep(boolean up) {
-        send(up ? "ssap://tv/channelUp" : "ssap://tv/channelDown", null,
-                up ? "قناة أعلى" : "قناة أوطى", false);
+        commandWithFallback(up ? "ssap://tv/channelUp" : "ssap://tv/channelDown", null,
+                up ? "قناة أعلى" : "قناة أوطى", up ? "CHANNELUP" : "CHANNELDOWN", false);
     }
 
     private void setChannel(int number) {
@@ -1144,6 +1266,7 @@ public class MainActivity extends Activity {
             p.put("id", id);
         } catch (Exception ignored) {
         }
+        appendLog("launch " + id);
         tv.request("ssap://system.launcher/launch", p, new SsapClient.Callback() {
             @Override
             public void onResult(boolean ok, JSONObject payload, String error) {
@@ -1151,6 +1274,7 @@ public class MainActivity extends Activity {
                     result("تم فتح التطبيق");
                 } else {
                     result("مش قدرت أفتح التطبيق: " + error);
+                    appendLog("launch فشل للتطبيق " + id + ": " + error);
                 }
             }
         });
@@ -1328,60 +1452,25 @@ public class MainActivity extends Activity {
             setChannel(channel.intValue());
             return;
         }
+        if (apps.isEmpty()) {
+            pendingAppName = spoken;
+            result("بجيب قائمة التطبيقات الأول...");
+            appendLog("مفيش قائمة تطبيقات محمّلة، بجيبها وأحاول تاني: " + spoken);
+            refreshApps();
+            return;
+        }
         String appId = findAppId(spoken);
         if (appId == null) {
+            appendLog("مفيش تطبيق مطابق لـ " + spoken + " (" + apps.size() + " تطبيق متاح)");
             result("مش لاقي تطبيق أو قناة اسمها " + spoken);
             return;
         }
+        appendLog("اخترت " + appId + " لـ " + spoken);
         launchApp(appId, spoken);
     }
 
-    private static final String[][] APP_ALIASES = {
-            {"يوتيوب", "youtube"}, {"يوتوب", "youtube"}, {"نتفليكس", "netflix"}, {"نتفلكس", "netflix"},
-            {"شاهد", "shahid"}, {"برايم", "prime"}, {"امازون", "prime"}, {"ديزني", "disney"},
-            {"سبوتيفاي", "spotify"}, {"تويتر", "twitter"}, {"جوجل", "google"}, {"فيديوهات", "video"},
-            {"متصفح", "browser"}, {"انترنت", "browser"}, {"ويب", "browser"}, {"الالعاب", "game"},
-            {"صور", "photo"}, {"موسيقي", "music"}
-    };
-
     private String findAppId(String spoken) {
-        String q = VoiceCommands.norm(spoken);
-        if (q.length() == 0) {
-            return null;
-        }
-        for (int i = 0; i < apps.size(); i++) {
-            if (VoiceCommands.norm(apps.get(i)[1]).equals(q)) {
-                return apps.get(i)[0];
-            }
-        }
-        for (int i = 0; i < apps.size(); i++) {
-            String t = VoiceCommands.norm(apps.get(i)[1]);
-            if (t.length() > 0 && (t.contains(q) || q.contains(t))) {
-                return apps.get(i)[0];
-            }
-        }
-        String alias = null;
-        for (int i = 0; i < APP_ALIASES.length; i++) {
-            if (q.contains(APP_ALIASES[i][0])) {
-                alias = APP_ALIASES[i][1];
-                break;
-            }
-        }
-        if (alias != null) {
-            for (int i = 0; i < apps.size(); i++) {
-                String id = apps.get(i)[0].toLowerCase();
-                String t = VoiceCommands.norm(apps.get(i)[1]);
-                if (id.contains(alias) || t.contains(VoiceCommands.norm(alias))) {
-                    return apps.get(i)[0];
-                }
-            }
-        }
-        for (int i = 0; i < apps.size(); i++) {
-            if (apps.get(i)[0].toLowerCase().contains(q)) {
-                return apps.get(i)[0];
-            }
-        }
-        return null;
+        return AppMatcher.find(apps, spoken);
     }
 
     private void switchInputByName(String spoken) {
