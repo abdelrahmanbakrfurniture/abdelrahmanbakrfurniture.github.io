@@ -410,6 +410,11 @@
       }).join('') + '</ul></div>';
   }
 
+  function updateFlags() {
+    var els = document.querySelectorAll('.flags');
+    for (var i = 0; i < els.length; i++) els[i].outerHTML = flagsCard();
+  }
+
   // مساحة الأدراج والمتبقي في قسم واحد
   function drawerInfo(u, ci) {
     var c = u.comps[ci] || {};
@@ -897,7 +902,7 @@
       var el = e.target;
       if (el.id === 'projName') { S.project.name = el.value; save(); return; }
       if (el.id === 'projClient') { S.project.client = el.value; save(); return; }
-      if (el.id === 'projNote') { S.project.note = el.value; save(); return; }
+      if (el.id === 'projNote') { S.project.note = el.value; save(); updateFlags(); return; }
       var card = el.closest('.unit');
       if (card) {
         var i = parseInt(card.dataset.i, 10);
