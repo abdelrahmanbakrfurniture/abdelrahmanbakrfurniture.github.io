@@ -58,6 +58,12 @@
       drawerSizes: 'مقاسات الأدراج', addDrawer: 'إضافة درج', drHeight: 'الارتفاع (سم)', drDepth: 'العمق (سم)',
       auto2: 'تلقائي', drSpace: 'المساحة', drAutoN: 'تلقائي بـ', drFits: 'مظبوط — المساحة',
       drOver: 'زيادة عن المساحة', drLeft: 'متبقي فاضي', drUnit: 'سم',
+      draftUnit: 'مقاس مبدئي (مسودة)', noteUnit: 'سؤال مفتوح على الوحدة…',
+      noteProject: 'سؤال مفتوح على المشروع', noteProjectPh: 'أي حاجة لسه محتاجة تأكيد منه…',
+      draftBadge: 'مسودة — مش للتصنيع', draftOpen: 'مشروع مسودة', draftClear: 'مفيش حاجة مفتوحة — التصدير جاهز للورشة',
+      draftHint: 'أي بند مفتوح تحت بيخلي كل التصدير مكتوب عليه «مسودة — مش للتصنيع» لحد ما يتحل.',
+      goUnit: 'اذهب للوحدة', blockedTitle: 'قطع أكبر من اللوح — مش هتتقطع',
+      blockedHint: 'مفيش أي قطعة بتتصغر لوحدها. اختار: لوح أكبر، أو تقسيم معتمد، أو تعديل الوحدة.',
       v3d: 'معاينة 3D', run3d: 'الصف كله (بالترتيب)', unit3d: 'وحدة واحدة',
       openDoors: 'فتح الضلف والأدراج', hideDoors: 'إخفاء الضلف', reset3d: 'إعادة ضبط',
       hint3d: 'اسحب بإصبع للتدوير، إصبعين للتقريب والتحريك. المقاسات بالمليمتر.',
@@ -115,6 +121,12 @@
       drawerSizes: 'Drawer sizes', addDrawer: 'Add drawer', drHeight: 'Height (cm)', drDepth: 'Depth (cm)',
       auto2: 'auto', drSpace: 'Space', drAutoN: 'auto at', drFits: 'Fits - space',
       drOver: 'Over the space by', drLeft: 'Left over', drUnit: 'cm',
+      draftUnit: 'Provisional size (draft)', noteUnit: 'Open question on this unit...',
+      noteProject: 'Open question on the project', noteProjectPh: 'Anything still waiting for his confirmation...',
+      draftBadge: 'DRAFT — not for production', draftOpen: 'Project is a draft', draftClear: 'Nothing open - exports ready for the workshop',
+      draftHint: 'Any open item below marks every export "DRAFT - not for production" until it is cleared.',
+      goUnit: 'Go to unit', blockedTitle: 'Parts bigger than the board - they will not be cut',
+      blockedHint: 'No part is ever shrunk automatically. Choose: a bigger board, an approved split, or redesign the unit.',
       v3d: '3D preview', run3d: 'Whole run (in order)', unit3d: 'Single unit',
       openDoors: 'Open doors & drawers', hideDoors: 'Hide doors', reset3d: 'Reset view',
       hint3d: 'Drag with one finger to rotate, two fingers to zoom and pan. Sizes in mm.',
@@ -368,6 +380,36 @@
 
   /* ---------------- عرض الوحدات ---------------- */
 
+  // بنود المسودة: أي حاجة مبدئية أو مفتوحة أو مانعة
+  function draftFlags() {
+    var out = [];
+    if (S.project.note) out.push({ i: null, code: '—', ar: S.project.note, en: S.project.note });
+    S.project.units.forEach(function (u, i) {
+      var code = u.code || ('U' + (i + 1));
+      if (u.draft) out.push({ i: i, code: code, ar: 'مقاس مبدئي محتاج تأكيد', en: 'Provisional dimension needs confirming' });
+      if (u.note) out.push({ i: i, code: code, ar: u.note, en: u.note });
+      var res = E.buildUnitParts(u, { materials: S.materials, settings: S.settings });
+      res.errors.forEach(function (e) { out.push({ i: i, code: code, ar: e.ar, en: e.en }); });
+      res.warnings.forEach(function (w) { if (w.block) out.push({ i: i, code: code, ar: w.ar, en: w.en }); });
+    });
+    return out;
+  }
+  function isDraft() { return draftFlags().length > 0; }
+  function draftLabel() { return S.lang === 'en' ? 'DRAFT - not for production' : 'مسودة — مش للتصنيع'; }
+
+  function flagsCard() {
+    var f = draftFlags();
+    if (!f.length) {
+      return '<div class="card flags ok"><strong>✓ ' + t('draftClear') + '</strong></div>';
+    }
+    return '<div class="card flags">' +
+      '<h2>⚠ ' + t('draftOpen') + ' — ' + f.length + '</h2>' +
+      '<p class="hint">' + t('draftHint') + '</p><ul class="flaglist">' +
+      f.map(function (x) {
+        return '<li>' + (x.i != null ? '<button class="mini" data-goto="' + x.i + '">' + esc(x.code) + '</button> ' : '') + esc(S.lang === 'en' ? x.en : x.ar) + '</li>';
+      }).join('') + '</ul></div>';
+  }
+
   // مساحة الأدراج والمتبقي في قسم واحد
   function drawerInfo(u, ci) {
     var c = u.comps[ci] || {};
@@ -452,6 +494,10 @@
         '<select data-f="type">' + typeOpts + '</select>' +
         '<button class="mini danger" data-delunit="' + i + '">' + t('delete') + '</button>' +
       '</div>' +
+      '<div class="draftrow">' +
+        '<label class="chk"><input type="checkbox" data-f="draft"' + (u.draft ? ' checked' : '') + '> ' + t('draftUnit') + '</label>' +
+        '<input class="u-note" data-f="note" value="' + esc(u.note || '') + '" placeholder="' + esc(t('noteUnit')) + '">' +
+      '</div>' +
       '<div class="grid">' +
         dimField('w', 'w', u.w) +
         dimField('h', 'h', u.h) +
@@ -480,9 +526,10 @@
   }
 
   function renderUnits() {
-    var h = '<div class="card project">' +
+    var h = flagsCard() + '<div class="card project">' +
       '<label>' + t('projectName') + '<input id="projName" value="' + esc(S.project.name) + '"></label>' +
       '<label>' + t('clientName') + '<input id="projClient" value="' + esc(S.project.client) + '"></label>' +
+      '<label class="projnote">' + t('noteProject') + '<input id="projNote" value="' + esc(S.project.note || '') + '" placeholder="' + esc(t('noteProjectPh')) + '"></label>' +
       '<div class="addrow"><select id="newType">' + D.TYPES.map(function (tp) { return '<option value="' + tp.id + '">' + esc(tp[S.lang] || tp.ar) + '</option>'; }).join('') + '</select>' +
       '<button class="btn" id="addUnit">+ ' + t('addUnit') + '</button></div>' +
       '<div class="addrow io"><button class="btn ghost" id="impJson2">📂 ' + t('openProject') + '</button>' +
@@ -591,10 +638,11 @@
       '<div><span>' + money(last.costs.total) + '</span>' + t('totalCost') + ' (' + cur + ')</div>' +
       '</div>';
 
+    h = flagsCard() + h;
     var failedAll = [];
     last.nest.forEach(function (g) { (g.failed || []).forEach(function (f) { failedAll.push(f); }); });
     if (failedAll.length) {
-      h += '<div class="card errs"><strong>' + t('failPart') + '</strong><ul>' + failedAll.map(function (f) {
+      h += '<div class="card errs"><strong>' + t('blockedTitle') + '</strong><p class="hint">' + t('blockedHint') + '</p><ul>' + failedAll.map(function (f) {
         return '<li>' + esc(f.code) + ' — ' + esc(S.lang === 'en' ? f.nameEn : f.nameAr) + ' ' + fmt(f.w) + '×' + fmt(f.h) + '</li>';
       }).join('') + '</ul></div>';
     }
@@ -791,6 +839,13 @@
         }
         return;
       }
+      var gt = e.target.closest('[data-goto]');
+      if (gt) {
+        setView('units');
+        var card = document.querySelector('.unit[data-i="' + gt.dataset.goto + '"]');
+        if (card) card.scrollIntoView({ block: 'start' });
+        return;
+      }
       var v3b = e.target.closest('[data-view3d]');
       if (v3b) { v3sel = v3b.dataset.view3d; setView('3d'); return; }
       var zb = e.target.closest('[data-zoom]');
@@ -817,7 +872,15 @@
 
     document.addEventListener('change', function (e) {
       var el = e.target;
-      if (!el || !el.dataset || el.dataset.f !== 'drawers') return;
+      if (!el || !el.dataset) return;
+      if (el.dataset.f === 'draft') {
+        var cu = el.closest('.unit');
+        if (!cu) return;
+        var ui2 = parseInt(cu.dataset.i, 10);
+        S.project.units[ui2].draft = !!el.checked;
+        save(); renderUnits(); refresh(); return;
+      }
+      if (el.dataset.f !== 'drawers') return;
       var cEl = el.closest('.comp');
       if (!cEl) return;
       var ci2 = parseInt(cEl.dataset.i, 10), cc2 = parseInt(cEl.dataset.c, 10);
@@ -834,6 +897,7 @@
       var el = e.target;
       if (el.id === 'projName') { S.project.name = el.value; save(); return; }
       if (el.id === 'projClient') { S.project.client = el.value; save(); return; }
+      if (el.id === 'projNote') { S.project.note = el.value; save(); return; }
       var card = el.closest('.unit');
       if (card) {
         var i = parseInt(card.dataset.i, 10);
@@ -884,6 +948,8 @@
             if (tp) { u.w = tp.def.w; u.h = tp.def.h; u.d = tp.def.d; u.name = tp[S.lang] || tp.ar; }
             save(); renderUnits(); refresh(); return;
           }
+          if (f === 'draft') { u.draft = !!el.checked; save(); renderUnits(); refresh(); return; }
+          if (f === 'note') { u.note = el.value; save(); return; }
           if (f === 'w' || f === 'h' || f === 'd') {
             u[f] = cm2mm(el.value);
             setHint(el, u[f]);
@@ -984,6 +1050,7 @@
     ov.innerHTML = '<div class="fbox">' +
       '<h3>' + esc(t('fileReady')) + '</h3>' +
       '<p class="fname">' + esc(name) + ' · ' + kb(blob.size) + '</p>' +
+      (isDraft() ? '<p class="draftline">⚠ ' + esc(draftLabel()) + '</p>' : '') +
       (canShare ? '<button class="fbtn primary" data-f="share">' + esc(t('dlShare')) + '</button>' : '') +
       '<button class="fbtn" data-f="save">' + esc(t('dlSave')) + '</button>' +
       '<button class="fbtn" data-f="open">' + esc(t('dlOpen')) + '</button>' +
@@ -1021,7 +1088,8 @@
 
   function exportCsv() {
     if (!last.parts.length) { alert(t('noResults')); return; }
-    var rows = [['code', 'part_ar', 'part_en', 'unit', 'width_mm', 'height_mm', 'qty', 'material', 'thickness', 'edges', 'sheet']];
+    var rows = isDraft() ? [[draftLabel()]] : [];
+    rows.push(['code', 'part_ar', 'part_en', 'unit', 'width_mm', 'height_mm', 'qty', 'material', 'thickness', 'edges', 'sheet']);
     var sh = sheetOfMap();
     last.parts.forEach(function (p) {
       var m = E.byId(S.materials, p.mat);
@@ -1054,6 +1122,10 @@
       [t('cuttingCost'), +last.costs.cutting.toFixed(2)],
       [t('hwCost'), +(last.costs.hardware || 0).toFixed(2)],
       [t('totalCost'), +last.costs.total.toFixed(2)]];
+    if (isDraft()) {
+      var dl = [[draftLabel()]];
+      parts = dl.concat(parts); boards = dl.concat(boards); edges = dl.concat(edges); hw = dl.concat(hw); costs = dl.concat(costs);
+    }
     var blob = X.toXlsx([
       { name: 'Cut list', rows: parts },
       { name: 'Boards', rows: boards },
@@ -1067,19 +1139,21 @@
   function exportPdf() {
     if (!last.parts.length) { alert(t('noResults')); return; }
     busy(t('preparing'), function () {
-      showFile(PD.report(S, last, t), 'katining-report-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.pdf');
+      showFile(PD.report(S, last, t, { draft: isDraft() }), 'katining-report-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.pdf');
     });
   }
 
   function exportLabels() {
     if (!last.parts.length) { alert(t('noResults')); return; }
     busy(t('preparing'), function () {
-      showFile(PD.labels(S, last, t, L), 'katining-labels-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.pdf');
+      showFile(PD.labels(S, last, t, L, { draft: isDraft() }), 'katining-labels-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.pdf');
     });
   }
 
   function exportJson() {
-    showFile(X.projectFile(S), 'katining-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.json');
+    var flags = draftFlags().map(function (x) { return x.code + ': ' + (S.lang === 'en' ? x.en : x.ar); });
+    showFile(X.projectFile(S, { draft: isDraft(), draftFlags: flags }),
+      'katining-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.json');
   }
 
   /* ---------------- استيراد مشروع ---------------- */
@@ -1190,6 +1264,7 @@
     if (!$('v3cv')) {
       var h = '<div class="card v3card">' +
         '<div class="v3bar"><select id="v3sel"></select></div>' +
+        '<div id="v3draft"></div>' +
         '<div class="v3bar">' +
           '<button class="mini" id="v3open">' + t('openDoors') + '</button>' +
           '<button class="mini" id="v3hide">' + t('hideDoors') + '</button>' +
@@ -1201,6 +1276,8 @@
       $('view-3d').innerHTML = h;
       v3 = V3.create($('v3cv'), {});
     }
+    var db = $('v3draft');
+    if (db) db.innerHTML = isDraft() ? '<div class="v3draft">⚠ ' + esc(draftLabel()) + '</div>' : '';
     var sel = $('v3sel');
     if (sel) {
       sel.innerHTML = S.project.units.map(function (u, i) {
