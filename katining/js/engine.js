@@ -188,6 +188,26 @@
       if (!fits) warns.push({ ar: 'القطعة ' + p.nameAr + ' ' + p.w + '×' + p.h + ' أكبر من اللوح.', en: p.nameEn + ' ' + p.w + '×' + p.h + ' exceeds the board.' });
     });
 
+    var doorLeaves = [], drawerDepths = [], shelfTotal = 0;
+    parts.forEach(function (p) {
+      if (p.kind === 'door' && /ضلفة|Door/.test(p.nameAr + p.nameEn) && !/وش درج|Drawer/.test(p.nameAr + p.nameEn)) {
+        for (var q = 0; q < p.qty; q++) doorLeaves.push(p.w);
+      }
+      if (/وش درج/.test(p.nameAr)) { /* الدرج بيتحسب من الجوانب */ }
+      if (/^رف/.test(p.nameAr)) shelfTotal += p.qty;
+    });
+    var drawerFronts = 0;
+    compsIn.forEach(function (c) {
+      var dr = Math.max(0, Math.round(num(c.drawers)));
+      drawerFronts += dr;
+      for (var i = 0; i < dr; i++) drawerDepths.push(Math.max(150, D - num(st.drawerDepthCut)));
+    });
+    var metrics = {
+      doorLeaves: doorLeaves, drawerDepths: drawerDepths, shelves: shelfTotal,
+      comps: nC, doors: doorLeaves.length, drawers: drawerDepths.length, drawerFronts: drawerFronts,
+      W: W, H: H, D: D, plinthH: plinthH
+    };
+
     var layout = {
       type: u.type, W: W, H: H, D: D, t: t,
       plinthH: plinthH, railW: railW, frontH: frontH,
@@ -196,7 +216,7 @@
       backMode: backMode, assembly: assembly
     };
 
-    return { parts: parts, errors: [], warnings: warns, layout: layout };
+    return { parts: parts, errors: [], warnings: warns, layout: layout, metrics: metrics };
   }
 
   global.KAT_ENGINE = { buildUnitParts: buildUnitParts, validate: validate, typeSpec: typeSpec, byId: byId, edgeLen: edgeLen };
