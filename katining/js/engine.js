@@ -227,7 +227,11 @@
     parts.forEach(function (p) {
       var m = byId(mats, p.mat);
       var uw = num(m.sheetW) - 2 * num(m.trim), uh = num(m.sheetH) - 2 * num(m.trim);
-      var fits = (p.w <= uw && p.h <= uh) || (!p.grainLocked && p.h <= uw && p.w <= uh);
+      // اتجاه عرق اللوح: العرق بيجري على الطول (عرض اللوح) أو على العرض (ارتفاع اللوح)
+      var gd = (m.grainDir || 'length');
+      var ga = gd === 'width' ? uh : uw;   // المحور اللي فيه العرق
+      var ca = gd === 'width' ? uw : uh;   // المحور العمودي
+      var fits = p.grainLocked ? (p.w <= ga && p.h <= ca) : ((p.w <= ga && p.h <= ca) || (p.h <= ga && p.w <= ca));
       if (!fits) warns.push({ ar: 'القطعة ' + p.nameAr + ' ' + p.w + '×' + p.h + ' أكبر من اللوح — محتاج لوح أكبر أو تقسيم معتمد أو تعديل الوحدة.', en: p.nameEn + ' ' + p.w + '×' + p.h + ' exceeds the board - needs a bigger board, an approved split, or a redesigned unit.', block: true });
     });
 
