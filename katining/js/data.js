@@ -30,6 +30,21 @@
     { id: 'edge-pvc2', name: 'PVC 2 مم', thickness: 2, color: 'أبيض', price: 7 }
   ];
 
+  // إكسسوارات ومفصلات — كل سطر ليه طريقة حساب الكمية من التصميم
+  var HARDWARE = [
+    { id: 'hw-hinge', nameAr: 'مفصلة صينية 110°', nameEn: 'Concealed hinge 110', unitAr: 'مفصلة', unitEn: 'hinge', price: 15, basis: 'hingePerLeaf', factor: 1, size: 0 },
+    { id: 'hw-slide500', nameAr: 'مجرى درج 50 سم', nameEn: 'Drawer slide 500', unitAr: 'طقم', unitEn: 'pair', price: 75, basis: 'perSlide', factor: 1, size: 500 },
+    { id: 'hw-slide450', nameAr: 'مجرى درج 45 سم', nameEn: 'Drawer slide 450', unitAr: 'طقم', unitEn: 'pair', price: 65, basis: 'perSlide', factor: 1, size: 450 },
+    { id: 'hw-slide400', nameAr: 'مجرى درج 40 سم', nameEn: 'Drawer slide 400', unitAr: 'طقم', unitEn: 'pair', price: 58, basis: 'perSlide', factor: 1, size: 400 },
+    { id: 'hw-slide350', nameAr: 'مجرى درج 35 سم', nameEn: 'Drawer slide 350', unitAr: 'طقم', unitEn: 'pair', price: 52, basis: 'perSlide', factor: 1, size: 350 },
+    { id: 'hw-handle', nameAr: 'مساكة 128 مم', nameEn: 'Handle 128mm', unitAr: 'مساكة', unitEn: 'handle', price: 25, basis: 'perLeaf', factor: 1, size: 0 },
+    { id: 'hw-leg', nameAr: 'رجل قاعدة', nameEn: 'Cabinet leg', unitAr: 'رجل', unitEn: 'leg', price: 8, basis: 'perUnitNoPlinth', factor: 4, size: 0 },
+    { id: 'hw-shelfpin', nameAr: 'حامل رف', nameEn: 'Shelf support', unitAr: 'حامل', unitEn: 'support', price: 2, basis: 'perShelf', factor: 4, size: 0 },
+    { id: 'hw-screw', nameAr: 'مسامير تأكيد 6×50', nameEn: 'Confirmat screw', unitAr: 'مسمار', unitEn: 'screw', price: 0.5, basis: 'perUnit', factor: 40, size: 0 },
+    { id: 'hw-backfix', nameAr: 'تثبيت الظهر', nameEn: 'Back fixings', unitAr: 'قطعة', unitEn: 'pc', price: 0.75, basis: 'perUnit', factor: 20, size: 0 },
+    { id: 'hw-glue', nameAr: 'سليكون / غراء', nameEn: 'Sealant / glue', unitAr: 'أنبوبة', unitEn: 'tube', price: 45, basis: 'perUnit', factor: 1, size: 0 }
+  ];
+
   var SETTINGS = {
     lang: 'ar',
     currency: 'ج.م',
@@ -51,5 +66,5 @@
     clientName: ''
   };
 
-  global.KAT_DATA = { TYPES: TYPES, MATERIALS: MATERIALS, EDGES: EDGES, SETTINGS: SETTINGS };
+  global.KAT_DATA = { TYPES: TYPES, MATERIALS: MATERIALS, EDGES: EDGES, HARDWARE: HARDWARE, SETTINGS: SETTINGS };
 })(typeof window !== 'undefined' ? window : globalThis);
