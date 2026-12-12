@@ -885,6 +885,10 @@
         S.project.units[ui2].draft = !!el.checked;
         save(); renderUnits(); refresh(); return;
       }
+      // أي حقل جوه الوحدة: بعد ما يخلص، أعد رسم الكارت والبنود عشان التحذيرات والمسودة تتحدّث
+      if (el.closest('.unit') && el.dataset.f && el.dataset.f !== 'drawers' && el.dataset.f !== 'draft' && el.dataset.f !== 'note') {
+        renderUnits(); refresh(); return;
+      }
       if (el.dataset.f !== 'drawers') return;
       var cEl = el.closest('.comp');
       if (!cEl) return;
