@@ -61,7 +61,8 @@
       drOver: 'زيادة عن المساحة', drLeft: 'متبقي فاضي', drUnit: 'سم',
       draftUnit: 'مقاس مبدئي (مسودة)', noteUnit: 'سؤال مفتوح على الوحدة…',
       noteProject: 'سؤال مفتوح على المشروع', noteProjectPh: 'أي حاجة لسه محتاجة تأكيد منه…',
-      draftBadge: 'مسودة — مش للتصنيع', draftOpen: 'مشروع مسودة', draftClear: 'مفيش حاجة مفتوحة — التصدير جاهز للورشة',
+      draftBadge: 'مسودة — مش للتصنيع', draftOpen: 'مشروع مسودة', draftClear: 'مفيش بنود مفتوحة في البرنامج',
+      draftSignoff: 'ده مش اعتماد للورشة — راجع المقاسات وحط علامتك على الرسم قبل التقطيع.',
       draftHint: 'أي بند مفتوح تحت بيخلي كل التصدير مكتوب عليه «مسودة — مش للتصنيع» لحد ما يتحل.',
       goUnit: 'اذهب للوحدة', blockedTitle: 'قطع أكبر من اللوح — مش هتتقطع',
       blockedHint: 'مفيش أي قطعة بتتصغر لوحدها. اختار: لوح أكبر، أو تقسيم معتمد، أو تعديل الوحدة.',
@@ -127,7 +128,8 @@
       drOver: 'Over the space by', drLeft: 'Left over', drUnit: 'cm',
       draftUnit: 'Provisional size (draft)', noteUnit: 'Open question on this unit...',
       noteProject: 'Open question on the project', noteProjectPh: 'Anything still waiting for his confirmation...',
-      draftBadge: 'DRAFT — not for production', draftOpen: 'Project is a draft', draftClear: 'Nothing open - exports ready for the workshop',
+      draftBadge: 'DRAFT — not for production', draftOpen: 'Project is a draft', draftClear: 'No open flags in the app',
+      draftSignoff: 'This is not a production sign-off - review the dimensions and mark the drawing before cutting.',
       draftHint: 'Any open item below marks every export "DRAFT - not for production" until it is cleared.',
       goUnit: 'Go to unit', blockedTitle: 'Parts bigger than the board - they will not be cut',
       blockedHint: 'No part is ever shrunk automatically. Choose: a bigger board, an approved split, or redesign the unit.',
@@ -412,7 +414,7 @@
   function flagsCard() {
     var f = draftFlags();
     if (!f.length) {
-      return '<div class="card flags ok"><strong>✓ ' + t('draftClear') + '</strong></div>';
+      return '<div class="card flags ok"><strong>✓ ' + t('draftClear') + '</strong><p class="hint">' + t('draftSignoff') + '</p></div>';
     }
     return '<div class="card flags">' +
       '<h2>⚠ ' + t('draftOpen') + ' — ' + f.length + '</h2>' +
@@ -787,6 +789,7 @@
         return walls.map(function (w) { return '<div class="ewall">' + ELEV.svg(S, w, resOf, maxW) + '</div>'; }).join('');
       })() : '<p class="hint">' + (L ? 'Add units first.' : 'ضيف وحدات الأول.') + '</p>') +
       ELEV.legendHTML(S) +
+      '<p class="hint signoff">' + t('draftSignoff') + '</p>' +
       '<div class="addrow no-print" style="margin-top:10px"><button class="btn ghost" id="printElev">🖨 ' + t('printElev') + '</button></div>' +
       '</div>';
     el.innerHTML = h;
