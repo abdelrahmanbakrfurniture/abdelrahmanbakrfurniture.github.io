@@ -155,7 +155,7 @@ tr.total td { font-weight: 800; color: var(--burgundy); border-top: 2px solid va
 
 /* ---------- الطباعة ---------- */
 @media print {
-  .no-print, .topbar .langbtn, .toolbar, .tabs { display: none !important; }
+  .no-print, .topbar .langbtn, .toolbar, .tabs, .zoombtn { display: none !important; }
   body { padding: 0; font-size: 11px; }
   main { padding: 0; max-width: none; }
   .card { border: 1px solid #bbb; margin-bottom: 6mm; break-inside: avoid; }
