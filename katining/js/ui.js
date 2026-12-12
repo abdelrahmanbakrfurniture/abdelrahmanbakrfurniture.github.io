@@ -833,7 +833,8 @@
           var rI = parseInt(drow.dataset.i, 10), rC = parseInt(drow.dataset.c, 10), rR = parseInt(drow.dataset.r, 10);
           var cmp = S.project.units[rI].comps[rC];
           cmp.drawerList = cmp.drawerList || [];
-          while (cmp.drawerList.length <= rR) cmp.drawerList.push({ h: null, d: null });
+          var needN = Math.max(Math.round(n(cmp.drawers)), rR + 1);
+          while (cmp.drawerList.length < needN) cmp.drawerList.push({ h: null, d: null });
           var vv = el.value === '' ? null : cm2mm(el.value);
           if (el.dataset.f === 'dh') cmp.drawerList[rR].h = vv; else cmp.drawerList[rR].d = vv;
           save();
