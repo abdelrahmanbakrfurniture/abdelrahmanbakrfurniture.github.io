@@ -781,7 +781,11 @@
         '<div class="edate">' + (L ? 'Date: ' : 'التاريخ: ') + date + '</div>' +
       '</div>' +
       (isDraft() ? '<div class="draftline">⚠ ' + t('draftBadge') + '</div>' : '') +
-      (walls.length ? walls.map(function (w) { return '<div class="ewall">' + ELEV.svg(S, w, resOf) + '</div>'; }).join('') : '<p class="hint">' + (L ? 'Add units first.' : 'ضيف وحدات الأول.') + '</p>') +
+      (walls.length ? (function () {
+        var maxW = 0;
+        walls.forEach(function (w) { var gg = ELEV.geom(S, w, resOf); if (gg.W > maxW) maxW = gg.W; });
+        return walls.map(function (w) { return '<div class="ewall">' + ELEV.svg(S, w, resOf, maxW) + '</div>'; }).join('');
+      })() : '<p class="hint">' + (L ? 'Add units first.' : 'ضيف وحدات الأول.') + '</p>') +
       ELEV.legendHTML(S) +
       '<div class="addrow no-print" style="margin-top:10px"><button class="btn ghost" id="printElev">🖨 ' + t('printElev') + '</button></div>' +
       '</div>';
