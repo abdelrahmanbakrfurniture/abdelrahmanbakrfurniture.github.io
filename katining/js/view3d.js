@@ -115,8 +115,7 @@
     this.ctx = canvas.getContext('2d');
     this.yaw = -0.62;
     this.pitch = 0.42;
-    this.dist = 2.9;
-    this.focal = 1;
+    this.zoom = 1;
     this.panX = 0; this.panY = 0;
     this.model = { boxes: [], lay: null };
     this.mode = { open: false, hide: false };
@@ -127,10 +126,7 @@
 
   View.prototype.setModel = function (m) {
     this.model = m;
-    var lay = m.lay;
-    var w = lay ? Math.max(lay.W, lay.H, lay.D) : 1000;
-    this.scale = 1 / w;                     // كل حاجة تتحول لوحدة واحدة
-    this.center = lay ? { x: lay.W / 2, y: lay.H / 2, z: lay.D / 2 } : { x: 0, y: 0, z: 0 };
+    this.zoom = 1;
     this.draw();
   };
 
@@ -148,7 +144,7 @@
       if (Object.keys(self.ptr).length === 2) {
         var ids = Object.keys(self.ptr);
         self.pinch0 = dist(self.ptr[ids[0]], self.ptr[ids[1]]);
-        self.dist0 = self.dist;
+        self.zoom0 = self.zoom;
       }
     });
     cv.addEventListener('pointermove', function (e) {
@@ -161,7 +157,7 @@
         var a = self.ptr[ids[0]], b = self.ptr[ids[1]];
         var d = dist(a, b);
         if (self.pinch0 > 0) {
-          self.dist = Math.max(0.9, Math.min(7, self.dist0 * self.pinch0 / Math.max(1, d)));
+          self.zoom = Math.max(0.35, Math.min(4, self.zoom0 * d / Math.max(1, self.pinch0)));
         }
         self.panX += (p.x - prev.x) * 0.5;
         self.panY += (p.y - prev.y) * 0.5;
@@ -182,7 +178,7 @@
     cv.addEventListener('pointerleave', up);
     cv.addEventListener('wheel', function (e) {
       e.preventDefault();
-      self.dist = Math.max(0.9, Math.min(7, self.dist * (1 + (e.deltaY > 0 ? 0.12 : -0.12))));
+      self.zoom = Math.max(0.35, Math.min(4, self.zoom * (e.deltaY > 0 ? 0.9 : 1.11)));
       self.draw();
     }, { passive: false });
     window.addEventListener('resize', function () { self.draw(); });
@@ -191,7 +187,7 @@
   function dist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
 
   View.prototype.reset = function () {
-    this.yaw = -0.62; this.pitch = 0.42; this.dist = 2.9;
+    this.yaw = -0.62; this.pitch = 0.42; this.zoom = 1;
     this.panX = 0; this.panY = 0;
     this.draw();
   };
@@ -209,20 +205,21 @@
     ctx.fillRect(0, 0, w, h);
 
     var self = this;
-    var f = Math.min(w, h) * 0.95;
+    var lay0 = this.model.lay || { W: 1000, H: 1000, D: 600 };
+    var ctr = { x: lay0.W / 2, y: lay0.H / 2, z: lay0.D / 2 };
+    var spanH = Math.sqrt(lay0.W * lay0.W + lay0.D * lay0.D);
+    var spanV = lay0.H + lay0.D * 0.55;
+    var s2 = Math.min(0.86 * w / Math.max(1, spanH), 0.86 * h / Math.max(1, spanV)) * (this.zoom || 1);
     var ox = w / 2 + this.panX, oy = h / 2 + this.panY;
     var cy = Math.cos(this.yaw), sy = Math.sin(this.yaw);
     var cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
-    var sc = this.scale || 0.001, ctr = this.center;
     var L = [0.35, 0.62, 0.7];
 
     function tp(x, y, z) {
-      x = (x - ctr.x) * sc; y = (y - ctr.y) * sc; z = (z - ctr.z) * sc;
+      x = x - ctr.x; y = y - ctr.y; z = z - ctr.z;
       var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
       var y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
-      var zc = z2 + self.dist;
-      if (zc < 0.15) zc = 0.15;
-      return { x: ox + (x1 / zc) * f, y: oy - (y1 / zc) * f, z: zc, wx: x1, wy: y1, wz: z2 };
+      return { x: ox + x1 * s2, y: oy - y1 * s2, z: z2, wx: x1, wy: y1, wz: z2 };
     }
 
     var faces = [];
