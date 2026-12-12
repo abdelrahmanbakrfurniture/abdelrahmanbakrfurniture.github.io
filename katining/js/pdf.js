@@ -240,39 +240,36 @@
       if (walls.length) {
         var ENG = window.KAT_ENGINE;
         var resOf = function (u) { return ENG.buildUnitParts(u, { materials: S.materials, settings: S.settings }); };
-        var maxW = 0;
-        walls.forEach(function (w) { var gg = ELEV.geom(S, w, resOf); if (gg.W > maxW) maxW = gg.W; });
-        pg.page();
-        var cx0 = pg.cur.ctx;
-        txt(cx0, t('elev'), PW - 14, 50, 16, { weight: 'bold', color: BURG });
-        txt(cx0, (S.project.name || '') + (S.project.client ? '  ·  ' + S.project.client : ''), PW - 14, 66, 11);
-        txt(cx0, today(), PW - 14, 78, 8.5, { color: MID });
-        var yy = 86;
-        walls.forEach(function (w) {
-          var blkH = Math.min(190, 118 + (maxW > 0 ? 0 : 0));
-          if (yy + blkH > PH - 70) { pg.page(); yy = 46; }
-          var c2 = pg.cur.ctx;
-          var title2 = (S.lang === 'en' ? 'Wall ' : 'حائط ') + w.wall + ' — ' + (w.total / 1000).toFixed(2) + (S.lang === 'en' ? ' m' : ' م');
-          txt(c2, title2, PW - 14, yy + 9, 10, { weight: 'bold' });
-          ELEV.drawCanvas(c2, S, w, resOf, 16, yy + 14, PW - 32, blkH - 20, t);
-          yy += blkH;
-        });
-        // المفتاح
-        var legY = Math.min(yy + 8, PH - 60);
-        var items = [
-          { c: '#6d6d6d', ar: 'ضلف', en: 'Doors' },
-          { c: '#b06a33', ar: 'أوشاش أدراج', en: 'Drawer fronts' },
-          { c: '#e9e1e2', ar: 'جسم وقواطع', en: 'Carcass & dividers' },
-          { c: '#3a2b2d', ar: 'وزرة', en: 'Plinth' },
-          { c: '#cfe3ec', ar: 'جهاز (حوض/بوتاجاز/فرن/تلاجة)', en: 'Appliance' }
-        ];
-        var cx3 = pg.cur.ctx;
-        txt(cx3, S.lang === 'en' ? 'Key' : 'المفتاح', PW - 14, legY, 9, { weight: 'bold', color: BURG });
-        var lx = PW - 60;
-        items.forEach(function (it, i2) {
-          rect(cx3, lx, legY - 6, 12, 9, it.c, INK, 0.6);
-          txt(cx3, S.lang === 'en' ? it.en : it.ar, lx - 4, legY, 7.5, { align: 'right' });
-          lx -= 14 + (S.lang === 'en' ? it.en.length * 4 : it.ar.length * 4.6);
+        var geos = walls.map(function (w) { return ELEV.geom(S, w, resOf); });
+        walls.forEach(function (w, wi) {
+          var gg = geos[wi];
+          pg.page();
+          var cx0 = pg.cur.ctx;
+          txt(cx0, t('elev'), PW - 14, 50, 16, { weight: 'bold', color: BURG });
+          txt(cx0, (S.project.name || '') + (S.project.client ? '  ·  ' + S.project.client : ''), PW - 14, 66, 11);
+          txt(cx0, today(), PW - 14, 78, 8.5, { color: MID });
+          var wt = (S.lang === 'en' ? 'Wall ' : 'حائط ') + w.wall + ' — ' + (gg.W / 1000).toFixed(2) + (S.lang === 'en' ? ' m' : ' م') +
+                   (S.project.ceiling ? ('  (' + (S.lang === 'en' ? 'ceiling ' : 'السقف ') + (num(S.project.ceiling) / 1000).toFixed(2) + (S.lang === 'en' ? ' m)' : ' م)')) : '');
+          txt(cx0, wt, PW - 14, 100, 11, { weight: 'bold' });
+          ELEV.drawCanvas(cx0, S, w, resOf, 16, 112, PW - 32, 420, t);
+          var legY = 560;
+          var items = [
+            { c: '#6d6d6d', ar: 'ضلف', en: 'Doors' },
+            { c: '#b06a33', ar: 'أوشاش أدراج', en: 'Drawer fronts' },
+            { c: '#e9e1e2', ar: 'جسم وقواطع', en: 'Carcass & dividers' },
+            { c: '#3a2b2d', ar: 'وزرة', en: 'Plinth' },
+            { c: '#cfe3ec', ar: 'جهاز (حوض/بوتاجاز/فرن/تلاجة)', en: 'Appliance' }
+          ];
+          var cx3 = pg.cur.ctx;
+          txt(cx3, S.lang === 'en' ? 'Key' : 'المفتاح', PW - 14, legY, 9, { weight: 'bold', color: BURG });
+          var lx = PW - 90;
+          items.forEach(function (it) {
+            var label = S.lang === 'en' ? it.en : it.ar;
+            rect(cx3, lx, legY - 7, 13, 10, it.c, INK, 0.6);
+            txt(cx3, label, lx - 5, legY, 7.5, { align: 'right' });
+            lx -= 20 + label.length * 4.4;
+          });
+          txt(cx3, (S.lang === 'en' ? 'Drawing for reference - not for production.' : 'الرسم للتوضيح — مش للتصنيع.'), PW - 14, legY + 18, 7.5, { color: MID });
         });
         pg.page();
       }
