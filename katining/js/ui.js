@@ -2,14 +2,14 @@
 (function (global) {
   'use strict';
 
-  var D = global.KAT_DATA, E = global.KAT_ENGINE, N = global.KAT_NEST, R = global.KAT_REPORT, L = global.KAT_LABEL, X = global.KAT_EXPORT;
+  var D = global.KAT_DATA, E = global.KAT_ENGINE, N = global.KAT_NEST, R = global.KAT_REPORT, L = global.KAT_LABEL, X = global.KAT_EXPORT, PD = global.KAT_PDF;
   var LS_KEY = 'katining.v1';
 
   var I18N = {
     ar: {
       app: 'نظام الكاتينج وتحسين التقطيع', brand: 'Abdelrahman Bakr Furniture',
       units: 'الوحدات', materials: 'الخامات والألواح', results: 'الكاتينج والتقطيع',
-      projectName: 'اسم المشروع', clientName: 'اسم العميل',
+      projectName: 'اسم المشروع', clientName: 'اسم العميل', cm: 'سم',
       addUnit: 'إضافة وحدة', type: 'النوع', name: 'الاسم', code: 'الكود', count: 'عدد الوحدات',
       w: 'العرض', h: 'الارتفاع', d: 'العمق', mm: 'مم',
       bodyMat: 'خامة الجسم', backMat: 'خامة الظهر', doorMat: 'خامة الضلف',
@@ -47,12 +47,23 @@
       hardware: 'الإكسسوارات والمفصلات', hwName: 'البند', hwUnit: 'الوحدة', hwPrice: 'السعر', hwBasis: 'طريقة الحساب',
       hwVal: 'عدد/مقاس', addHw: 'إضافة بند', hwCost: 'تكلفة الإكسسوار',
       bNoPlinth: 'لكل وحدة من غير وزرة', bHinge: 'مفصلة لكل ضلفة', bLeaf: 'قطعة لكل ضلفة/وش درج', bSlide: 'مجرى لكل درج (بمقاس)', bShelf: 'لكل رف', bComp: 'لكل قسم', bUnit: 'لكل وحدة', bManual: 'عدد ثابت لكل وحدة',
+      pdfReport: 'تحميل PDF — التقرير', pdfLabels: 'تحميل PDF — الملصقات',
+      saveProject: 'حفظ المشروع في ملف', openProject: 'فتح مشروع من ملف',
+      fileReady: 'الملف جاهز', dlShare: 'مشاركة / حفظ', dlSave: 'تحميل', dlOpen: 'فتح الملف',
+      fileHint: 'لو الملف مانزلش: اضغط ⋯ فوق ← «Open in Safari» أو «Open in Chrome»، افتح اللينك من هناك وبعدين اضغط تحميل.',
+      importTitle: 'فتح مشروع من ملف', importHint: 'اختار ملف المشروع (.json) اللي وصلك، أو الصق نصه هنا.',
+      pickFile: 'اختيار ملف', importGo: 'استيراد', pasteHere: 'الصق نص المشروع هنا…',
+      imported: 'تم فتح المشروع', preparing: 'بيتجهز الملف…', confirmReplace: 'المشروع الحالي هيتستبدل باللي في الملف. تكمل؟',
+      pickOrPaste: 'اختار ملف أو الصق نص المشروع الأول.', close: 'إغلاق',
+      drawerSizes: 'مقاسات الأدراج', addDrawer: 'إضافة درج', drHeight: 'الارتفاع (سم)', drDepth: 'العمق (سم)',
+      auto2: 'تلقائي', drSpace: 'المساحة', drAutoN: 'تلقائي بـ', drFits: 'مظبوط — المساحة',
+      drOver: 'زيادة عن المساحة', drLeft: 'متبقي فاضي', drUnit: 'سم',
       z: 'تكبير', eAll: 'الأربعة', eFront: 'الأمامي', eFrontSides: 'أمامي + جانبين', eEnds: 'الجانبين', eLongs: 'أمامي وخلفي', eBack: 'الخلفي', eLeft: 'يمين', eRight: 'شمال'
     },
     en: {
       app: 'Cutting list & optimization', brand: 'Abdelrahman Bakr Furniture',
       units: 'Units', materials: 'Materials & boards', results: 'Cutting & nesting',
-      projectName: 'Project', clientName: 'Client',
+      projectName: 'Project', clientName: 'Client', cm: 'cm',
       addUnit: 'Add unit', type: 'Type', name: 'Name', code: 'Code', count: 'Qty',
       w: 'Width', h: 'Height', d: 'Depth', mm: 'mm',
       bodyMat: 'Carcass material', backMat: 'Back material', doorMat: 'Door material',
@@ -90,6 +101,17 @@
       hardware: 'Hardware & accessories', hwName: 'Item', hwUnit: 'Unit', hwPrice: 'Price', hwBasis: 'Quantity rule',
       hwVal: 'Qty / size', addHw: 'Add item', hwCost: 'Hardware cost',
       bNoPlinth: 'Per unit without plinth', bHinge: 'Hinges per door', bLeaf: 'Pieces per door/drawer front', bSlide: 'Per drawer (by size)', bShelf: 'Per shelf', bComp: 'Per compartment', bUnit: 'Per unit', bManual: 'Fixed per unit',
+      pdfReport: 'Download PDF — report', pdfLabels: 'Download PDF — labels',
+      saveProject: 'Save project to file', openProject: 'Open project from file',
+      fileReady: 'File ready', dlShare: 'Share / save', dlSave: 'Download', dlOpen: 'Open file',
+      fileHint: 'If nothing downloaded: tap the ... at the top, choose "Open in Safari" or "Open in Chrome", open the link there, then press Download.',
+      importTitle: 'Open project from file', importHint: 'Pick the project file (.json) you received, or paste its text here.',
+      pickFile: 'Choose file', importGo: 'Import', pasteHere: 'Paste the project text here...',
+      imported: 'Project loaded', preparing: 'Preparing the file...', confirmReplace: 'The current project will be replaced. Continue?',
+      pickOrPaste: 'Choose a file or paste the project text first.', close: 'Close',
+      drawerSizes: 'Drawer sizes', addDrawer: 'Add drawer', drHeight: 'Height (cm)', drDepth: 'Depth (cm)',
+      auto2: 'auto', drSpace: 'Space', drAutoN: 'auto at', drFits: 'Fits - space',
+      drOver: 'Over the space by', drLeft: 'Left over', drUnit: 'cm',
       z: 'Zoom', eAll: 'All 4', eFront: 'Front', eFrontSides: 'Front + ends', eEnds: 'Ends', eLongs: 'Front + back', eBack: 'Back', eLeft: 'Left', eRight: 'Right'
     }
   };
@@ -104,6 +126,19 @@
   function n(v, d) { var x = parseFloat(v); return isFinite(x) ? x : (d || 0); }
   function uid(p) { return p + Math.random().toString(36).slice(2, 8); }
   function fmt(v) { var x = Math.round(v * 10) / 10; return String(x); }
+  // المدخلات بالسنتيمتر والداخل كله بالمليمتر
+  function mm2cm(v) { var c = (parseFloat(v) || 0) / 10; return Math.round(c * 100) / 100; }
+  function cm2mm(v) { return Math.round((parseFloat(v) || 0) * 100) / 10; }
+  function setHint(el, mm) {
+    var pn = el.parentNode;
+    var h = pn ? pn.querySelector('.mmhint') : null;
+    if (h) h.textContent = (mm || mm === 0) ? fmt(mm) + ' ' + t('mm') : '';
+  }
+  function dimField(key, field, mm, extra) {
+    return '<label>' + t(key) + ' (' + t('cm') + ')<span class="cw">' +
+      '<input type="number" step="0.1" inputmode="decimal" data-f="' + field + '"' + (extra || '') +
+      ' value="' + mm2cm(mm) + '"><i class="mmhint">' + fmt(mm) + ' ' + t('mm') + '</i></span></label>';
+  }
   function edgeLabel(p) {
     if (!p.edge || !p.edgeId) return '—';
     var e = p.edge, f = e.front || 0, b = e.back || 0, l = e.left || 0, r = e.right || 0;
@@ -172,6 +207,11 @@
   }
 
   var saveTimer = null;
+  function saveNow() {
+    clearTimeout(saveTimer);
+    try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {}
+  }
+
   function save() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
@@ -264,9 +304,18 @@
         }
       }
       if (c.drawers > 0) {
-        for (var q = 1; q < c.drawers; q++) {
-          var dy = (H - lay.plinthH) * q / c.drawers;
-          s.push('<line x1="' + c.x + '" y1="' + dy + '" x2="' + (c.x + c.w) + '" y2="' + dy + '" stroke="#7b1e2b" stroke-width="' + (sw * 1.2) + '" stroke-dasharray="' + (sw * 3) + ' ' + (sw * 3) + '"/>');
+        if (c.fhs && c.fhs.length) {
+          var yb = H - lay.plinthH, acc2 = 0;
+          for (var q = 0; q < c.fhs.length - 1; q++) {
+            acc2 += (c.fhs[q] || 0) + (c.dgap || 0);
+            var dy = yb - acc2;
+            s.push('<line x1="' + c.x + '" y1="' + dy + '" x2="' + (c.x + c.w) + '" y2="' + dy + '" stroke="#7b1e2b" stroke-width="' + (sw * 1.2) + '" stroke-dasharray="' + (sw * 3) + ' ' + (sw * 3) + '"/>');
+          }
+        } else {
+          for (var q2 = 1; q2 < c.drawers; q2++) {
+            var dy2 = (H - lay.plinthH) * q2 / c.drawers;
+            s.push('<line x1="' + c.x + '" y1="' + dy2 + '" x2="' + (c.x + c.w) + '" y2="' + dy2 + '" stroke="#7b1e2b" stroke-width="' + (sw * 1.2) + '" stroke-dasharray="' + (sw * 3) + ' ' + (sw * 3) + '"/>');
+          }
         }
       }
     });
@@ -313,6 +362,54 @@
 
   /* ---------------- عرض الوحدات ---------------- */
 
+  // مساحة الأدراج والمتبقي في قسم واحد
+  function drawerInfo(u, ci) {
+    var c = u.comps[ci] || {};
+    var cnt = Math.max(0, Math.round(n(c.drawers)));
+    if (!cnt) return { cls: '', txt: '' };
+    var res = E.buildUnitParts(u, { materials: S.materials, settings: S.settings });
+    var frontH = (res.layout && res.layout.frontH) ? n(res.layout.frontH) : 0;
+    var list = c.drawerList || [];
+    var gap = n(u.drawerGap);
+    var space = frontH - (cnt + 1) * gap;
+    var fixed = 0, autos = 0, k, hh;
+    for (k = 0; k < cnt; k++) {
+      hh = (list[k] && n(list[k].h) > 0) ? n(list[k].h) : 0;
+      if (hh) fixed += hh; else autos++;
+    }
+    var each = autos ? (space - fixed) / autos : 0;
+    if (autos && each <= 0) return { cls: 'bad', txt: t('drOver') };
+    if (autos) {
+      return { cls: '', txt: t('drSpace') + ': ' + mm2cm(space) + ' ' + t('drUnit') + ' · ' + autos + ' ' + t('drAutoN') + ' ' + mm2cm(each) + ' ' + t('drUnit') };
+    }
+    var diff = Math.round((fixed - space) * 10) / 10;
+    if (Math.abs(diff) <= 0.6) return { cls: 'ok', txt: t('drFits') + ' ' + mm2cm(space) + ' ' + t('drUnit') };
+    return { cls: diff > 0 ? 'bad' : 'warn', txt: (diff > 0 ? t('drOver') : t('drLeft')) + ' ' + mm2cm(Math.abs(diff)) + ' ' + t('drUnit') };
+  }
+
+  function drawerRows(u, c, i, ci) {
+    var cnt = Math.max(0, Math.round(n(c.drawers)));
+    if (!cnt) return '';
+    var list = c.drawerList || [];
+    var rows = '';
+    for (var r = 0; r < cnt; r++) {
+      var h = (list[r] && n(list[r].h) > 0) ? mm2cm(list[r].h) : '';
+      var dd = (list[r] && n(list[r].d) > 0) ? mm2cm(list[r].d) : '';
+      rows += '<div class="drrow" data-i="' + i + '" data-c="' + ci + '" data-r="' + r + '">' +
+        '<span class="drno">' + (r + 1) + '</span>' +
+        '<label class="drf">' + t('drHeight') + '<input type="number" step="0.1" inputmode="decimal" data-f="dh" value="' + h + '" placeholder="' + esc(t('auto2')) + '"></label>' +
+        '<label class="drf">' + t('drDepth') + '<input type="number" step="0.1" inputmode="decimal" data-f="dd" value="' + dd + '" placeholder="' + esc(t('auto2')) + '"></label>' +
+        '<button class="mini danger" data-delrow="' + r + '">×</button>' +
+        '</div>';
+    }
+    var info = drawerInfo(u, ci);
+    return '<div class="drlist">' +
+      '<div class="drhead"><strong>' + t('drawerSizes') + '</strong><button class="mini" data-addrow="1">+ ' + t('addDrawer') + '</button></div>' +
+      rows +
+      '<div class="drsum ' + info.cls + '">' + esc(info.txt) + '</div>' +
+      '</div>';
+  }
+
   function unitCard(u, i) {
     var res = E.buildUnitParts(u, { materials: S.materials, settings: S.settings });
     var errs = res.errors.map(function (e) { return e[S.lang] || e.ar; });
@@ -335,9 +432,11 @@
         '<label>' + t('shelves') + '<input type="number" min="0" step="1" data-f="shelves" value="' + (c.shelves || 0) + '"></label>' +
         '<label>' + t('drawers') + '<input type="number" min="0" step="1" data-f="drawers" value="' + (c.drawers || 0) + '"></label>' +
         '<label>' + t('doors') + '<input type="number" min="0" step="1" data-f="doors" value="' + (c.doors || 0) + '"></label>' +
-        '<label>' + t('compWidth') + '<input type="number" min="0" step="1" data-f="width" placeholder="auto" value="' + (c.width || '') + '"></label>' +
+        '<label>' + t('compWidth') + ' (' + t('cm') + ')<span class="cw">' +
+          '<input type="number" min="0" step="0.1" inputmode="decimal" data-f="width" placeholder="auto" value="' + (c.width ? mm2cm(c.width) : '') + '">' +
+          '<i class="mmhint">' + (c.width ? fmt(c.width) + ' ' + t('mm') : '') + '</i></span></label>' +
         '<button class="mini danger" data-delcomp="' + ci + '">×</button>' +
-        '</div>';
+        '</div>' + drawerRows(u, c, i, ci);
     }).join('');
 
     return '<div class="card unit" data-i="' + i + '">' +
@@ -348,9 +447,9 @@
         '<button class="mini danger" data-delunit="' + i + '">' + t('delete') + '</button>' +
       '</div>' +
       '<div class="grid">' +
-        '<label>' + t('w') + ' (mm)<input type="number" step="1" data-f="w" value="' + u.w + '"></label>' +
-        '<label>' + t('h') + ' (mm)<input type="number" step="1" data-f="h" value="' + u.h + '"></label>' +
-        '<label>' + t('d') + ' (mm)<input type="number" step="1" data-f="d" value="' + u.d + '"></label>' +
+        dimField('w', 'w', u.w) +
+        dimField('h', 'h', u.h) +
+        dimField('d', 'd', u.d) +
         '<label>' + t('count') + '<input type="number" min="1" step="1" data-f="count" value="' + u.count + '"></label>' +
         '<label>' + t('bodyMat') + '<select data-f="bodyMat">' + matOpts(u.bodyMat) + '</select></label>' +
         '<label>' + t('backMat') + '<select data-f="backMat">' + matOpts(u.backMat) + '</select></label>' +
@@ -379,6 +478,8 @@
       '<label>' + t('clientName') + '<input id="projClient" value="' + esc(S.project.client) + '"></label>' +
       '<div class="addrow"><select id="newType">' + D.TYPES.map(function (tp) { return '<option value="' + tp.id + '">' + esc(tp[S.lang] || tp.ar) + '</option>'; }).join('') + '</select>' +
       '<button class="btn" id="addUnit">+ ' + t('addUnit') + '</button></div>' +
+      '<div class="addrow io"><button class="btn ghost" id="impJson2">📂 ' + t('openProject') + '</button>' +
+      '<button class="btn ghost" id="expJson2">💾 ' + t('saveProject') + '</button></div>' +
       '</div>';
     h += S.project.units.map(unitCard).join('');
     $('view-units').innerHTML = h;
@@ -394,8 +495,8 @@
         '<td><input data-mf="code" value="' + esc(m.code) + '"></td>' +
         '<td><input data-mf="color" value="' + esc(m.color) + '"></td>' +
         '<td><input type="number" data-mf="thickness" value="' + m.thickness + '"></td>' +
-        '<td><input type="number" data-mf="sheetW" value="' + m.sheetW + '"></td>' +
-        '<td><input type="number" data-mf="sheetH" value="' + m.sheetH + '"></td>' +
+        '<td><input type="number" step="0.1" data-mf="sheetW" value="' + mm2cm(m.sheetW) + '"></td>' +
+        '<td><input type="number" step="0.1" data-mf="sheetH" value="' + mm2cm(m.sheetH) + '"></td>' +
         '<td><input type="number" data-mf="price" value="' + m.price + '"></td>' +
         '<td><input type="checkbox" data-mf="grain"' + (m.grain ? ' checked' : '') + '></td>' +
         '<td><input type="number" data-mf="kerf" value="' + m.kerf + '"></td>' +
@@ -415,14 +516,19 @@
     }).join('');
 
     var st = S.settings;
+    var dimKeys = ['plinthH', 'railW', 'shelfSetback', 'slideClear', 'drawerBoxH', 'drawerDepthCut', 'stiffenOver', 'minOffcut'];
     var setRow = function (k, label) {
-      return '<label>' + t(label) + '<input type="number" step="1" data-sf="' + k + '" value="' + st[k] + '"></label>';
+      var u2 = dimKeys.indexOf(k) >= 0 ? ' (' + t('mm') + ')' : (k === 'edgeWaste' ? ' (%)' : '');
+      return '<label>' + t(label) + u2 + '<input type="number" step="1" data-sf="' + k + '" value="' + st[k] + '"></label>';
     };
 
     $('view-materials').innerHTML =
       '<div class="card"><h2>' + t('materials') + '</h2>' +
         '<div class="tablewrap"><table class="mtable"><thead><tr>' +
-          ['matName', 'matType', 'code', 'color', 'thickness', 'sheetW', 'sheetH', 'price', 'grainFlag', 'kerf', 'trim', ''].map(function (k) { return '<th>' + t(k) + '</th>'; }).join('') +
+          ['matName', 'matType', 'code', 'color', 'thickness', 'sheetW', 'sheetH', 'price', 'grainFlag', 'kerf', 'trim', ''].map(function (k) {
+            var u2 = (k === 'sheetW' || k === 'sheetH') ? ' (' + t('cm') + ')' : (k === 'thickness' || k === 'kerf' || k === 'trim') ? ' (mm)' : '';
+            return '<th>' + t(k) + u2 + '</th>';
+          }).join('') +
         '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<button class="btn ghost" id="addMat">+ ' + t('addMaterial') + '</button>' +
       '</div>' +
@@ -612,6 +718,28 @@
       }
       var du = e.target.closest('[data-delunit]');
       if (du) { S.project.units.splice(parseInt(du.dataset.delunit, 10), 1); save(); renderUnits(); refresh(); return; }
+      var ar2 = e.target.closest('[data-addrow]');
+      if (ar2) {
+        var rc = ar2.closest('.drlist').previousElementSibling;
+        var ai = parseInt(rc.dataset.i, 10), aci = parseInt(rc.dataset.c, 10);
+        var comp2 = S.project.units[ai].comps[aci];
+        comp2.drawerList = comp2.drawerList || [];
+        while (comp2.drawerList.length < n(comp2.drawers)) comp2.drawerList.push({ h: null, d: null });
+        comp2.drawerList.push({ h: null, d: null });
+        comp2.drawers = comp2.drawerList.length;
+        save(); renderUnits(); refresh(); return;
+      }
+      var dr2 = e.target.closest('[data-delrow]');
+      if (dr2) {
+        var row = dr2.closest('.drrow');
+        var di2 = parseInt(row.dataset.i, 10), dci = parseInt(row.dataset.c, 10), dri = parseInt(row.dataset.r, 10);
+        var comp3 = S.project.units[di2].comps[dci];
+        comp3.drawerList = comp3.drawerList || [];
+        comp3.drawerList.splice(dri, 1);
+        comp3.drawers = comp3.drawerList.length;
+        if (!comp3.drawers) { comp3.drawerList = []; comp3.drawers = 0; }
+        save(); renderUnits(); refresh(); return;
+      }
       var ac = e.target.closest('[data-addcomp]');
       if (ac) { var ui = parseInt(ac.dataset.addcomp, 10); S.project.units[ui].comps.push({ shelves: 1, drawers: 0, doors: 0, width: null }); save(); renderUnits(); refresh(); return; }
       var dc = e.target.closest('[data-delcomp]');
@@ -669,7 +797,26 @@
       }
       if (e.target.id === 'expCsv') { exportCsv(); return; }
       if (e.target.id === 'expXls') { exportXls(); return; }
-      if (e.target.id === 'doPrint') { window.print(); return; }
+      if (e.target.id === 'expPdf') { exportPdf(); return; }
+      if (e.target.id === 'expLabels') { exportLabels(); return; }
+      if (e.target.id === 'expJson' || e.target.id === 'expJson2') { exportJson(); return; }
+      if (e.target.id === 'impJson' || e.target.id === 'impJson2') { openImport(); return; }
+      if (e.target.id === 'doPrint') { exportPdf(); return; }
+    });
+
+    document.addEventListener('change', function (e) {
+      var el = e.target;
+      if (!el || !el.dataset || el.dataset.f !== 'drawers') return;
+      var cEl = el.closest('.comp');
+      if (!cEl) return;
+      var ci2 = parseInt(cEl.dataset.i, 10), cc2 = parseInt(cEl.dataset.c, 10);
+      var comp4 = S.project.units[ci2].comps[cc2];
+      var want = Math.max(0, Math.round(n(el.value)));
+      comp4.drawers = want;
+      comp4.drawerList = comp4.drawerList || [];
+      while (comp4.drawerList.length < want) comp4.drawerList.push({ h: null, d: null });
+      comp4.drawerList.length = want;
+      save(); renderUnits(); refresh();
     });
 
     document.addEventListener('input', function (e) {
@@ -680,6 +827,42 @@
       if (card) {
         var i = parseInt(card.dataset.i, 10);
         var u = S.project.units[i];
+        // صفوف الأدراج
+        var drow = el.closest('.drrow');
+        if (drow) {
+          var rI = parseInt(drow.dataset.i, 10), rC = parseInt(drow.dataset.c, 10), rR = parseInt(drow.dataset.r, 10);
+          var cmp = S.project.units[rI].comps[rC];
+          cmp.drawerList = cmp.drawerList || [];
+          while (cmp.drawerList.length <= rR) cmp.drawerList.push({ h: null, d: null });
+          var vv = el.value === '' ? null : cm2mm(el.value);
+          if (el.dataset.f === 'dh') cmp.drawerList[rR].h = vv; else cmp.drawerList[rR].d = vv;
+          save();
+          var box2 = drow.closest('.drlist');
+          var inf2 = drawerInfo(S.project.units[rI], rC);
+          var sum2 = box2 ? box2.querySelector('.drsum') : null;
+          if (sum2) { sum2.className = 'drsum ' + inf2.cls; sum2.textContent = inf2.txt; }
+          clearTimeout(refresh._t);
+          refresh._t = setTimeout(refresh, 350);
+          return;
+        }
+        // حقول القسم (أرفف/أدراج/ضلف/عرض)
+        var compEl = el.closest('.comp');
+        if (compEl) {
+          var ci = parseInt(compEl.dataset.c, 10);
+          var cf = el.dataset.f;
+          if (cf === 'width') {
+            var wmm = el.value === '' ? null : cm2mm(el.value);
+            S.project.units[i].comps[ci][cf] = wmm;
+            setHint(el, wmm);
+          } else {
+            S.project.units[i].comps[ci][cf] = n(el.value);
+          }
+          save();
+          clearTimeout(refresh._t);
+          refresh._t = setTimeout(refresh, 250);
+          return;
+        }
+        // حقول الوحدة
         var f = el.dataset.f;
         if (f) {
           if (f === 'type') {
@@ -689,7 +872,12 @@
             if (tp) { u.w = tp.def.w; u.h = tp.def.h; u.d = tp.def.d; u.name = tp[S.lang] || tp.ar; }
             save(); renderUnits(); refresh(); return;
           }
-          u[f] = (f === 'name' || f === 'code' || f === 'bodyMat' || f === 'backMat' || f === 'doorMat' || f === 'assembly' || f === 'backMode' || f === 'doorType' || f === 'grain' || f === 'edgeBody' || f === 'edgeDoor') ? el.value : n(el.value);
+          if (f === 'w' || f === 'h' || f === 'd') {
+            u[f] = cm2mm(el.value);
+            setHint(el, u[f]);
+          } else {
+            u[f] = (f === 'name' || f === 'code' || f === 'bodyMat' || f === 'backMat' || f === 'doorMat' || f === 'assembly' || f === 'backMode' || f === 'doorType' || f === 'grain' || f === 'edgeBody' || f === 'edgeDoor') ? el.value : n(el.value);
+          }
           save();
           var prev = card.querySelector('.u-preview');
           if (prev) prev.innerHTML = elevSVG(u, E.buildUnitParts(u, { materials: S.materials, settings: S.settings }));
@@ -698,16 +886,6 @@
             var r2 = E.buildUnitParts(u, { materials: S.materials, settings: S.settings });
             foot.textContent = r2.parts.reduce(function (s, p) { return s + p.qty; }, 0) + ' ' + t('partsCount');
           }
-          clearTimeout(refresh._t);
-          refresh._t = setTimeout(refresh, 250);
-          return;
-        }
-        var compEl = el.closest('.comp');
-        if (compEl) {
-          var ci = parseInt(compEl.dataset.c, 10);
-          var cf = el.dataset.f;
-          S.project.units[i].comps[ci][cf] = (cf === 'width') ? (el.value === '' ? null : n(el.value)) : n(el.value);
-          save();
           clearTimeout(refresh._t);
           refresh._t = setTimeout(refresh, 250);
           return;
@@ -738,7 +916,8 @@
       if (row && el.dataset.mf) {
         var mi = parseInt(row.dataset.i, 10);
         var mf = el.dataset.mf;
-        S.materials[mi][mf] = (mf === 'grain') ? el.checked : (['thickness', 'sheetW', 'sheetH', 'price', 'kerf', 'trim'].indexOf(mf) >= 0 ? n(el.value) : el.value);
+        if (mf === 'sheetW' || mf === 'sheetH') S.materials[mi][mf] = cm2mm(el.value);
+        else S.materials[mi][mf] = (mf === 'grain') ? el.checked : (['thickness', 'price', 'kerf', 'trim'].indexOf(mf) >= 0 ? n(el.value) : el.value);
         save(); clearTimeout(refresh._t); refresh._t = setTimeout(refresh, 250); return;
       }
       if (row && el.dataset.ef) {
@@ -756,35 +935,210 @@
 
   /* ---------------- التصدير ---------------- */
 
+  function kb(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+
+  function inApp() { return /Telegram|FBAN|FBAV|Instagram|Line\/|Twitter/i.test(navigator.userAgent || ''); }
+
+  function toast(msg) {
+    var d = document.createElement('div');
+    d.className = 'toast';
+    d.textContent = msg;
+    document.body.appendChild(d);
+    setTimeout(function () { d.classList.add('out'); }, 2600);
+    setTimeout(function () { if (d.parentNode) d.remove(); }, 3400);
+  }
+
+  function busy(msg, fn) {
+    var ov = document.createElement('div');
+    ov.className = 'fsheet';
+    ov.innerHTML = '<div class="fbox"><h3>' + esc(msg) + '</h3><div class="spin"></div></div>';
+    document.body.appendChild(ov);
+    setTimeout(function () {
+      try { fn(); }
+      catch (er) { alert((S.lang === 'en' ? 'Something went wrong: ' : 'حصل خطأ: ') + er.message); }
+      finally { if (ov.parentNode) ov.remove(); }
+    }, 90);
+  }
+
+  // يعرض الملف بأي طريقة متاحة على الجهاز: مشاركة / تحميل / فتح
+  function showFile(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var file = null;
+    try { file = new File([blob], name, { type: blob.type || 'application/octet-stream' }); } catch (e) {}
+    var canShare = false;
+    try { canShare = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
+    var ov = document.createElement('div');
+    ov.className = 'fsheet';
+    ov.innerHTML = '<div class="fbox">' +
+      '<h3>' + esc(t('fileReady')) + '</h3>' +
+      '<p class="fname">' + esc(name) + ' · ' + kb(blob.size) + '</p>' +
+      (canShare ? '<button class="fbtn primary" data-f="share">' + esc(t('dlShare')) + '</button>' : '') +
+      '<button class="fbtn" data-f="save">' + esc(t('dlSave')) + '</button>' +
+      '<button class="fbtn" data-f="open">' + esc(t('dlOpen')) + '</button>' +
+      (inApp() ? '<p class="fhint">' + esc(t('fileHint')) + '</p>' : '') +
+      '<button class="fbtn ghost" data-f="close">' + esc(t('close')) + '</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    function close() {
+      if (ov.parentNode) ov.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    }
+    ov.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-f]');
+      if (!b) { if (e.target === ov) close(); return; }
+      var k = b.dataset.f;
+      if (k === 'close') { close(); return; }
+      if (k === 'share' && file) { navigator.share({ files: [file], title: name }).catch(function () {}); return; }
+      if (k === 'save') { X.download(name, blob.type || '', blob); return; }
+      if (k === 'open') {
+        var w = window.open(url, '_blank');
+        if (!w) X.download(name, blob.type || '', blob);
+        return;
+      }
+    });
+    if (!canShare) { try { X.download(name, blob.type || '', blob); } catch (e) {} }
+  }
+
+  function sheetOfMap() {
+    var m = {};
+    last.nest.forEach(function (g) {
+      g.bins.forEach(function (bin, bi) { bin.items.forEach(function (it) { m[it.part.code] = bi + 1; }); });
+    });
+    return m;
+  }
+
   function exportCsv() {
-    var rows = [['code', 'part_ar', 'part_en', 'unit', 'width_mm', 'height_mm', 'qty', 'material', 'thickness', 'grain_locked', 'edges', 'sheet']];
-    var sheetOf = {};
-    last.nest.forEach(function (g) { g.bins.forEach(function (bin, bi) { bin.items.forEach(function (it) { sheetOf[it.part.code] = bi + 1; }); }); });
+    if (!last.parts.length) { alert(t('noResults')); return; }
+    var rows = [['code', 'part_ar', 'part_en', 'unit', 'width_mm', 'height_mm', 'qty', 'material', 'thickness', 'edges', 'sheet']];
+    var sh = sheetOfMap();
     last.parts.forEach(function (p) {
       var m = E.byId(S.materials, p.mat);
-      rows.push([p.codes.join('|'), p.nameAr, p.nameEn, p.unit, p.w, p.h, p.qty, m.name, m.thickness, p.grainLocked ? 1 : 0, (p.edge ? (p.edge.l + p.edge.s) : 0), sheetOf[p.codes[0]] || '']);
+      rows.push([p.codes.join('|'), p.nameAr, p.nameEn, p.unit, p.w, p.h, p.qty, m.name, m.thickness, edgeLabel(p), sh[p.codes[0]] || '']);
     });
-    X.download('katining-parts.csv', 'text/csv', X.toCSV(rows));
+    showFile(new Blob([X.toCSV(rows)], { type: 'text/csv' }), 'katining-parts-' + X.fileStamp() + '.csv');
   }
 
   function exportXls() {
-    var parts = [['code', 'part', 'unit', 'w', 'h', 'qty', 'material', 'thickness', 'edges', 'sheet']];
-    var sheetOf = {};
-    last.nest.forEach(function (g) { g.bins.forEach(function (bin, bi) { bin.items.forEach(function (it) { sheetOf[it.part.code] = bi + 1; }); }); });
+    if (!last.parts.length) { alert(t('noResults')); return; }
+    var sh = sheetOfMap();
+    var parts = [['code', 'part', 'unit', 'w_mm', 'h_mm', 'qty', 'material', 'thickness', 'edges', 'sheet']];
     last.parts.forEach(function (p) {
       var m = E.byId(S.materials, p.mat);
-      parts.push([p.codes.join('|'), S.lang === 'en' ? p.nameEn : p.nameAr, p.unit, p.w, p.h, p.qty, m.name, m.thickness, (p.edge ? (p.edge.l + p.edge.s) : 0), sheetOf[p.codes[0]] || '']);
+      parts.push([p.codes.join('|'), S.lang === 'en' ? p.nameEn : p.nameAr, p.unit, p.w, p.h, p.qty, m.name, m.thickness, edgeLabel(p), sh[p.codes[0]] || '']);
     });
-    var sheets = [['material', 'thickness', 'sheets', 'used_mm2', 'util_%', 'waste_%', 'cost']];
-    last.nest.forEach(function (g) { sheets.push([g.mat.name, g.mat.thickness, g.sheets, Math.round(g.usedArea), +g.util.toFixed(1), +g.waste.toFixed(1), +(g.sheets * g.mat.price).toFixed(2)]); });
+    var boards = [['material', 'thickness', 'sheets', 'util_%', 'waste_%', 'cost']];
+    last.nest.forEach(function (g) {
+      boards.push([g.mat.name, g.mat.thickness, g.sheets, +g.util.toFixed(1), +g.waste.toFixed(1), +(g.sheets * g.mat.price).toFixed(2)]);
+    });
     var edges = [['edge', 'thickness', 'meters', 'cost']];
     last.edgeTot.forEach(function (e) { edges.push([e.name, e.thickness, +e.meters.toFixed(2), +e.cost.toFixed(2)]); });
-    var xml = X.toExcel([
+    var hw = [['item', 'qty', 'unit', 'price', 'cost']];
+    (last.hw || []).forEach(function (h) {
+      hw.push([S.lang === 'en' ? h.nameEn : h.nameAr, h.qty, S.lang === 'en' ? h.unitEn : h.unitAr, h.price, +h.cost.toFixed(2)]);
+    });
+    var costs = [['item', 'value'],
+      [t('boardCost'), +last.costs.boards.toFixed(2)],
+      [t('edgeCost'), +last.costs.edge.toFixed(2)],
+      [t('cuttingCost'), +last.costs.cutting.toFixed(2)],
+      [t('hwCost'), +(last.costs.hardware || 0).toFixed(2)],
+      [t('totalCost'), +last.costs.total.toFixed(2)]];
+    var blob = X.toXlsx([
       { name: 'Cut list', rows: parts },
-      { name: 'Boards', rows: sheets },
-      { name: 'Edges', rows: edges }
+      { name: 'Boards', rows: boards },
+      { name: 'Edges', rows: edges },
+      { name: 'Hardware', rows: hw },
+      { name: 'Costs', rows: costs }
     ]);
-    X.download('katining.xls', 'application/vnd.ms-excel', xml);
+    showFile(blob, 'katining-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.xlsx');
+  }
+
+  function exportPdf() {
+    if (!last.parts.length) { alert(t('noResults')); return; }
+    busy(t('preparing'), function () {
+      showFile(PD.report(S, last, t), 'katining-report-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.pdf');
+    });
+  }
+
+  function exportLabels() {
+    if (!last.parts.length) { alert(t('noResults')); return; }
+    busy(t('preparing'), function () {
+      showFile(PD.labels(S, last, t, L), 'katining-labels-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.pdf');
+    });
+  }
+
+  function exportJson() {
+    showFile(X.projectFile(S), 'katining-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.json');
+  }
+
+  /* ---------------- استيراد مشروع ---------------- */
+
+  function doImport(text, ov) {
+    if (!text || !String(text).trim()) { alert(t('pickOrPaste')); return; }
+    var data;
+    try { data = X.parseProject(text); }
+    catch (e) { alert((S.lang === 'en' ? 'Cannot read this file: ' : 'مش قادر أقرا الملف: ') + e.message); return; }
+    if (S.project.units.length && !confirm(t('confirmReplace'))) return;
+    var base = defaults();
+    S = {
+      lang: data.lang || S.lang || 'ar',
+      materials: (data.materials && data.materials.length) ? data.materials : base.materials,
+      edges: (data.edges && data.edges.length) ? data.edges : base.edges,
+      settings: Object.assign({}, base.settings, data.settings || {}),
+      hardware: (data.hardware && data.hardware.length) ? data.hardware : base.hardware,
+      offcuts: data.offcuts || [],
+      project: { name: data.project.name || 'مشروع', client: data.project.client || '', units: [] }
+    };
+    data.project.units.forEach(function (u) {
+      var tpl = null;
+      for (var i = 0; i < D.TYPES.length; i++) if (D.TYPES[i].id === u.type) tpl = D.TYPES[i];
+      var d = (tpl || D.TYPES[0]).def;
+      var nu = Object.assign({
+        id: uid('u'), name: tpl ? tpl.ar : 'وحدة', code: 'U', type: tpl ? tpl.id : 'custom', count: 1,
+        w: d.w, h: d.h, d: d.d,
+        bodyMat: 'mat-mdf18', backMat: 'mat-mdf6', doorMat: 'mat-mdf18',
+        assembly: 'sidesFull', backMode: 'inset', doorType: 'hinged', grain: 'lock',
+        edgeBody: 'edge-pvc1', edgeDoor: 'edge-pvc2', doorGap: 3, drawerGap: 3, comps: []
+      }, u);
+      if (!nu.id) nu.id = uid('u');
+      if (!Array.isArray(nu.comps) || !nu.comps.length) nu.comps = [{ shelves: 0, drawers: 0, doors: 1, width: null }];
+      S.project.units.push(nu);
+    });
+    saveNow();
+    renderUnits();
+    renderMaterials();
+    compute();
+    renderResults();
+    setView('units');
+    if (ov && ov.parentNode) ov.remove();
+    toast(t('imported') + ': ' + (S.project.name || '') + ' — ' + S.project.units.length + ' ' + t('units'));
+  }
+
+  function openImport() {
+    var ov = document.createElement('div');
+    ov.className = 'fsheet';
+    ov.innerHTML = '<div class="fbox">' +
+      '<h3>' + esc(t('importTitle')) + '</h3>' +
+      '<p class="fhint">' + esc(t('importHint')) + '</p>' +
+      '<label class="fbtn primary filelbl">' + esc(t('pickFile')) +
+      '<input type="file" id="impFile" accept=".json,application/json,text/plain" hidden></label>' +
+      '<textarea id="impText" class="ftext" placeholder="' + esc(t('pasteHere')) + '"></textarea>' +
+      '<button class="fbtn" id="impGo">' + esc(t('importGo')) + '</button>' +
+      '<button class="fbtn ghost" data-f="close">' + esc(t('close')) + '</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function (e) {
+      if (e.target.closest('[data-f="close"]')) { ov.remove(); return; }
+      if (e.target.id === 'impGo') doImport($('impText').value, ov);
+    });
+    ov.addEventListener('change', function (e) {
+      if (e.target.id !== 'impFile') return;
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () { doImport(String(rd.result), ov); };
+      rd.onerror = function () { alert(S.lang === 'en' ? 'Cannot read the file' : 'مش قادر أقرا الملف'); };
+      rd.readAsText(f, 'utf-8');
+    });
   }
 
   /* ---------------- البداية ---------------- */
@@ -805,9 +1159,13 @@
     var h = (location.hash || '').replace('#', '');
     setView(h === 'materials' || h === 'results' ? h : 'units');
     var tb = $('toolbar');
-    tb.innerHTML = '<button class="mini" id="expCsv">' + t('csv') + '</button>' +
+    tb.innerHTML =
+      '<button class="mini primary" id="expPdf">' + t('pdfReport') + '</button>' +
+      '<button class="mini" id="expLabels">' + t('pdfLabels') + '</button>' +
       '<button class="mini" id="expXls">' + t('excel') + '</button>' +
-      '<button class="mini" id="doPrint">' + t('print') + '</button>';
+      '<button class="mini" id="expCsv">' + t('csv') + '</button>' +
+      '<button class="mini" id="expJson">' + t('saveProject') + '</button>' +
+      '<button class="mini" id="impJson">' + t('openProject') + '</button>';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
