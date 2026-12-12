@@ -352,6 +352,20 @@
       }
     });
 
+    // اتجاه عرق اللوح
+    var gd = (g.mat && g.mat.grainDir) || 'length';
+    x.save();
+    x.globalAlpha = 0.22;
+    x.strokeStyle = BURG;
+    x.lineWidth = 1.2;
+    x.setLineDash([5, 4]);
+    x.beginPath();
+    if (gd === 'width') { x.moveTo(ox + w / 2, oy); x.lineTo(ox + w / 2, oy + h); }
+    else { x.moveTo(ox, oy + h / 2); x.lineTo(ox + w, oy + h / 2); }
+    x.stroke();
+    x.restore();
+    txt(x, t('grainAxis') + ': ' + (gd === 'width' ? t('grainWid') : t('grainLen')), ox, oy + h + 9, 7.5, { color: BURG, align: 'left' });
+
     // قايمة القطع على شمال الرسمة
     var listX = bx - 10, ly = top + 20, n = items.length;
     txt(x, t('partsTable'), listX, ly, 8, { weight: 'bold', color: BURG });
