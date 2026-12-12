@@ -53,135 +53,135 @@
       ops.push({ k: 't', x: x, y: y + OY, t: String(t), size: size || 60, color: color || INK, align: align || 'center', bold: !!bold });
     }
 
-    // ارتفاع الحيطة = أعلى نقطة بين كل الوحدات (قاعدة + ارتفاع)
+    // ارتفاع الحيطة = أعلى نقطة (قاعدة + ارتفاع)
     var wallH = 0;
-    wall.units.forEach(function (u) {
-      var cnt = Math.max(1, n(u.count) || 1);
-      wallH = Math.max(wallH, n(u.base) + n(u.h));
-      if (cnt > 1) wallH = Math.max(wallH, n(u.base) + n(u.h));
-    });
+    wall.units.forEach(function (u) { wallH = Math.max(wallH, n(u.base) + n(u.h)); });
 
-    var x = 0, maxH = wallH;
-    var compChain = [];   // عرض كل قسم على السلسلة العلوية
-    var unitChain = [];   // عرض كل وحدة على السلسلة السفلية
+    // الوحدات بتتقسم مستويين: على الأرض، ومعلّقة — كل مستوى بيترتب لوحده من الشمال
+    var lv = { f: [], u: [] };
+    wall.units.forEach(function (u) { (n(u.base) >= 50 ? lv.u : lv.f).push(u); });
 
-    wall.units.forEach(function (u) {
-      var cnt = Math.max(1, n(u.count) || 1);
-      var res = resOf(u);
-      var lay = res && res.layout;
-      var UW = n(u.w), UH = n(u.h);
-      for (var c = 0; c < cnt; c++) {
-        var ox = x + c * UW;
-        OY = wallH - (n(u.base) + n(u.h));
-        unitChain.push({ x: ox, w: UW, label: (UW / 1000).toFixed(2) });
+    var floorChain = [], upperChain = [], compChain = [];
+    var xc = { f: 0, u: 0 }, totalW = 0;
 
-        if (!lay) {
-          rect(ox, 0, UW, UH, '#fff', INK, [40, 30], 3);
-          text(ox + UW / 2, UH / 2, u.code || '', Math.max(50, UW / 12), BURG, 'center', true);
-          continue;
-        }
+    ['f', 'u'].forEach(function (level) {
+      lv[level].forEach(function (u) {
+        var cnt = Math.max(1, n(u.count) || 1);
+        var res = resOf(u), lay = res && res.layout;
+        var UW = n(u.w), UH = n(u.h);
+        for (var c = 0; c < cnt; c++) {
+          var ox = xc[level] + c * UW;
+          OY = wallH - (n(u.base) + n(u.h));
+          var ch = (level === 'f') ? floorChain : upperChain;
+          ch.push({ x: ox, w: UW, label: (UW / 1000).toFixed(2) });
 
-        var W = lay.W, H = lay.H, t = lay.t, P = lay.plinthH || 0;
-        var top = t, bot = H - P - t;
-        rect(ox, 0, W, H, '#fff', INK, null, 3);
-        rect(ox, 0, t, H, BODY, INK, null, 1.5);
-        rect(ox + W - t, 0, t, H, BODY, INK, null, 1.5);
-        if (P > 0) rect(ox, H - P, W, P, PLINTH, INK, null, 1.5);
-        if (lay.railW > 0) {
-          rect(ox + t, H - P - t, W - 2 * t, t, BODY, INK, null, 1.5);
-        } else {
-          rect(ox + t, 0, W - 2 * t, t, BODY, INK, null, 1.5);
-          rect(ox + t, H - t, W - 2 * t, t, BODY, INK, null, 1.5);
-        }
-
-        (lay.comps || []).forEach(function (cmp, ci) {
-          var cx = ox + cmp.x, cw = cmp.w;
-          if (ci > 0) rect(cx - t, top, t, bot - top, BODY, INK, null, 1.5);
-          for (var k = 1; k <= cmp.shelves; k++) {
-            var sy = top + (bot - top) * k / (cmp.shelves + 1);
-            rect(cx, sy - t / 2, cw, t, BODY, INK, null, 1.5);
+          if (!lay) {
+            rect(ox, 0, UW, UH, '#fff', INK, [40, 30], 3);
+            text(ox + UW / 2, UH / 2, u.code || '', Math.max(50, UW / 12), BURG, 'center', true);
+            continue;
           }
-          if (cmp.doors > 0 && cmp.drawers === 0) {
-            rect(cx + 2, top + 2, cw - 4, bot - top - 4, DOOR, INK, null, 2);
-            for (var d = 1; d < cmp.doors; d++) {
-              var dx = cx + cw * d / cmp.doors;
-              line(dx, top, dx, bot, INK, 2, [10, 8]);
-            }
-            // أكواب الضلف
-            var hx = cmp.doors === 1 ? cx + cw - 40 : cx + cw / 2 - 30;
-            rect(hx, top + (bot - top) / 2 - 5, 22, 70, '#f2ecec', INK, null, 1);
-          }
-          if (cmp.drawers > 0) {
-            var fhs = cmp.fhs || [], dn = fhs.length || cmp.drawers, yb = bot, dg = cmp.dgap || 0;
-            for (var q = 0; q < dn; q++) {
-              var fh = fhs.length ? n(fhs[q]) : (bot - top) / dn;
-              if (fh > 0) rect(cx + 2, yb - fh, cw - 4, Math.max(4, fh - dg - 2), DRAWER, INK, null, 2);
-              yb -= fh + dg;
-            }
-          }
-          compChain.push({ x: cx, w: cw, label: (cw / 1000).toFixed(2) });
-        });
 
-        // الأجهزة في مكانها
-        var app = u.appliance || '';
-        if (app) {
-          var aw = W * 0.62, ax = ox + (W - aw) / 2;
-          var lbl = ELEV.appLabel(app, S.lang === 'en' ? 'en' : 'ar');
-          if (app === 'fridge') {
-            rect(ox + 6, 6, W - 12, H - 12, APP, INK, null, 2);
-            text(ox + W / 2, H * 0.45, lbl, Math.max(45, W / 11), INK, 'center', true);
-          } else if (app === 'hood') {
-            rect(ax, H * 0.06, aw, H * 0.16, APP, INK, null, 2);
-            text(ox + W / 2, H * 0.06 + H * 0.16 / 2 + 18, lbl, Math.max(40, W / 13), INK, 'center', true);
-          } else if (app === 'sink' || app === 'cooktop') {
-            rect(ax, H * 0.40, aw, H * 0.13, APP, INK, null, 2);
-            text(ox + W / 2, H * 0.40 - 20, lbl, Math.max(40, W / 13), INK, 'center', true);
+          var W = lay.W, H = lay.H, t = lay.t, P = lay.plinthH || 0;
+          var top = t, bot = H - P - t;
+          rect(ox, 0, W, H, '#fff', INK, null, 3);
+          rect(ox, 0, t, H, BODY, INK, null, 1.5);
+          rect(ox + W - t, 0, t, H, BODY, INK, null, 1.5);
+          if (P > 0) rect(ox, H - P, W, P, PLINTH, INK, null, 1.5);
+          if (lay.railW > 0) {
+            rect(ox + t, H - P - t, W - 2 * t, t, BODY, INK, null, 1.5);
           } else {
-            rect(ax, H * 0.42, aw, H * 0.30, APP, INK, null, 2);
-            text(ox + W / 2, H * 0.42 + H * 0.15 + 16, lbl, Math.max(40, W / 13), INK, 'center', true);
+            rect(ox + t, 0, W - 2 * t, t, BODY, INK, null, 1.5);
+            rect(ox + t, H - t, W - 2 * t, t, BODY, INK, null, 1.5);
           }
-        }
 
-        // كود الوحدة
-        if (u.code) text(ox + W / 2, H - P - 26, u.code, Math.max(38, W / 14), BURG, 'center', true);
-      }
-      x += UW * cnt;
+          (lay.comps || []).forEach(function (cmp, ci) {
+            var cx = ox + cmp.x, cw = cmp.w;
+            if (ci > 0) rect(cx - t, top, t, bot - top, BODY, INK, null, 1.5);
+            for (var k = 1; k <= cmp.shelves; k++) {
+              var sy = top + (bot - top) * k / (cmp.shelves + 1);
+              rect(cx, sy - t / 2, cw, t, BODY, INK, null, 1.5);
+            }
+            if (cmp.doors > 0 && cmp.drawers === 0) {
+              rect(cx + 2, top + 2, cw - 4, bot - top - 4, DOOR, INK, null, 2);
+              for (var d = 1; d < cmp.doors; d++) {
+                var dx = cx + cw * d / cmp.doors;
+                line(dx, top, dx, bot, INK, 2, [10, 8]);
+              }
+              var hx = cmp.doors === 1 ? cx + cw - 46 : cx + cw / 2 - 30;
+              rect(hx, top + (bot - top) / 2 - 6, 24, 74, '#f2ecec', INK, null, 1);
+            }
+            if (cmp.drawers > 0) {
+              var fhs = cmp.fhs || [], dn = fhs.length || cmp.drawers, yb = bot, dg = cmp.dgap || 0;
+              for (var q = 0; q < dn; q++) {
+                var fh = fhs.length ? n(fhs[q]) : (bot - top) / dn;
+                if (fh > 0) rect(cx + 2, yb - fh, cw - 4, Math.max(4, fh - dg - 2), DRAWER, INK, null, 2);
+                yb -= fh + dg;
+              }
+            }
+            compChain.push({ x: cx, w: cw, label: (cw / 1000).toFixed(2) });
+          });
+
+          var app = u.appliance || '';
+          if (app) {
+            var aw = W * 0.62, ax = ox + (W - aw) / 2;
+            var lbl = ELEV.appLabel(app, S.lang === 'en' ? 'en' : 'ar');
+            if (app === 'fridge') {
+              rect(ox + 6, 6, W - 12, H - 12, APP, INK, null, 2);
+              text(ox + W / 2, H * 0.45, lbl, Math.max(45, W / 11), INK, 'center', true);
+            } else if (app === 'hood') {
+              rect(ax, H * 0.06, aw, H * 0.16, APP, INK, null, 2);
+              text(ox + W / 2, H * 0.06 + H * 0.16 / 2 + 18, lbl, Math.max(40, W / 13), INK, 'center', true);
+            } else if (app === 'sink' || app === 'cooktop') {
+              rect(ax, H * 0.40, aw, H * 0.13, APP, INK, null, 2);
+              text(ox + W / 2, H * 0.40 - 22, lbl, Math.max(40, W / 13), INK, 'center', true);
+            } else {
+              rect(ax, H * 0.42, aw, H * 0.30, APP, INK, null, 2);
+              text(ox + W / 2, H * 0.42 + H * 0.15 + 16, lbl, Math.max(40, W / 13), INK, 'center', true);
+            }
+          }
+
+          if (u.code) text(ox + W / 2, H - P - 26, u.code, Math.max(38, W / 14), BURG, 'center', true);
+        }
+        xc[level] += UW * cnt;
+        totalW = Math.max(totalW, xc[level]);
+      });
     });
 
-    var totalW = x;
     var fs = Math.max(48, Math.min(110, totalW / 95));
-    var chainY = maxH + fs * 2.2, topY = -fs * 2.4;
+    var chainY = wallH + fs * 2.2, topY = -fs * 2.4;
 
-    // سلسلة المقاسات تحت: عرض كل وحدة
-    if (unitChain.length) {
+    // السلسلة التحتانية: عرض كل وحدة على الأرض
+    if (floorChain.length) {
       line(0, chainY, totalW, chainY, INK, 2);
-      unitChain.forEach(function (s) {
-        line(s.x, chainY - fs * 0.35, s.x, chainY + fs * 0.35, INK, 2);
-        text(s.x + s.w / 2, chainY - fs * 0.45, s.label, fs, INK, 'center', false);
+      floorChain.forEach(function (sg) {
+        line(sg.x, chainY - fs * 0.35, sg.x, chainY + fs * 0.35, INK, 2);
+        text(sg.x + sg.w / 2, chainY - fs * 0.45, sg.label, fs, INK, 'center', false);
       });
       line(totalW, chainY - fs * 0.35, totalW, chainY + fs * 0.35, INK, 2);
     }
-    // سلسلة فوق: عرض كل قسم (الضلفة/الدرج)
-    if (compChain.length) {
+    // السلسلة الفوقانية: عرض كل وحدة معلّقة (أو الأقسام لو مفيش معلّق)
+    var topChain = upperChain.length ? upperChain : compChain;
+    if (topChain.length) {
       line(0, topY, totalW, topY, INK, 2);
-      compChain.forEach(function (s) {
-        line(s.x, topY - fs * 0.35, s.x, topY + fs * 0.35, INK, 2);
-        if (s.w > fs * 2.2) text(s.x + s.w / 2, topY + fs * 1.15, s.label, fs, BURG, 'center', false);
+      topChain.forEach(function (sg) {
+        line(sg.x, topY - fs * 0.35, sg.x, topY + fs * 0.35, INK, 2);
+        if (sg.w > fs * 1.6) text(sg.x + sg.w / 2, topY + fs * 1.15, sg.label, fs, BURG, 'center', false);
       });
       line(totalW, topY - fs * 0.35, totalW, topY + fs * 0.35, INK, 2);
     }
 
-    return { ops: ops, W: totalW, H: maxH, fs: fs, topY: topY, chainY: chainY };
+    return { ops: ops, W: totalW, H: wallH, fs: fs, topY: topY, chainY: chainY };
   };
 
   /* ---------- الرسم على الشاشة (SVG) ---------- */
 
-  ELEV.svg = function (S, wall, resOf) {
+  ELEV.svg = function (S, wall, resOf, maxW) {
     var g = ELEV.geom(S, wall, resOf);
     if (!g.W) return '<p class="hint">' + (S.lang === 'en' ? 'No units on this wall.' : 'مفيش وحدات على الحيطة دي.') + '</p>';
     var padL = Math.max(120, g.fs * 2), padR = Math.max(120, g.fs * 2);
     var padT = Math.max(180, g.fs * 3.2), padB = Math.max(150, g.fs * 3.2);
-    var vx = -padL, vy = g.topY - padT, vw = g.W + padL + padR, vh = (g.chainY + padB) - vy;
+    var spanW = Math.max(g.W, maxW || 0);
+    var vx = -padL, vy = g.topY - padT, vw = spanW + padL + padR, vh = (g.chainY + padB) - vy;
     var s = [];
     s.push('<svg class="elev" viewBox="' + vx + ' ' + vy + ' ' + vw + ' ' + vh + '" xmlns="http://www.w3.org/2000/svg">');
     s.push('<rect x="' + vx + '" y="' + vy + '" width="' + vw + '" height="' + vh + '" fill="#fff"/>');
