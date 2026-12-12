@@ -103,9 +103,10 @@
 
   /* ---------------- المُصفح ---------------- */
 
-  function Pager(head, sub) {
+  function Pager(head, sub, draft) {
     this.head = head || '';
     this.sub = sub || '';
+    this.draft = !!draft;
     this.pages = [];   // صور JPEG جاهزة
     this.cur = null;
     this.y = 0;
@@ -122,7 +123,21 @@
     x.fillStyle = '#fff'; x.fillRect(0, 0, CW, CH);
     rect(x, 0, 0, PW, 26, BURG);
     txt(x, this.head, PW - 14, 17.5, 11, { color: '#fff', weight: 'bold' });
-    txt(x, 'Abdelrahman Bakr Furniture', 14, 17.5, 8.5, { color: '#f0d3d8', align: 'left' });
+    if (this.draft) {
+      txt(x, 'مسودة — مش للتصنيع', PW / 2, 17.5, 10, { color: '#ffd9de', weight: 'bold', align: 'center' });
+      x.save();
+      x.translate((PW / 2) * K, (PH / 2) * K);
+      x.rotate(-Math.PI / 5);
+      x.globalAlpha = 0.12;
+      x.fillStyle = '#7b1e2b';
+      x.font = 'bold ' + (44 * K).toFixed(1) + 'px ' + FONT;
+      x.textAlign = 'center';
+      x.fillText('مسودة — مش للتصنيع', 0, 0);
+      x.globalAlpha = 1;
+      x.restore();
+    } else {
+      txt(x, 'Abdelrahman Bakr Furniture', 14, 17.5, 8.5, { color: '#f0d3d8', align: 'left' });
+    }
     hline(x, PH - 24, 14, PW - 14, LINE, 0.5);
     txt(x, this.sub, PW - 14, PH - 14, 7.5, { color: MID });
     txt(x, 'صفحة ' + (this.pages.length + 1), 14, PH - 14, 7.5, { color: MID, align: 'left' });
@@ -198,9 +213,9 @@
 
   /* ---------------- تقرير الكاتينج ---------------- */
 
-  function report(S, last, t) {
+  function report(S, last, t, opts) {
     var cur = (S.settings && S.settings.currency) || 'ج.م';
-    var pg = new Pager(t('results') + ' — ' + (S.project.name || ''));
+    var pg = new Pager(t('results') + ' — ' + (S.project.name || ''), '', opts && opts.draft);
     var x = pg.page();
 
     txt(x, t('results'), PW - 14, 50, 17, { weight: 'bold', color: BURG });
@@ -354,8 +369,8 @@
 
   /* ---------------- ملصقات القطع ---------------- */
 
-  function labels(S, last, t, L) {
-    var pg = new Pager(t('labels') + ' — ' + (S.project.name || ''));
+  function labels(S, last, t, L, opts) {
+    var pg = new Pager(t('labels') + ' — ' + (S.project.name || ''), '', opts && opts.draft);
     var perRow = 3, rows = 7, gap = 5;
     var lw = (PW - 28 - (perRow - 1) * gap) / perRow;
     var lh = (PH - 38 - 26 - (rows - 1) * gap) / rows;
