@@ -1166,7 +1166,7 @@
   }
 
   function run3dModel() {
-    var all = [], xoff = 0, maxTop = 0, maxD = 0;
+    var all = [], xFloor = 0, xWall = 0, maxTop = 0, maxD = 0;
     var models = S.project.units.map(unit3dModel);
     models.forEach(function (m) {
       if (!m.lay) return;
@@ -1175,12 +1175,15 @@
     });
     models.forEach(function (m) {
       if (!m.lay) return;
-      var yb = u3IsBase(m.lay) ? 0 : Math.max(0, maxTop - m.lay.H);
-      m.boxes.forEach(function (b) { b.x0 += xoff; b.x1 += xoff; b.y0 += yb; b.y1 += yb; });
+      var isBase = u3IsBase(m.lay);
+      var x = isBase ? xFloor : xWall;
+      var yb = isBase ? 0 : Math.max(0, maxTop - m.lay.H);
+      m.boxes.forEach(function (b) { b.x0 += x; b.x1 += x; b.y0 += yb; b.y1 += yb; });
       all = all.concat(m.boxes);
-      xoff += m.lay.W + 2;
+      if (isBase) xFloor = x + m.lay.W + 2; else xWall = x + m.lay.W + 2;
     });
-    return { boxes: all, lay: { W: Math.max(1, xoff - 2), H: Math.max(1, maxTop || 700), D: Math.max(1, maxD || 600) } };
+    var totalW = Math.max(xFloor, xWall) - 2;
+    return { boxes: all, lay: { W: Math.max(1, totalW), H: Math.max(1, maxTop || 700), D: Math.max(1, maxD || 600) } };
   }
 
   function render3d() {
