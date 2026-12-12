@@ -44,6 +44,9 @@
       cuttingCostPerSheet: 'تكلفة تقطيع اللوح', edgeWaste: 'هدر مكنة الشريط %', reset: 'استرجاع الافتراضي',
       unitParts: 'قطع الوحدة', back: 'ظهر', side: 'جانب', top: 'سقف', bottom: 'قاعدة',
       shelf: 'رف', divider: 'فاصل', door: 'ضلفة', dfront: 'وش درج', plinth: 'وزرة', rail: 'عارضة',
+      hardware: 'الإكسسوارات والمفصلات', hwName: 'البند', hwUnit: 'الوحدة', hwPrice: 'السعر', hwBasis: 'طريقة الحساب',
+      hwVal: 'عدد/مقاس', addHw: 'إضافة بند', hwCost: 'تكلفة الإكسسوار',
+      bNoPlinth: 'لكل وحدة من غير وزرة', bHinge: 'مفصلة لكل ضلفة', bLeaf: 'قطعة لكل ضلفة/وش درج', bSlide: 'مجرى لكل درج (بمقاس)', bShelf: 'لكل رف', bComp: 'لكل قسم', bUnit: 'لكل وحدة', bManual: 'عدد ثابت لكل وحدة',
       z: 'تكبير', eAll: 'الأربعة', eFront: 'الأمامي', eFrontSides: 'أمامي + جانبين', eEnds: 'الجانبين', eLongs: 'أمامي وخلفي', eBack: 'الخلفي', eLeft: 'يمين', eRight: 'شمال'
     },
     en: {
@@ -84,6 +87,9 @@
       cuttingCostPerSheet: 'Cutting cost / sheet', edgeWaste: 'Edge bander waste %', reset: 'Reset defaults',
       unitParts: 'Unit parts', back: 'Back', side: 'Side', top: 'Top', bottom: 'Bottom',
       shelf: 'Shelf', divider: 'Divider', door: 'Door', dfront: 'Drawer front', plinth: 'Plinth', rail: 'Rail',
+      hardware: 'Hardware & accessories', hwName: 'Item', hwUnit: 'Unit', hwPrice: 'Price', hwBasis: 'Quantity rule',
+      hwVal: 'Qty / size', addHw: 'Add item', hwCost: 'Hardware cost',
+      bNoPlinth: 'Per unit without plinth', bHinge: 'Hinges per door', bLeaf: 'Pieces per door/drawer front', bSlide: 'Per drawer (by size)', bShelf: 'Per shelf', bComp: 'Per compartment', bUnit: 'Per unit', bManual: 'Fixed per unit',
       z: 'Zoom', eAll: 'All 4', eFront: 'Front', eFrontSides: 'Front + ends', eEnds: 'Ends', eLongs: 'Front + back', eBack: 'Back', eLeft: 'Left', eRight: 'Right'
     }
   };
@@ -127,7 +133,8 @@
       edges: JSON.parse(JSON.stringify(D.EDGES)),
       settings: JSON.parse(JSON.stringify(D.SETTINGS)),
       project: { name: 'مشروع 1', client: '', units: [u1, u2] },
-      offcuts: []
+      offcuts: [],
+      hardware: JSON.parse(JSON.stringify(D.HARDWARE))
     };
   }
 
@@ -151,7 +158,14 @@
       var raw = localStorage.getItem(LS_KEY);
       if (raw) {
         var o = JSON.parse(raw);
-        if (o && o.project && o.materials) { S = o; if (!S.offcuts) S.offcuts = []; return; }
+        if (o && o.project && o.materials) {
+          S = o;
+          if (!S.offcuts) S.offcuts = [];
+          if (!S.hardware) S.hardware = JSON.parse(JSON.stringify(D.HARDWARE));
+          S.settings = S.settings || {};
+          Object.keys(D.SETTINGS).forEach(function (k) { if (S.settings[k] === undefined) S.settings[k] = D.SETTINGS[k]; });
+          return;
+        }
       }
     } catch (e) {}
     S = defaults();
@@ -170,11 +184,13 @@
   function allParts() {
     var parts = [];
     last.errors = [];
+    last.unitMetrics = [];
     S.project.units.forEach(function (u) {
       var res = E.buildUnitParts(u, { materials: S.materials, settings: S.settings });
       res.errors.forEach(function (er) { last.errors.push({ unit: u, msg: er }); });
       res.warnings.forEach(function (w) { last.errors.push({ unit: u, msg: w, warn: true }); });
       var cnt = Math.max(1, Math.round(u.count || 1));
+      last.unitMetrics.push({ metrics: res.metrics, count: cnt });
       res.parts.forEach(function (p) {
         var q = { code: p.code, nameAr: p.nameAr, nameEn: p.nameEn, w: p.w, h: p.h, qty: p.qty * cnt, mat: p.mat, grainLocked: p.grainLocked, edge: p.edge, edgeId: p.edgeId, unit: u.name, unitCode: u.code };
         // دمج المتطابق
@@ -199,9 +215,10 @@
     });
     var nest = N.nest(parts, S.materials, S.settings, offByMat);
     var edgeTot = R.edgeTotals(parts, S.edges, S.settings.edgeWaste);
-    var costs = R.costs(nest, edgeTot, S.settings);
+    var hwTot = R.hardwareTotals(last.unitMetrics || [], S.hardware || []);
+    var costs = R.costs(nest, edgeTot, S.settings, hwTot);
     var totals = R.totals(parts);
-    last.parts = parts; last.nest = nest; last.edgeTot = edgeTot; last.costs = costs; last.totals = totals;
+    last.parts = parts; last.nest = nest; last.edgeTot = edgeTot; last.costs = costs; last.totals = totals; last.hw = hwTot;
     var sheets = nest.reduce(function (s, g) { return s + g.sheets; }, 0);
     var totalArea = nest.reduce(function (s, g) { return s + g.totalArea; }, 0);
     var usedArea = nest.reduce(function (s, g) { return s + g.usedArea; }, 0);
@@ -413,6 +430,19 @@
         '<div class="tablewrap"><table class="mtable"><thead><tr><th>' + t('edgeName') + '</th><th>' + t('color') + '</th><th>' + t('edgeThk') + '</th><th>' + t('edgePrice') + '</th><th></th></tr></thead><tbody>' + erows + '</tbody></table></div>' +
         '<button class="btn ghost" id="addEdge">+ ' + t('addEdge') + '</button>' +
       '</div>' +
+      '<div class="card"><h2>' + t('hardware') + '</h2>' +
+        '<div class="tablewrap"><table class="mtable"><thead><tr><th>' + t('hwName') + '</th><th>' + t('hwUnit') + '</th><th>' + t('hwPrice') + '</th><th>' + t('hwBasis') + '</th><th>' + t('hwVal') + '</th><th></th></tr></thead><tbody>' +
+        (S.hardware || []).map(function (h, i) {
+          var bases = [['hingePerLeaf', 'bHinge'], ['perLeaf', 'bLeaf'], ['perSlide', 'bSlide'], ['perShelf', 'bShelf'], ['perCompartment', 'bComp'], ['perUnit', 'bUnit'], ['perUnitNoPlinth', 'bNoPlinth'], ['manual', 'bManual']];
+          return '<tr data-h="' + i + '">' +
+            '<td><input data-hf="nameAr" value="' + esc(h.nameAr) + '"></td>' +
+            '<td><input data-hf="unitAr" value="' + esc(h.unitAr || '') + '"></td>' +
+            '<td><input type="number" step="0.5" data-hf="price" value="' + (h.price || 0) + '"></td>' +
+            '<td><select data-hf="basis">' + bases.map(function (b) { return '<option value="' + b[0] + '"' + (h.basis === b[0] ? ' selected' : '') + '>' + t(b[1]) + '</option>'; }).join('') + '</select></td>' +
+            '<td><input type="number" step="1" data-hf="val" value="' + (h.basis === 'perSlide' ? (h.size || 0) : (h.factor || 1)) + '"></td>' +
+            '<td><button class="mini danger" data-delhw="' + i + '">×</button></td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<button class="btn ghost" id="addHw">+ ' + t('addHw') + '</button></div>' +
       '<div class="card"><h2>' + t('offcuts') + '</h2><p class="hint">' + t('offcutsHint') + '</p>' +
         '<div class="tablewrap"><table class="mtable"><thead><tr><th>' + t('material') + '</th><th>' + t('w') + '</th><th>' + t('h') + '</th><th>' + t('qty') + '</th><th></th></tr></thead><tbody>' +
         (S.offcuts || []).map(function (o, i) {
@@ -470,6 +500,13 @@
         }).join('') + '</tbody></table></div>';
     }
 
+    if (last.hw && last.hw.length) {
+      h += '<div class="card"><h2>' + t('hardware') + '</h2><table><thead><tr><th>' + t('hwName') + '</th><th>' + t('qty') + '</th><th>' + t('hwUnit') + '</th><th>' + t('hwPrice') + '</th><th>' + t('hwCost') + '</th></tr></thead><tbody>' +
+        last.hw.map(function (x) {
+          return '<tr><td>' + esc(S.lang === 'en' ? (x.nameEn || x.nameAr) : x.nameAr) + '</td><td class="num">' + x.qty + '</td><td>' + esc(S.lang === 'en' ? (x.unitEn || '') : (x.unitAr || '')) + '</td><td class="num">' + money(x.price) + '</td><td class="num">' + money(x.cost) + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+
     // لكل خامة
     last.nest.forEach(function (g) {
       h += '<div class="card group"><h2>' + esc(g.mat.name) + ' — ' + g.mat.thickness + ' mm — ' + g.sheets + ' ' + t('sheets') + '</h2>' +
@@ -512,6 +549,7 @@
       '<tr><td>' + t('boardCost') + '</td><td class="num">' + money(last.costs.boards) + ' ' + cur + '</td></tr>' +
       '<tr><td>' + t('edgeCost') + '</td><td class="num">' + money(last.costs.edge) + ' ' + cur + '</td></tr>' +
       '<tr><td>' + t('cuttingCost') + '</td><td class="num">' + money(last.costs.cutting) + ' ' + cur + '</td></tr>' +
+      '<tr><td>' + t('hwCost') + '</td><td class="num">' + money(last.costs.hardware || 0) + ' ' + cur + '</td></tr>' +
       '<tr class="total"><td>' + t('totalCost') + '</td><td class="num">' + money(last.costs.total) + ' ' + cur + '</td></tr>' +
       '</tbody></table></div>';
 
@@ -592,6 +630,13 @@
         S.materials.push({ id: uid('mat'), name: 'لوح جديد', type: 'MDF', supplier: '', code: '', color: '', thickness: 18, sheetW: 2440, sheetH: 1220, price: 0, grain: true, kerf: 4, trim: 5 });
         save(); renderMaterials(); return;
       }
+      if (e.target.id === 'addHw') {
+        S.hardware = S.hardware || [];
+        S.hardware.push({ id: uid('hw'), nameAr: 'بند جديد', nameEn: 'New item', unitAr: 'قطعة', unitEn: 'pc', price: 0, basis: 'perUnit', factor: 1, size: 0 });
+        save(); renderMaterials(); refresh(); return;
+      }
+      var dhw = e.target.closest('[data-delhw]');
+      if (dhw) { S.hardware.splice(parseInt(dhw.dataset.delhw, 10), 1); save(); renderMaterials(); refresh(); return; }
       if (e.target.id === 'addOff') {
         S.offcuts = S.offcuts || [];
         S.offcuts.push({ mat: S.materials[0].id, w: 600, h: 400, qty: 1 });
@@ -667,6 +712,20 @@
           refresh._t = setTimeout(refresh, 250);
           return;
         }
+      }
+      var hrow = el.closest('tr[data-h]');
+      if (hrow && el.dataset.hf) {
+        var hi = parseInt(hrow.dataset.h, 10);
+        var hf = el.dataset.hf;
+        var item = S.hardware[hi];
+        if (hf === 'val') {
+          if (item.basis === 'perSlide') item.size = n(el.value); else item.factor = n(el.value);
+        } else if (hf === 'price') {
+          item.price = n(el.value);
+        } else {
+          item[hf] = el.value;
+        }
+        save(); clearTimeout(refresh._t); refresh._t = setTimeout(refresh, 250); return;
       }
       var orow = el.closest('tr[data-o]');
       if (orow && el.dataset.of) {
