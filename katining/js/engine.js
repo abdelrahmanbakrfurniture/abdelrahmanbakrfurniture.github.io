@@ -147,6 +147,8 @@
       var comp = compsIn[c] || {};
       var sh = Math.max(0, Math.round(num(comp.shelves)));
       var dr = Math.max(0, Math.round(num(comp.drawers)));
+      var dlist = (comp.drawerList && comp.drawerList.length) ? comp.drawerList : null;
+      if (dlist) dr = dlist.length;
       var dor = Math.max(0, Math.round(num(comp.doors)));
       add('رف', 'Shelf', compW[c], shelfD, sh, body, grainOn, { front: 1 });
       if (sh > 0 && num(st.stiffenOver) > 0 && compW[c] > num(st.stiffenOver)) {
@@ -165,17 +167,58 @@
         }
       }
       // الأدراج
+      var fhs = [];
       if (dr > 0) {
-        var fh = (frontH - (dr + 1) * dgap) / dr;
         var boxW = compW[c] - 2 * num(st.slideClear);
-        var boxD = Math.max(150, D - num(st.drawerDepthCut));
-        var boxH = Math.min(num(st.drawerBoxH), Math.max(80, fh - 40));
-        add('وش درج', 'Drawer front', fh, frontW - gap, dr, door, grainOn, { front: 1, back: 1, left: 1, right: 1 }, 'door');
-        add('جانب درج', 'Drawer side', boxD, boxH, 2 * dr, body, false, null);
-        add('مقدمة/خلف درج', 'Drawer front/back', boxW - 2 * t, boxH, 2 * dr, body, false, null);
-        add('قاع درج', 'Drawer bottom', boxW, boxD, dr, back, false, null);
+        var space = frontH - (dr + 1) * dgap;
+        var fixedH = 0, autos = 0, di, hh;
+        for (di = 0; di < dr; di++) {
+          hh = (dlist && dlist[di]) ? num(dlist[di].h) : 0;
+          if (hh > 0) fixedH += hh; else autos++;
+        }
+        var autoH = autos ? (space - fixedH) / autos : 0;
+        if (autos && autoH <= 0) {
+          warns.push({ ar: 'الأدراج: المقاسات المدخلة أكبر من مساحة القسم.', en: 'Drawers: the entered heights exceed the compartment space.' });
+        }
+        for (di = 0; di < dr; di++) {
+          hh = (dlist && dlist[di] && num(dlist[di].h) > 0) ? num(dlist[di].h) : Math.max(0, autoH);
+          fhs.push(r1(hh));
+        }
+        if (!autos) {
+          var sumF = fhs.reduce(function (a, b) { return a + b; }, 0);
+          if (Math.abs(space - sumF) > 0.6) {
+            var dfr = r1(sumF - space);
+            warns.push({
+              ar: 'الأدراج: مجموع الارتفاعات ' + r1(sumF) + ' مم، والمساحة المتاحة ' + r1(space) + ' مم — فرق ' + r1(Math.abs(dfr)) + ' مم ' + (dfr > 0 ? '(زيادة، مش هيدخل)' : '(فاضي)'),
+              en: 'Drawers: heights differ from the opening by ' + r1(Math.abs(dfr)) + ' mm.'
+            });
+          }
+        }
+        // بنجمع قطع الأدراج المتشابهة في سطر واحد
+        var drMap = {};
+        var dadd = function (ar, en, pw, ph, qty, mat2, grain2, edge2, kind2) {
+          if (!(qty > 0) || pw <= EPS || ph <= EPS) return;
+          var k = ar + '|' + r1(pw) + '|' + r1(ph) + '|' + mat2.id;
+          var o = drMap[k];
+          if (!o) { o = drMap[k] = { ar: ar, en: en, w: pw, h: ph, qty: 0, mat: mat2, grain: grain2, edge: edge2, kind: kind2 }; }
+          o.qty += qty;
+        };
+        for (di = 0; di < dr; di++) {
+          var fh = fhs[di];
+          if (!(fh > 0)) continue;
+          var dd = (dlist && dlist[di] && num(dlist[di].d) > 0) ? Math.min(num(dlist[di].d), D) : Math.max(150, D - num(st.drawerDepthCut));
+          var boxH = Math.min(num(st.drawerBoxH), Math.max(80, fh - 40));
+          dadd('وش درج', 'Drawer front', fh, frontW - gap, 1, door, grainOn, { front: 1, back: 1, left: 1, right: 1 }, 'door');
+          dadd('جانب درج', 'Drawer side', dd, boxH, 2, body, false, null, 'body');
+          dadd('مقدمة/خلف درج', 'Drawer front/back', boxW - 2 * t, boxH, 2, body, false, null, 'body');
+          dadd('قاع درج', 'Drawer bottom', boxW, dd, 1, back, false, null, 'body');
+        }
+        Object.keys(drMap).forEach(function (k) {
+          var o = drMap[k];
+          add(o.ar, o.en, o.w, o.h, o.qty, o.mat, o.grain, o.edge, o.kind);
+        });
       }
-      layoutComps.push({ x: x, w: compW[c], shelves: sh, drawers: dr, doors: dor, frontW: frontW });
+      layoutComps.push({ x: x, w: compW[c], shelves: sh, drawers: dr, doors: dor, frontW: frontW, fhs: fhs, dgap: dgap, gap: gap });
       x += compW[c] + t;
     }
 
@@ -198,9 +241,13 @@
     });
     var drawerFronts = 0;
     compsIn.forEach(function (c) {
-      var dr = Math.max(0, Math.round(num(c.drawers)));
+      var dl = (c.drawerList && c.drawerList.length) ? c.drawerList : null;
+      var dr = dl ? dl.length : Math.max(0, Math.round(num(c.drawers)));
       drawerFronts += dr;
-      for (var i = 0; i < dr; i++) drawerDepths.push(Math.max(150, D - num(st.drawerDepthCut)));
+      for (var i = 0; i < dr; i++) {
+        var ddi = (dl && dl[i] && num(dl[i].d) > 0) ? Math.min(num(dl[i].d), D) : Math.max(150, D - num(st.drawerDepthCut));
+        drawerDepths.push(ddi);
+      }
     });
     var metrics = {
       doorLeaves: doorLeaves, drawerDepths: drawerDepths, shelves: shelfTotal,
