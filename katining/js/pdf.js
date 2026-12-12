@@ -238,7 +238,8 @@
     if (window.ELEV) {
       var walls = ELEV.walls(S);
       if (walls.length) {
-        var resOf = function (u) { return E.buildUnitParts(u, { materials: S.materials, settings: S.settings }); };
+        var ENG = window.KAT_ENGINE;
+        var resOf = function (u) { return ENG.buildUnitParts(u, { materials: S.materials, settings: S.settings }); };
         var maxW = 0;
         walls.forEach(function (w) { var gg = ELEV.geom(S, w, resOf); if (gg.W > maxW) maxW = gg.W; });
         pg.page();
