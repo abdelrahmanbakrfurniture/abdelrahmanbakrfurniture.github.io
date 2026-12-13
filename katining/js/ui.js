@@ -60,6 +60,7 @@
       auto2: 'تلقائي', drSpace: 'المساحة', drAutoN: 'تلقائي بـ', drFits: 'مظبوط — المساحة',
       drOver: 'زيادة عن المساحة', drLeft: 'متبقي فاضي', drUnit: 'سم',
       draftUnit: 'مقاس مبدئي (مسودة)', noteUnit: 'سؤال مفتوح على الوحدة…',
+      noBottom: 'بدون قاعدة سفلية (راكبة على الوحدة اللي تحتها)',
       noteProject: 'سؤال مفتوح على المشروع', noteProjectPh: 'أي حاجة لسه محتاجة تأكيد منه…',
       draftBadge: 'مسودة — مش للتصنيع', draftOpen: 'مشروع مسودة', draftClear: 'مفيش بنود مفتوحة في البرنامج',
       draftSignoff: 'ده مش اعتماد للورشة — راجع المقاسات وحط علامتك على الرسم قبل التقطيع.',
@@ -139,6 +140,7 @@
       auto2: 'auto', drSpace: 'Space', drAutoN: 'auto at', drFits: 'Fits - space',
       drOver: 'Over the space by', drLeft: 'Left over', drUnit: 'cm',
       draftUnit: 'Provisional size (draft)', noteUnit: 'Open question on this unit...',
+      noBottom: 'No bottom panel (sits on the unit below)',
       noteProject: 'Open question on the project', noteProjectPh: 'Anything still waiting for his confirmation...',
       draftBadge: 'DRAFT — not for production', draftOpen: 'Project is a draft', draftClear: 'No open flags in the app',
       draftSignoff: 'This is not a production sign-off - review the dimensions and mark the drawing before cutting.',
@@ -539,6 +541,7 @@
       '</div>' +
       '<div class="draftrow">' +
         '<label class="chk"><input type="checkbox" data-f="draft"' + (u.draft ? ' checked' : '') + '> ' + t('draftUnit') + '</label>' +
+        '<label class="chk"><input type="checkbox" data-f="noBottom"' + (u.noBottom ? ' checked' : '') + '> ' + t('noBottom') + '</label>' +
         '<input class="u-note" data-f="note" value="' + esc(u.note || '') + '" placeholder="' + esc(t('noteUnit')) + '">' +
       '</div>' +
       '<div class="grid">' +
@@ -1112,6 +1115,12 @@
         S.project.units[ui2].draft = !!el.checked;
         save(); renderUnits(); refresh(); return;
       }
+      if (el.dataset.f === 'noBottom') {
+        var cuN = el.closest('.unit');
+        if (!cuN) return;
+        S.project.units[parseInt(cuN.dataset.i, 10)].noBottom = !!el.checked;
+        save(); renderUnits(); refresh(); return;
+      }
       // أي حقل جوه الوحدة: بعد ما يخلص، أعد رسم الكارت والبنود عشان التحذيرات والمسودة تتحدّث
       if (el.closest('.unit') && el.dataset.f && el.dataset.f !== 'drawers' && el.dataset.f !== 'draft' && el.dataset.f !== 'note') {
         renderUnits(); refresh(); return;
@@ -1194,6 +1203,7 @@
             save(); renderUnits(); refresh(); return;
           }
           if (f === 'draft') { u.draft = !!el.checked; save(); renderUnits(); refresh(); return; }
+          if (f === 'noBottom') { u.noBottom = !!el.checked; save(); return; }
           if (f === 'note') { u.note = el.value; save(); return; }
           if (f === 'w' || f === 'h' || f === 'd') {
             u[f] = cm2mm(el.value);

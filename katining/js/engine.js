@@ -109,7 +109,7 @@
     /* --- الجسم --- */
     if (assembly === 'topBottomFull') {
       add('سقف', 'Top', W, D, 1, body, grainOn, { front: 1 });
-      add('قاعدة', 'Bottom', W, D, 1, body, grainOn, { front: 1 });
+      if (!u.noBottom) add('قاعدة', 'Bottom', W, D, 1, body, grainOn, { front: 1 });
       add('جانب', 'Side', H - 2 * t, D, 2, body, grainOn, { front: 1 });
       add('فاصل رأسي', 'Divider', H - 2 * t, D, divs, body, grainOn, { front: 1 });
     } else {
@@ -120,7 +120,7 @@
         add('فاصل رأسي', 'Divider', H - plinth - t, D, divs, body, grainOn, { front: 1 });
       } else {
         add('سقف', 'Top', innerW, D, 1, body, false, { front: 1 });
-        add('قاعدة', 'Bottom', innerW, D, 1, body, false, { front: 1 });
+        if (!u.noBottom) add('قاعدة', 'Bottom', innerW, D, 1, body, false, { front: 1 });
         add('فاصل رأسي', 'Divider', H - 2 * t, D, divs, body, grainOn, { front: 1 });
       }
     }
