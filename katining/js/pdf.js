@@ -251,14 +251,15 @@
           var wt = (S.lang === 'en' ? 'Wall ' : 'حائط ') + w.wall + ' — ' + (gg.W / 1000).toFixed(2) + (S.lang === 'en' ? ' m' : ' م') +
                    (S.project.ceiling ? ('  (' + (S.lang === 'en' ? 'ceiling ' : 'السقف ') + (num(S.project.ceiling) / 1000).toFixed(2) + (S.lang === 'en' ? ' m)' : ' م)')) : '');
           txt(cx0, wt, PW - 14, 100, 11, { weight: 'bold' });
-          ELEV.drawCanvas(cx0, S, w, resOf, 16, 112, PW - 32, 0, t, (PW - 32) / gg.W);
-          var legY = 560;
+          // الرسم بيتظبط على مساحة الصفحة في الاتجاهين (عرض وارتفاع) عشان الوحدة الطويلة متطلعش برة الورقة
+          var geo = ELEV.drawCanvas(cx0, S, w, resOf, 16, 112, PW - 32, PH - 112 - 96, t, 0);
+          var legY = geo ? Math.min(PH - 52, geo.y + geo.h + 30) : 560;
           var items = [
             { c: '#6d6d6d', ar: 'ضلف', en: 'Doors' },
             { c: '#b06a33', ar: 'أوشاش أدراج', en: 'Drawer fronts' },
             { c: '#e9e1e2', ar: 'جسم وقواطع', en: 'Carcass & dividers' },
             { c: '#3a2b2d', ar: 'وزرة', en: 'Plinth' },
-            { c: '#cfe3ec', ar: 'جهاز (حوض/بوتاجاز/فرن/تلاجة)', en: 'Appliance' }
+            { c: '#cfe3ec', ar: 'جهاز (حوض/غسالة/فرن/سخان)', en: 'Appliance' }
           ];
           var cx3 = pg.cur.ctx;
           txt(cx3, S.lang === 'en' ? 'Key' : 'المفتاح', PW - 14, legY, 9, { weight: 'bold', color: BURG });

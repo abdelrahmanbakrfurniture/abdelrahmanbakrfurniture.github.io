@@ -14,7 +14,11 @@
     { id: 'hood', ar: 'شفاط', en: 'Hood' },
     { id: 'oven', ar: 'فرن', en: 'Oven' },
     { id: 'micro', ar: 'ميكروويف', en: 'Microwave' },
-    { id: 'fridge', ar: 'تلاجة', en: 'Fridge' }
+    { id: 'fridge', ar: 'تلاجة', en: 'Fridge' },
+    { id: 'washer', ar: 'غسالة', en: 'Washing machine' },
+    { id: 'dishwasher', ar: 'غسالة أطباق', en: 'Dishwasher' },
+    { id: 'dryer', ar: 'مجفف', en: 'Dryer' },
+    { id: 'heater', ar: 'سخان', en: 'Water heater' }
   ];
   ELEV.APPS = APPS;
   ELEV.appLabel = function (id, lang) {
@@ -128,6 +132,17 @@
             if (app === 'fridge') {
               rect(ox + 6, 6, W - 12, H - 12, APP, INK, null, 2);
               text(ox + W / 2, H * 0.45, lbl, Math.max(45, W / 11), INK, 'center', true);
+            } else if (app === 'washer' || app === 'dishwasher' || app === 'dryer') {
+              // جهاز أرضي جوه التجويف: بياخد الجزء السفلي من الوحدة (بحد أقصى ٩٠ سم)
+              var appH = Math.min(H, 900);
+              rect(ox + 8, 6, W - 16, appH - 12, APP, INK, null, 2);
+              rect(ox + W * 0.14, 6 + appH * 0.14, W * 0.72, appH * 0.5, '#fff', INK, null, 1.5);
+              text(ox + W / 2, appH * 0.75, lbl, Math.max(40, W / 13), INK, 'center', true);
+            } else if (app === 'heater') {
+              // سخان: بيتعلّق في الجزء العلوي من التجويف
+              var heatH = Math.min(H * 0.5, 800);
+              rect(ax, H * 0.06, aw, heatH, APP, INK, null, 2);
+              text(ox + W / 2, H * 0.06 + heatH / 2 + 18, lbl, Math.max(40, W / 13), INK, 'center', true);
             } else if (app === 'hood') {
               rect(ax, H * 0.06, aw, H * 0.16, APP, INK, null, 2);
               text(ox + W / 2, H * 0.06 + H * 0.16 / 2 + 18, lbl, Math.max(40, W / 13), INK, 'center', true);
@@ -257,7 +272,7 @@
       { c: DRAWER, ar: 'أوشاش أدراج', en: 'Drawer fronts' },
       { c: BODY, ar: 'جسم وقواطع', en: 'Carcass & dividers' },
       { c: PLINTH, ar: 'وزرة', en: 'Plinth' },
-      { c: APP, ar: 'جهاز (حوض/بوتاجاز/فرن/تلاجة)', en: 'Appliance' }
+      { c: APP, ar: 'جهاز (حوض/غسالة/فرن/سخان)', en: 'Appliance' }
     ];
     var L = S.lang === 'en';
     return '<div class="elegend"><strong>' + (L ? 'Key' : 'المفتاح') + '</strong><ul>' +
