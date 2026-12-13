@@ -25,9 +25,9 @@
   ];
 
   var EDGES = [
-    { id: 'edge-pvc04', name: 'PVC 0.4 مم', thickness: 0.4, color: 'أبيض', price: 2.5 },
-    { id: 'edge-pvc1', name: 'PVC 1 مم', thickness: 1, color: 'أبيض', price: 4 },
-    { id: 'edge-pvc2', name: 'PVC 2 مم', thickness: 2, color: 'أبيض', price: 7 }
+    { id: 'edge-pvc04', name: 'PVC 0.4 مم', thickness: 0.4, color: 'أبيض', unit: 'm', price: 2.5 },
+    { id: 'edge-pvc1', name: 'PVC 1 مم', thickness: 1, color: 'أبيض', unit: 'm', price: 4 },
+    { id: 'edge-pvc2', name: 'PVC 2 مم', thickness: 2, color: 'أبيض', unit: 'm', price: 7 }
   ];
 
   // إكسسوارات ومفصلات — كل سطر ليه طريقة حساب الكمية من التصميم

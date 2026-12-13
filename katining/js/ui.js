@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  var D = global.KAT_DATA, E = global.KAT_ENGINE, N = global.KAT_NEST, R = global.KAT_REPORT, L = global.KAT_LABEL, X = global.KAT_EXPORT, PD = global.KAT_PDF, V3 = global.KAT_3D;
+  var D = global.KAT_DATA, E = global.KAT_ENGINE, N = global.KAT_NEST, R = global.KAT_REPORT, L = global.KAT_LABEL, X = global.KAT_EXPORT, PD = global.KAT_PDF, V3 = global.KAT_3D, P = global.KAT_PRICES;
   var LS_KEY = 'katining.v1';
 
   var I18N = {
@@ -71,7 +71,19 @@
       v3d: 'معاينة 3D', run3d: 'الصف كله (بالترتيب)', unit3d: 'وحدة واحدة',
       openDoors: 'فتح الضلف والأدراج', hideDoors: 'إخفاء الضلف', reset3d: 'إعادة ضبط',
       hint3d: 'اسحب بإصبع للتدوير، إصبعين للتقريب والتحريك. المقاسات بالمليمتر.',
-      z: 'تكبير', eAll: 'الأربعة', eFront: 'الأمامي', eFrontSides: 'أمامي + جانبين', eEnds: 'الجانبين', eLongs: 'أمامي وخلفي', eBack: 'الخلفي', eLeft: 'يمين', eRight: 'شمال'
+      z: 'تكبير', eAll: 'الأربعة', eFront: 'الأمامي', eFrontSides: 'أمامي + جانبين', eEnds: 'الجانبين', eLongs: 'أمامي وخلفي', eBack: 'الخلفي', eLeft: 'يمين', eRight: 'شمال',
+      priceList: 'قائمة الأسعار', priceListHint: 'الأسعار اللي تحت افتراضية. استورد ملف أسعار من عندك فيتخزن على جهازك لوحده — السايت نفسه بيفضل بالأسعار الافتراضية لأي حد ما استوردش.',
+      priceImport: 'استيراد قائمة أسعار', priceExport: 'تصدير قائمة الأسعار', priceClear: 'مسح القائمة',
+      priceValidTo: 'الأسعار سارية حتى', priceExpired: 'الأسعار منتهية من', priceNoDate: 'قائمة الأسعار من غير تاريخ صلاحية',
+      priceDays: 'يوم', priceValidDays: 'فاضل', priceImported: 'تم استيراد قائمة الأسعار',
+      priceItems: 'بند', priceUnitCol: 'الوحدة', pricePerSheet: 'لوح', pricePerRoll: 'لفة', pricePerM: 'متر',
+      priceAssumed: 'طول اللفة مفترض — عدّله لو مختلف', priceImportTitle: 'استيراد قائمة أسعار',
+      priceImportHint: 'اختار ملف الأسعار (.json) اللي على جهازك، أو الصق نصه هنا.',
+      pricePasteHere: 'الصق نص قائمة الأسعار هنا…', priceConfirmClear: 'تمسح قائمة الأسعار وترجع للأسعار الافتراضية؟',
+      priceCleared: 'تم مسح القائمة — رجعنا للأسعار الافتراضية', priceExpiredHint: 'حدّث الأسعار قبل ما تسعّر شغل جديد.',
+      priceNoDateHint: 'حط تاريخ في الملف عشان يفتكرك.',
+      edgeUnit: 'الوحدة', edgeRollLen: 'طول اللفة (م)', edgePerMeter: 'متر', edgePerRoll: 'لفة',
+      priceNeedRoll: 'حدّد طول اللفة عشان تكلفة الشريط تتحسب'
     },
     en: {
       app: 'Cutting list & optimization', brand: 'Abdelrahman Bakr Furniture',
@@ -138,7 +150,19 @@
       v3d: '3D preview', run3d: 'Whole run (in order)', unit3d: 'Single unit',
       openDoors: 'Open doors & drawers', hideDoors: 'Hide doors', reset3d: 'Reset view',
       hint3d: 'Drag with one finger to rotate, two fingers to zoom and pan. Sizes in mm.',
-      z: 'Zoom', eAll: 'All 4', eFront: 'Front', eFrontSides: 'Front + ends', eEnds: 'Ends', eLongs: 'Front + back', eBack: 'Back', eLeft: 'Left', eRight: 'Right'
+      z: 'Zoom', eAll: 'All 4', eFront: 'Front', eFrontSides: 'Front + ends', eEnds: 'Ends', eLongs: 'Front + back', eBack: 'Back', eLeft: 'Left', eRight: 'Right',
+      priceList: 'Price list', priceListHint: 'The prices below are generic defaults. Import your own price file and it stays on your device - the site keeps working on defaults for anyone who never imports.',
+      priceImport: 'Import price list', priceExport: 'Export price list', priceClear: 'Clear list',
+      priceValidTo: 'Prices valid to', priceExpired: 'Prices expired on', priceNoDate: 'Price list has no validity date',
+      priceDays: 'days', priceValidDays: 'days left', priceImported: 'Price list imported',
+      priceItems: 'items', priceUnitCol: 'Unit', pricePerSheet: 'sheet', pricePerRoll: 'roll', pricePerM: 'm',
+      priceAssumed: 'roll length assumed - edit if different', priceImportTitle: 'Import price list',
+      priceImportHint: 'Pick the price file (.json) on your device, or paste its text here.',
+      pricePasteHere: 'Paste the price list text here...', priceConfirmClear: 'Clear the price list and go back to default prices?',
+      priceCleared: 'List cleared - back to default prices', priceExpiredHint: 'Refresh prices before costing a new job.',
+      priceNoDateHint: 'Add a date in the file so it reminds you.',
+      edgeUnit: 'Unit', edgeRollLen: 'Roll length (m)', edgePerMeter: 'm', edgePerRoll: 'roll',
+      priceNeedRoll: 'Set the roll length so the edge cost can be worked out'
     }
   };
 
@@ -562,6 +586,148 @@
     $('view-units').innerHTML = h;
   }
 
+  /* ---------------- قائمة الأسعار ---------------- */
+
+  function priceInfo() {
+    var pl = P.get();
+    if (!pl) return null;
+    var st = P.status(pl);
+    return { validTo: st.hasDate ? P.fmtDay(st.validTo) : '', expired: !!st.expired, daysLeft: st.daysLeft, title: pl.title };
+  }
+
+  function priceStatusLine() {
+    var pl = P.get();
+    if (!pl) return '';
+    var st = P.status(pl);
+    if (!st.hasDate) return '<div class="priceline warn">⚠ ' + t('priceNoDate') + ' — ' + t('priceNoDateHint') + '</div>';
+    if (st.expired) return '<div class="priceline bad">⚠ ' + t('priceExpired') + ' ' + P.fmtDay(st.validTo) + ' (' + Math.abs(st.daysLeft) + ' ' + t('priceDays') + ') — ' + t('priceExpiredHint') + '</div>';
+    if (st.expiringSoon) return '<div class="priceline warn">⏳ ' + t('priceValidTo') + ' ' + P.fmtDay(st.validTo) + ' — ' + t('priceValidDays') + ' ' + st.daysLeft + ' ' + t('priceDays') + '</div>';
+    return '<div class="priceline ok">✓ ' + t('priceValidTo') + ' ' + P.fmtDay(st.validTo) + '</div>';
+  }
+
+  function priceUnitLabel(it) {
+    if (it.unit === 'roll') return t('pricePerRoll');
+    if (it.unit === 'm') return t('pricePerM');
+    return t('pricePerSheet');
+  }
+
+  function priceCard() {
+    var pl = P.get();
+    var h = '<div class="card pricecard"><h2>' + t('priceList') + '</h2>';
+    if (!pl) {
+      return h + '<p class="hint">' + t('priceListHint') + '</p>' +
+        '<div class="addrow io">' +
+        '<button class="btn" id="priceImp">📥 ' + t('priceImport') + '</button>' +
+        '<button class="btn ghost" id="priceExp">💾 ' + t('priceExport') + '</button></div></div>';
+    }
+    h += priceStatusLine();
+    h += '<p class="hint">' + esc(pl.title) + ' · ' + pl.items.length + ' ' + t('priceItems') + '</p>';
+    h += '<div class="tablewrap"><table class="mtable ptable"><thead><tr><th>' + t('hwName') + '</th><th>' + t('priceUnitCol') + '</th><th>' + t('hwPrice') + '</th></tr></thead><tbody>';
+    pl.items.forEach(function (it) {
+      var note = '';
+      if (it.unit === 'roll') {
+        var pm = P.edgePerM(it);
+        note = pm === null ? '<br><span class="pmnote">' + t('priceNeedRoll') + '</span>'
+          : '<br><span class="pmnote">' + money(pm) + ' / ' + t('pricePerM') + (it.rollLengthAssumed ? ' · ' + t('priceAssumed') : '') + '</span>';
+      } else if (num(it.thickness) && it.unit === 'sheet') {
+        note = '<br><span class="pmnote">' + num(it.thickness) + ' mm</span>';
+      }
+      h += '<tr><td>' + esc(it.name) + '</td><td>' + priceUnitLabel(it) + '</td><td class="num">' + money(it.price) + note + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<div class="addrow io">' +
+      '<button class="btn" id="priceImp">📥 ' + t('priceImport') + '</button>' +
+      '<button class="btn ghost" id="priceExp">💾 ' + t('priceExport') + '</button>' +
+      '<button class="btn ghost" id="priceClear">🗑 ' + t('priceClear') + '</button></div>';
+    return h + '</div>';
+  }
+
+  function priceBanner() {
+    var l = priceStatusLine();
+    return l ? '<div class="card pricecard compact">' + l + '</div>' : '';
+  }
+
+  function doPriceImport(text, ov) {
+    if (!text || !String(text).trim()) { alert(t('pickOrPaste')); return; }
+    var list;
+    try { list = P.parse(text); }
+    catch (e) { alert((S.lang === 'en' ? 'Cannot read this file: ' : 'مش قادر أقرا الملف: ') + e.message); return; }
+    P.apply(list, S);
+    P.save(list);
+    saveNow();
+    renderMaterials();
+    compute();
+    renderResults();
+    if (ov && ov.parentNode) ov.remove();
+    toast(t('priceImported') + ' — ' + list.items.length + ' ' + t('priceItems'));
+  }
+
+  function openPriceImport() {
+    var ov = document.createElement('div');
+    ov.className = 'fsheet';
+    ov.innerHTML = '<div class="fbox">' +
+      '<h3>' + esc(t('priceImportTitle')) + '</h3>' +
+      '<p class="fhint">' + esc(t('priceImportHint')) + '</p>' +
+      '<label class="fbtn primary filelbl">' + esc(t('pickFile')) +
+      '<input type="file" id="priceFile" accept=".json,application/json,text/plain" hidden></label>' +
+      '<textarea id="priceText" class="ftext" placeholder="' + esc(t('pricePasteHere')) + '"></textarea>' +
+      '<button class="fbtn" id="priceGo">' + esc(t('importGo')) + '</button>' +
+      '<button class="fbtn ghost" data-f="close">' + esc(t('close')) + '</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function (e) {
+      if (e.target.closest('[data-f="close"]')) { ov.remove(); return; }
+      if (e.target.id === 'priceGo') doPriceImport($('priceText').value, ov);
+    });
+    ov.addEventListener('change', function (e) {
+      if (e.target.id !== 'priceFile') return;
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () { doPriceImport(String(rd.result), ov); };
+      rd.onerror = function () { alert(S.lang === 'en' ? 'Cannot read the file' : 'مش قادر أقرا الملف'); };
+      rd.readAsText(f, 'utf-8');
+    });
+  }
+
+  function exportPrices() {
+    var pl = P.get();
+    var meta = pl ? { title: pl.title, currency: pl.currency, supplier: pl.supplier, customer: pl.customer, quote: pl.quote, validTo: pl.validTo } : {};
+    var list = P.fromState(S, meta);
+    if (pl) {
+      var have = {};
+      list.items.forEach(function (it) { have[it.key] = 1; });
+      pl.items.forEach(function (it) {
+        if (!have[it.key] && it.kind === 'tape') {
+          list.items.push({ key: it.key, kind: it.kind, code: it.code, name: it.name, unit: it.unit, price: it.price, note: it.note });
+        }
+      });
+    }
+    showFile(new Blob([JSON.stringify(list, null, 1)], { type: 'application/json' }),
+      'katining-prices-' + X.fileStamp() + '.json');
+  }
+
+  function clearPrices() {
+    if (!confirm(t('priceConfirmClear'))) return;
+    P.clear();
+    var d = defaults();
+    S.materials = d.materials;
+    S.edges = d.edges;
+    (S.project.units || []).forEach(function (u) {
+      if (!E.byId(S.materials, u.bodyMat)) u.bodyMat = 'mat-mdf18';
+      if (!E.byId(S.materials, u.doorMat)) u.doorMat = u.bodyMat;
+      if (!E.byId(S.materials, u.backMat)) u.backMat = 'mat-mdf6';
+      if (!E.byId(S.edges, u.edgeBody)) u.edgeBody = 'edge-pvc1';
+      if (!E.byId(S.edges, u.edgeDoor)) u.edgeDoor = 'edge-pvc2';
+    });
+    (S.offcuts || []).forEach(function (o) { if (!E.byId(S.materials, o.mat)) o.mat = 'mat-mdf18'; });
+    saveNow();
+    renderMaterials();
+    compute();
+    renderResults();
+    toast(t('priceCleared'));
+  }
+
   /* ---------------- عرض الخامات ---------------- */
 
   function renderMaterials() {
@@ -584,11 +750,16 @@
     }).join('');
 
     var erows = S.edges.map(function (e, i) {
+      var roll = e.unit === 'roll';
+      var pm = P.edgePerM(e);
       return '<tr data-i="' + i + '">' +
         '<td><input data-ef="name" value="' + esc(e.name) + '"></td>' +
         '<td><input data-ef="color" value="' + esc(e.color) + '"></td>' +
-        '<td><input type="number" step="0.1" data-ef="thickness" value="' + e.thickness + '"></td>' +
-        '<td><input type="number" step="0.5" data-ef="price" value="' + e.price + '"></td>' +
+        '<td><input type="number" step="0.1" data-ef="thickness" value="' + (e.thickness == null ? '' : e.thickness) + '"' + (e.width ? ' placeholder="' + e.width + ' mm"' : '') + '></td>' +
+        '<td><select data-ef="unit"><option value="m"' + (!roll ? ' selected' : '') + '>' + t('edgePerMeter') + '</option><option value="roll"' + (roll ? ' selected' : '') + '>' + t('edgePerRoll') + '</option></select></td>' +
+        '<td><input type="number" step="1" data-ef="rollLen" value="' + (roll && e.rollLen ? e.rollLen : '') + '"' + (roll ? '' : ' disabled') + '></td>' +
+        '<td><input type="number" step="0.5" data-ef="price" value="' + e.price + '">' +
+          (roll ? '<i class="pmnote">' + (pm === null ? t('priceNeedRoll') : money(pm) + ' / ' + t('pricePerM')) + '</i>' : '') + '</td>' +
         '<td><button class="mini danger" data-deledge="' + i + '">×</button></td>' +
       '</tr>';
     }).join('');
@@ -600,7 +771,7 @@
       return '<label>' + t(label) + u2 + '<input type="number" step="1" data-sf="' + k + '" value="' + st[k] + '"></label>';
     };
 
-    $('view-materials').innerHTML =
+    $('view-materials').innerHTML = priceCard() +
       '<div class="card"><h2>' + t('materials') + '</h2>' +
         '<div class="tablewrap"><table class="mtable"><thead><tr>' +
           ['matName', 'matType', 'code', 'color', 'thickness', 'sheetW', 'sheetH', 'price', 'grainFlag', 'grainDir', 'kerf', 'trim', ''].map(function (k) {
@@ -611,7 +782,7 @@
         '<button class="btn ghost" id="addMat">+ ' + t('addMaterial') + '</button>' +
       '</div>' +
       '<div class="card"><h2>' + t('edges') + '</h2>' +
-        '<div class="tablewrap"><table class="mtable"><thead><tr><th>' + t('edgeName') + '</th><th>' + t('color') + '</th><th>' + t('edgeThk') + '</th><th>' + t('edgePrice') + '</th><th></th></tr></thead><tbody>' + erows + '</tbody></table></div>' +
+        '<div class="tablewrap"><table class="mtable"><thead><tr><th>' + t('edgeName') + '</th><th>' + t('color') + '</th><th>' + t('edgeThk') + '</th><th>' + t('edgeUnit') + '</th><th>' + t('edgeRollLen') + '</th><th>' + t('edgePrice') + '</th><th></th></tr></thead><tbody>' + erows + '</tbody></table></div>' +
         '<button class="btn ghost" id="addEdge">+ ' + t('addEdge') + '</button>' +
       '</div>' +
       '<div class="card"><h2>' + t('hardware') + '</h2>' +
@@ -648,7 +819,7 @@
   /* ---------------- عرض النتائج ---------------- */
 
   function renderResults() {
-    var h = '';
+    var h = priceBanner();
     if (!last.parts.length) {
       $('view-results').innerHTML = '<div class="card"><p>' + t('noResults') + '</p></div>';
       return;
@@ -681,7 +852,9 @@
     if (last.edgeTot.length) {
       h += '<div class="card"><h2>' + t('edgeTotals') + '</h2><table><thead><tr><th>' + t('type2') + '</th><th>' + t('thickness') + '</th><th>' + t('meters') + '</th><th>' + t('edgeCost') + '</th></tr></thead><tbody>' +
         last.edgeTot.map(function (e) {
-          return '<tr><td>' + esc(e.name) + '</td><td>' + e.thickness + ' mm</td><td class="num">' + e.meters.toFixed(1) + '</td><td class="num">' + money(e.cost) + '</td></tr>';
+          var m2 = e.meters.toFixed(1) + (e.rolls !== null && e.rolls !== undefined ? ' <i class="pmnote">(≈ ' + (Math.round(e.rolls * 100) / 100) + ' ' + t('pricePerRoll') + ')</i>' : '');
+          var c2 = e.perM === null ? '<span class="pmnote">' + t('priceNeedRoll') + '</span>' : money(e.cost);
+          return '<tr><td>' + esc(e.name) + '</td><td>' + esc(e.dim || (e.thickness + ' mm')) + '</td><td class="num">' + m2 + '</td><td class="num">' + c2 + '</td></tr>';
         }).join('') + '</tbody></table></div>';
     }
 
@@ -887,8 +1060,12 @@
         S.edges.push({ id: uid('edge'), name: 'شريط جديد', color: '', thickness: 1, price: 0 });
         save(); renderMaterials(); return;
       }
+      if (e.target.id === 'priceImp') { openPriceImport(); return; }
+      if (e.target.id === 'priceExp') { exportPrices(); return; }
+      if (e.target.id === 'priceClear') { clearPrices(); return; }
       if (e.target.id === 'resetAll') {
         if (confirm(S.lang === 'ar' ? 'ترجع كل البيانات للافتراضي؟' : 'Reset everything to defaults?')) {
+          if (P) P.clear();
           S = defaults(); save(); renderUnits(); renderMaterials(); refresh();
         }
         return;
@@ -938,6 +1115,14 @@
       // أي حقل جوه الوحدة: بعد ما يخلص، أعد رسم الكارت والبنود عشان التحذيرات والمسودة تتحدّث
       if (el.closest('.unit') && el.dataset.f && el.dataset.f !== 'drawers' && el.dataset.f !== 'draft' && el.dataset.f !== 'note') {
         renderUnits(); refresh(); return;
+      }
+      if (el.dataset.ef === 'unit') {
+        var erow2 = el.closest('tr[data-i]');
+        if (!erow2) return;
+        var ei4 = parseInt(erow2.dataset.i, 10);
+        S.edges[ei4].unit = el.value === 'roll' ? 'roll' : 'm';
+        if (S.edges[ei4].unit === 'm') S.edges[ei4].rollLen = null;
+        save(); renderMaterials(); refresh(); return;
       }
       if (el.dataset.f !== 'drawers') return;
       var cEl = el.closest('.comp');
@@ -1063,7 +1248,10 @@
       if (row && el.dataset.ef) {
         var ei = parseInt(row.dataset.i, 10);
         var ef = el.dataset.ef;
-        S.edges[ei][ef] = (ef === 'thickness' || ef === 'price') ? n(el.value) : el.value;
+        if (ef === 'rollLen') S.edges[ei][ef] = el.value === '' ? null : n(el.value);
+        else if (ef === 'thickness') S.edges[ei][ef] = el.value === '' ? null : n(el.value);
+        else if (ef === 'price') S.edges[ei][ef] = n(el.value);
+        else S.edges[ei][ef] = el.value;
         save(); clearTimeout(refresh._t); refresh._t = setTimeout(refresh, 250); return;
       }
       if (el.dataset.sf) {
@@ -1201,7 +1389,7 @@
   function exportPdf() {
     if (!last.parts.length) { alert(t('noResults')); return; }
     busy(t('preparing'), function () {
-      showFile(PD.report(S, last, t, { draft: isDraft() }), 'katining-report-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.pdf');
+      showFile(PD.report(S, last, t, { draft: isDraft(), price: priceInfo() }), 'katining-report-' + X.safeName(S.project.name) + '-' + X.fileStamp() + '.pdf');
     });
   }
 
@@ -1251,6 +1439,8 @@
       if (!Array.isArray(nu.comps) || !nu.comps.length) nu.comps = [{ shelves: 0, drawers: 0, doors: 1, width: null }];
       S.project.units.push(nu);
     });
+    var plNow = P ? P.get() : null;
+    if (plNow) P.apply(plNow, S);
     saveNow();
     renderUnits();
     renderMaterials();
@@ -1360,6 +1550,7 @@
   /* ---------------- البداية ---------------- */
 
   function init() {
+    if (P) P.load();
     load();
     if (!S.lang) S.lang = 'ar';
     document.documentElement.lang = S.lang;

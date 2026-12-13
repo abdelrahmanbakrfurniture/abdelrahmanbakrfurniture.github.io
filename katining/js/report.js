@@ -2,6 +2,24 @@
 (function (global) {
   'use strict';
 
+  // سعر المتر للشريط: لو الوحدة لفة بنقسم على طول اللفة، ولو الطول مش معروف بنرجع null
+  function edgePerM(e) {
+    if (!e) return 0;
+    var p = parseFloat(e.price) || 0;
+    if (e.unit === 'roll') {
+      var rl = parseFloat(e.rollLen) || 0;
+      return rl > 0 ? p / rl : null;
+    }
+    return p;
+  }
+
+  function edgeDim(e) {
+    if (!e) return '';
+    if (parseFloat(e.width)) return parseFloat(e.width) + ' mm';
+    if (parseFloat(e.thickness)) return parseFloat(e.thickness) + ' mm';
+    return '—';
+  }
+
   function edgeTotals(parts, edges, wastePct) {
     var byId = {};
     parts.forEach(function (p) {
@@ -14,15 +32,23 @@
     return Object.keys(byId).map(function (id) {
       var e = null;
       for (var i = 0; i < edges.length; i++) if (edges[i].id === id) e = edges[i];
+      var pm = edgePerM(e);
+      var meters = (byId[id] / 1000) * wf;
       return {
         id: id,
         name: e ? e.name : id,
         thickness: e ? e.thickness : 0,
+        width: e ? (e.width || null) : null,
+        dim: edgeDim(e),
         color: e ? e.color : '',
         price: e ? e.price : 0,
+        unit: (e && e.unit === 'roll') ? 'roll' : 'm',
+        rollLen: e ? (parseFloat(e.rollLen) || null) : null,
+        perM: pm,
         mm: byId[id],
-        meters: (byId[id] / 1000) * wf,
-        cost: (byId[id] / 1000) * wf * (e ? e.price : 0)
+        meters: meters,
+        rolls: (e && e.unit === 'roll' && parseFloat(e.rollLen)) ? meters / parseFloat(e.rollLen) : null,
+        cost: pm === null ? 0 : meters * pm
       };
     }).sort(function (a, b) { return b.meters - a.meters; });
   }
@@ -86,5 +112,5 @@
     return { count: count, area: area };
   }
 
-  global.KAT_REPORT = { edgeTotals: edgeTotals, costs: costs, totals: totals, hardwareTotals: hardwareTotals, hingeCount: hingeCount };
+  global.KAT_REPORT = { edgeTotals: edgeTotals, costs: costs, totals: totals, hardwareTotals: hardwareTotals, hingeCount: hingeCount, edgePerM: edgePerM, edgeDim: edgeDim };
 })(typeof window !== 'undefined' ? window : globalThis);

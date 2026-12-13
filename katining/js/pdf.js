@@ -286,6 +286,16 @@
       [t('totalCost'), money(last.costs.total)]
     ], { size: 9.5, rh: 15 });
 
+    if (opts && opts.price && opts.price.validTo) {
+      pg.need(16);
+      var pl = opts.price;
+      var pline = pl.expired
+        ? (S.lang === 'en' ? 'Warning: prices expired on ' : 'تحذير: الأسعار منتهية من ') + pl.validTo
+        : (S.lang === 'en' ? 'Prices valid to ' : 'الأسعار سارية حتى ') + pl.validTo;
+      txt(pg.cur.ctx, pline, PW - 14, pg.y + 2, 8, { color: pl.expired ? '#8e1b28' : MID });
+      pg.y += 12;
+    }
+
     section(pg, t('sheets'));
     var rowsB = [];
     last.nest.forEach(function (g) {
@@ -298,7 +308,7 @@
     ], rowsB);
 
     section(pg, t('edgeTotals'));
-    var rowsE = last.edgeTot.map(function (e) { return [e.name, num(e.thickness) + ' mm', num(e.meters) + ' ' + t('meters'), money(e.cost)]; });
+    var rowsE = last.edgeTot.map(function (e) { return [e.name, e.dim || (num(e.thickness) + ' mm'), num(e.meters) + ' ' + t('meters'), e.perM === null ? '—' : money(e.cost)]; });
     if (!rowsE.length) rowsE.push(['—', '—', '0', '0']);
     table(pg, [
       { t: t('edgeName'), w: 195 }, { t: t('edgeThk'), w: 80, a: 'center' },
