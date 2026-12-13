@@ -251,9 +251,10 @@
           var wt = (S.lang === 'en' ? 'Wall ' : 'حائط ') + w.wall + ' — ' + (gg.W / 1000).toFixed(2) + (S.lang === 'en' ? ' m' : ' م') +
                    (S.project.ceiling ? ('  (' + (S.lang === 'en' ? 'ceiling ' : 'السقف ') + (num(S.project.ceiling) / 1000).toFixed(2) + (S.lang === 'en' ? ' m)' : ' م)')) : '');
           txt(cx0, wt, PW - 14, 100, 11, { weight: 'bold' });
-          // الرسم بيتظبط على مساحة الصفحة في الاتجاهين (عرض وارتفاع) عشان الوحدة الطويلة متطلعش برة الورقة
-          var geo = ELEV.drawCanvas(cx0, S, w, resOf, 16, 112, PW - 32, PH - 112 - 96, t, 0);
-          var legY = geo ? Math.min(PH - 52, geo.y + geo.h + 30) : 560;
+          // الرسم بيتظبط على مساحة الصفحة في الاتجاهين (عرض وارتفاع) عشان الوحدة الطويلة متطلعش برة الورقة.
+          // drawCanvas بيرسم بوحدات الكانفس (مش النقط)، فالمقاسات بتتبعت مضروبة في K وبعدها بترجع للنقط للمفتاح.
+          var geo = ELEV.drawCanvas(cx0, S, w, resOf, 16 * K, 112 * K, (PW - 32) * K, (PH - 112 - 96) * K, t, 0);
+          var legY = geo ? Math.min(PH - 52, (geo.y + geo.h) / K + 30) : 560;
           var items = [
             { c: '#6d6d6d', ar: 'ضلف', en: 'Doors' },
             { c: '#b06a33', ar: 'أوشاش أدراج', en: 'Drawer fronts' },
