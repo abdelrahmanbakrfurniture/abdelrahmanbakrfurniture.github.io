@@ -629,8 +629,8 @@
         var pm = P.edgePerM(it);
         note = pm === null ? '<br><span class="pmnote">' + t('priceNeedRoll') + '</span>'
           : '<br><span class="pmnote">' + money(pm) + ' / ' + t('pricePerM') + (it.rollLengthAssumed ? ' · ' + t('priceAssumed') : '') + '</span>';
-      } else if (num(it.thickness) && it.unit === 'sheet') {
-        note = '<br><span class="pmnote">' + num(it.thickness) + ' mm</span>';
+      } else if (n(it.thickness) && it.unit === 'sheet') {
+        note = '<br><span class="pmnote">' + n(it.thickness) + ' mm</span>';
       }
       h += '<tr><td>' + esc(it.name) + '</td><td>' + priceUnitLabel(it) + '</td><td class="num">' + money(it.price) + note + '</td></tr>';
     });
