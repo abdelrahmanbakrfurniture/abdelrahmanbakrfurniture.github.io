@@ -626,7 +626,7 @@
     pl.items.forEach(function (it) {
       var note = '';
       if (it.unit === 'roll') {
-        var pm = P.edgePerM(it);
+        var pm = it.rollLengthM ? it.price / it.rollLengthM : null;
         note = pm === null ? '<br><span class="pmnote">' + t('priceNeedRoll') + '</span>'
           : '<br><span class="pmnote">' + money(pm) + ' / ' + t('pricePerM') + (it.rollLengthAssumed ? ' · ' + t('priceAssumed') : '') + '</span>';
       } else if (n(it.thickness) && it.unit === 'sheet') {
