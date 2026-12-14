@@ -66,6 +66,7 @@ def page(path, s, h1, intro, links, ld, img=None):
 <title>{H.escape(s["t"])}</title>
 <meta name="description" content="{H.escape(s["d"])}">
 <link rel="canonical" href="{url}">
+<meta name="google-site-verification" content="Hvi4XxPfJghOKzs21mGfbKlbg3NJ7ZSS28cKUOulm2E">
 <meta name="theme-color" content="#6b1e2e">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
