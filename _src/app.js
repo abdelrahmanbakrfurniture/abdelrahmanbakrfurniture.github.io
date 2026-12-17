@@ -469,9 +469,52 @@
     const s = SEO["c:" + slug] || {};
     return `${pageHero(tr(cat, "name"), (L === "en" ? s.h1e : s.h1) || tr(cat, "name"), (L === "en" ? s.ie : s.i) || x.collections.lead)}
     <section class="py-20 md:py-28"><div class="container-lux">
+      ${fromLine(slug)}
       ${list.length ? `<div class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">${list.map((p, i) => R(projectCard(p, i), "", (i % 3) * 100)).join("")}</div>` : `<p class="lead">${esc(x.collections.empty)}</p>`}
       <p class="mt-16 max-w-3xl text-stone">${esc(L === "en" ? SEO_AREAS.en : SEO_AREAS.ar)}</p>
       <div class="mt-8 flex flex-wrap gap-3"><a href="${go("start?type=" + slug)}" class="btn-primary">${esc(x.collections.similar)}</a><a href="${go("collections")}" class="btn-ghost">${esc(x.common.back)}</a></div>
+    </div></section>${ctaBand()}`;
+  }
+
+  const FROM_PRICE = {
+    kitchens: { ar: "6,499 ج.م للمتر المربع", en: "EGP 6,499 per m²" },
+    "dressing-rooms": { ar: "5,200 ج.م للمتر المربع", en: "EGP 5,200 per m²" },
+    "master-bedrooms": { ar: "50,000 ج.م للغرفة", en: "EGP 50,000 per room" },
+    "kids-bedrooms": { ar: "45,000 ج.م للغرفة", en: "EGP 45,000 per room" },
+    sofas: { ar: "54,999 ج.م", en: "EGP 54,999" },
+    "dining-rooms": { ar: "35,000 ج.م", en: "EGP 35,000" }
+  };
+  function fromLine(slug) {
+    const f = FROM_PRICE[slug];
+    if (!f) return "";
+    const x = d();
+    return `<div class="mb-12 border border-sand/80 bg-cream/40 px-5 py-4">
+      <p class="text-sm text-stone">${esc(L === "ar" ? "تبدأ من" : "From")} <span class="font-display text-xl text-maroon">${esc(f[L])}</span></p>
+      <a href="${go("prices")}" class="link-underline mt-1 inline-block text-sm text-charcoal">${esc(L === "ar" ? "شوف قائمة الأسعار والمواصفات" : "See the full price list")}</a>
+    </div>`;
+  }
+
+  function prices() {
+    const p = DATA.prices[L], x = d();
+    const row = (r) => `<div class="grid gap-4 border-t border-sand/70 py-6 md:grid-cols-12">
+        <div class="md:col-span-3"><p class="font-display text-lg text-charcoal">${esc(r.code)}</p></div>
+        <div class="md:col-span-6"><p class="text-sm leading-7 text-stone">${esc(r.spec)}</p></div>
+        <div class="md:col-span-3">${String(r.price).split(" · ").map((v) => `<p class="font-display text-lg text-maroon" style="text-align:end">${esc(v)}</p>`).join("")}</div>
+      </div>`;
+    return `${pageHero(p.eyebrow, p.title, p.lead)}
+    <section class="py-16 md:py-24"><div class="container-lux max-w-5xl">
+      <p class="text-xs tracking-[0.2em] text-stone uppercase" ${plex}>${esc(p.updated)}</p>
+      ${p.sections.map((s) => `<div class="mt-14">
+        <h2 class="font-display text-2xl text-charcoal sm:text-3xl">${esc(s.title)}</h2>
+        ${s.sub ? `<p class="mt-2 max-w-3xl text-sm leading-7 text-stone">${esc(s.sub)}</p>` : ""}
+        <div class="mt-5">${s.rows.map(row).join("")}</div>
+        ${s.extras ? `<ul class="mt-5 space-y-3 border-s-2 border-maroon/30 ps-4 text-sm text-stone">${s.extras.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+      </div>`).join("")}
+      <div class="mt-16 border border-sand/80 bg-cream/40 p-6 md:p-8">
+        <h2 class="font-display text-xl text-charcoal">${esc(p.termsTitle)}</h2>
+        <ul class="mt-4 space-y-3 text-sm leading-7 text-stone">${p.terms.map((t) => `<li class="flex gap-3"><span class="mt-1 text-maroon">•</span><span>${esc(t)}</span></li>`).join("")}</ul>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-4"><a href="${go("start")}" class="btn-primary">${esc(x.nav.start)}</a><a href="${wa(x.contact.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="btn-ghost">${esc(x.common.whatsapp)}</a></div>
     </div></section>${ctaBand()}`;
   }
 
@@ -637,7 +680,7 @@
   function header(path) {
     const n = d().nav;
     const isHome = path === "" ;
-    const links = [["", n.home], ["about", n.about], ["difference", n.difference], ["collections", n.collections], ["projects", n.projects], ["factory", n.factory], ["materials", n.materials], ["reviews", rv().nav], ["contact", n.contact]];
+    const links = [["", n.home], ["about", n.about], ["difference", n.difference], ["collections", n.collections], ["prices", n.prices], ["projects", n.projects], ["factory", n.factory], ["materials", n.materials], ["reviews", rv().nav], ["contact", n.contact]];
     const active = (h) => (h === "" ? isHome : path === h || path.startsWith(h + "/"));
     return `<header id="hdr" data-home="${isHome ? 1 : 0}" class="fixed inset-x-0 top-0 z-50 transition-all duration-700">
       <div class="container-lux flex h-[76px] items-center justify-between gap-6">
@@ -661,7 +704,7 @@
 
   function footer() {
     const x = d(), n = x.nav;
-    const links = [["about", n.about], ["difference", n.difference], ["collections", n.collections], ["projects", n.projects], ["factory", n.factory], ["materials", n.materials], ["reviews", rv().nav], ["faq", n.faq], ["katining", n.katining], ["contact", n.contact]];
+    const links = [["about", n.about], ["difference", n.difference], ["collections", n.collections], ["prices", n.prices], ["projects", n.projects], ["factory", n.factory], ["materials", n.materials], ["reviews", rv().nav], ["faq", n.faq], ["katining", n.katining], ["contact", n.contact]];
     return `<footer class="bg-burgundy-deep text-white">
       <div class="container-lux grid gap-12 py-20 md:grid-cols-12">
         <div class="md:col-span-5">${logo(true, true)}<p class="mt-4 text-sm text-white/80"><bdi>Crafted to Fit Your Life.</bdi> — متصمم على مقاس حياتك</p><p class="mt-6 max-w-md text-sm leading-7 text-white/70">${esc(x.footer.message)}</p>
@@ -696,6 +739,7 @@
       case "about": body = about(); break;
       case "difference": body = difference(); break;
       case "collections": body = seg[1] ? collection(seg[1]) : collections(); break;
+      case "prices": body = prices(); break;
       case "projects": body = seg[1] ? project(seg[1]) : projects(q); break;
       case "factory": body = factory(); break;
       case "materials": body = materials(); break;

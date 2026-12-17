@@ -14,6 +14,11 @@ PAGES = {
     d="كل تصنيفات الأثاث التفصيل: مطابخ خشب مودرن، دريسنج روم، غرف نوم وأطفال، سفرة، ريسبشن، ركنات ووحدات شاشة. تصنيع في مصنعنا بالمقاس.",
     te="Kitchens, Dressing Rooms & Bedrooms | Abdelrahman Bakr Furniture",
     de="All our made-to-measure collections: kitchens, dressing rooms, bedrooms, kids rooms, dining, reception, sofas and TV units, built in our own factory."),
+  "prices": dict(
+    t="قائمة أسعار المطابخ والدريسنج وغرف النوم | " + BRAND,
+    d="أسعار تفصيل الأثاث بالمتر وللغرفة: مطابخ من 6,499 ج.م للمتر، دريسنج روم من 5,200 ج.م للمتر، غرف نوم من 45,000 ج.م، سفرة من 35,000 ج.م. آخر تحديث ديسمبر 2026.",
+    te="Price List: Kitchens, Dressing Rooms & Bedrooms | Abdelrahman Bakr Furniture",
+    de="Indicative prices by system: kitchens from EGP 6,499 per m², dressing rooms from EGP 5,200 per m², bedrooms from EGP 45,000, dining from EGP 35,000. Updated December 2026."),
   "projects": dict(
     t="أعمالنا: مشروعات أثاث تفصيل حقيقية | " + BRAND,
     d="شوف صور حقيقية من مشروعاتنا: مطابخ، دريسنج، غرف نوم، سفرة وريسبشن اتصممت واتصنّعت واتركّبت في بيوت عملائنا في القاهرة. فلتر حسب المكان والستايل.",
