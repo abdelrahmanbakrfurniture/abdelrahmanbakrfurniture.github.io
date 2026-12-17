@@ -30,8 +30,6 @@ PAGES = {
     te="Why Choose Us | Abdelrahman Bakr Furniture", de="Engineering-led design, built in our own factory with no middlemen, materials chosen with you and installed by our team."),
   "factory": dict(t="مصنعنا 1800 م² بالقناطر الخيرية | " + BRAND, d="مصنع أثاث على مساحة 1800 م² مجهز بأحدث المعدات وأمهر الفنيين في القناطر الخيرية. كل قطعة بتتقطع وتتجمع وتتراجع عندنا قبل التركيب.",
     te="Our 1,800 m² Factory | Abdelrahman Bakr Furniture", de="An 1,800 m² furniture factory with the latest machinery and skilled craftsmen. Every piece is cut, assembled and checked in-house."),
-  "materials": dict(t="خامات الأثاث والإكسسوارات | " + BRAND, d="الخشب والضلف والأسطح والإكسسوارات اللي بنستخدمها في المطابخ والدريسنج وغرف النوم، وإزاي تختار الخامة المناسبة لاستخدامك وميزانيتك.",
-    te="Materials & Hardware | Abdelrahman Bakr Furniture", de="The boards, fronts, worktops and hardware we use in kitchens, dressing rooms and bedrooms, and how to choose what suits you."),
   "faq": dict(t="أسئلة شائعة عن تفصيل الأثاث | " + BRAND, d="إجابات عن التصنيع بالمقاس والخامات، مدة التنفيذ، الضمان من 5 لـ 10 سنين، زيارة المصنع، والتوصيل والتركيب في القاهرة الكبرى.",
     te="FAQ: Custom Furniture | Abdelrahman Bakr Furniture", de="Answers about custom sizes and materials, production time, our 5 to 10 year warranty, factory visits, delivery and installation."),
   "reviews": dict(t="آراء العملاء | " + BRAND, d="اسمع من عملاء عبدالرحمن بكر فرنيتشر عن تجربتهم في تفصيل المطابخ والدريسنج وغرف النوم والريسبشن، بفيديوهات حقيقية من بيوتهم بعد التركيب.",

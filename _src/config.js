@@ -44,8 +44,6 @@ const CONFIG = {
     "master-bedrooms": "images/master-wave-headboard-2-8b565aa4f6.webp", "kids-bedrooms": "images/kids-contour-wall-1-b5a67db772.webp", "living-rooms": "images/reception-curved-1-d004ea8841.webp", "sofas": "images/sofa-curved-boucle-1-24fd2ef53a.webp", "dining-rooms": "images/dining-boucle-walnut-1-99bd948253.webp",
     "kitchens": "images/kitchen-green-walnut-1-e1b9a2fc58.webp", "dressing-rooms": "images/dressing-smoked-glass-1-dfadc29c8f.webp", "tv-units": "images/tv-unit-rotating-walnut-1-5f105072ed.webp", "home-offices": "", "offices": "images/projects/administrative-company-hq-425e9df5d5.webp", "custom-furniture": "images/bathroom-wood-units-1-5646b62063.webp", "complete-home": "",
   },
-
-  materialsPhotos: ["", "", "", "", "", "", ""], // صور Macro للخامات بنفس ترتيب الصفحة
   factoryPhotos: ["", "", "", "", "images/sofa-curved-boucle-1-24fd2ef53a.webp", "", "", "", ""], // 9 مراحل المصنع بالترتيب (مرحلة التنجيد مؤقتًا بصورة الكنب المنحني لحد ما توصل صور المصنع)
 
   /* المشروعات — انسخ أي مشروع وعدّله. sample: true = بيظهر عليه "مشروع توضيحي" */

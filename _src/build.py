@@ -102,7 +102,7 @@ HOME_INTRO = "مصنع أثاث حسب الطلب في القاهرة: مطاب�
 # home
 home_html = page("/", PAGES[""], "عبدالرحمن بكر فرنيتشر — مصنع أثاث حسب الطلب", HOME_INTRO, nav, [ORG])
 open(OUT + "/index.html", "w").write(home_html); urls.append(("/", "1.0"))
-for k in ["collections", "prices", "projects", "about", "difference", "factory", "materials", "faq", "reviews", "contact", "start"]:
+for k in ["collections", "prices", "projects", "about", "difference", "factory", "faq", "reviews", "contact", "start"]:
     s = PAGES[k]; name = s["t"].split(" | ")[0]
     write(f"/{k}/", page(f"/{k}/", s, name, s["d"], nav, [crumbs([("الرئيسية", "/"), (name, f"/{k}/")])]))
     urls.append((f"/{k}/", "0.9" if k == "prices" else ("0.8" if k in ("collections", "projects") else "0.6")))

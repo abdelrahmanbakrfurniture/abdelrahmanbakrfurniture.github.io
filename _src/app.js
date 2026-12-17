@@ -595,15 +595,6 @@
     </div><div class="container-lux mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-sand/70 pt-8"><p class="text-stone">${esc((L === "ar" ? "المصنع في " : "Factory: ") + (L === "ar" ? C.factory_address_ar : C.factory_address_en))}</p><a href="${go("contact?kind=visit")}" class="btn-dark">${esc(f.visit)}</a></div></section>${ctaBand()}`;
   }
 
-  function materials() {
-    const m = d().materials;
-    return `${pageHero(m.eyebrow, m.title, m.lead)}
-    <section class="py-16 md:py-24"><div class="container-lux divide-y divide-sand/70">
-      ${m.items.map((it, i) => R(`<div class="img-zoom relative aspect-[16/10] overflow-hidden md:col-span-6 ${i % 2 ? "md:order-2 md:col-start-7" : ""}">${media((CONFIG.materialsPhotos || [])[i], it.title, i % 3 === 1 ? "dark" : "light", "Macro")}</div>
-        <div class="md:col-span-5 ${i % 2 ? "md:order-1" : "md:col-start-8"}"><span class="text-xs text-wood" ${plex}>${pad(i + 1)} — ${esc(it.en)}</span><h2 class="font-display mt-3 text-3xl text-charcoal sm:text-4xl">${esc(it.title)}</h2><p class="lead mt-4">${esc(it.body)}</p></div>`, "grid items-center gap-8 py-12 md:grid-cols-12")).join("")}
-    </div></section>${ctaBand()}`;
-  }
-
   function faq() {
     const f = d().faq;
     return `${pageHero(f.eyebrow, f.title)}
@@ -680,7 +671,7 @@
   function header(path) {
     const n = d().nav;
     const isHome = path === "" ;
-    const links = [["", n.home], ["about", n.about], ["difference", n.difference], ["collections", n.collections], ["prices", n.prices], ["projects", n.projects], ["factory", n.factory], ["materials", n.materials], ["reviews", rv().nav], ["contact", n.contact]];
+    const links = [["", n.home], ["about", n.about], ["difference", n.difference], ["collections", n.collections], ["prices", n.prices], ["projects", n.projects], ["factory", n.factory], ["reviews", rv().nav], ["contact", n.contact]];
     const active = (h) => (h === "" ? isHome : path === h || path.startsWith(h + "/"));
     return `<header id="hdr" data-home="${isHome ? 1 : 0}" class="fixed inset-x-0 top-0 z-50 transition-all duration-700">
       <div class="container-lux flex h-[76px] items-center justify-between gap-6">
@@ -704,7 +695,7 @@
 
   function footer() {
     const x = d(), n = x.nav;
-    const links = [["about", n.about], ["difference", n.difference], ["collections", n.collections], ["prices", n.prices], ["projects", n.projects], ["factory", n.factory], ["materials", n.materials], ["reviews", rv().nav], ["faq", n.faq], ["katining", n.katining], ["contact", n.contact]];
+    const links = [["about", n.about], ["difference", n.difference], ["collections", n.collections], ["prices", n.prices], ["projects", n.projects], ["factory", n.factory], ["reviews", rv().nav], ["faq", n.faq], ["katining", n.katining], ["contact", n.contact]];
     return `<footer class="bg-burgundy-deep text-white">
       <div class="container-lux grid gap-12 py-20 md:grid-cols-12">
         <div class="md:col-span-5">${logo(true, true)}<p class="mt-4 text-sm text-white/80"><bdi>Crafted to Fit Your Life.</bdi> — متصمم على مقاس حياتك</p><p class="mt-6 max-w-md text-sm leading-7 text-white/70">${esc(x.footer.message)}</p>
@@ -725,7 +716,7 @@
     <a href="${wa(x.contact.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="group fixed bottom-5 z-40 flex h-14 items-center gap-3 rounded-full bg-maroon ps-4 pe-4 text-ivory shadow-[0_12px_40px_-12px_rgba(107,30,46,0.6)] transition-all duration-500 hover:bg-black sm:bottom-8 [inset-inline-end:1.25rem] sm:[inset-inline-end:2rem]" aria-label="${esc(x.common.whatsapp)}">${WA_ICON.replace("h-5 w-5", "h-6 w-6")}<span class="hidden max-w-0 overflow-hidden text-sm whitespace-nowrap transition-all duration-500 group-hover:max-w-48 sm:inline">${esc(x.common.whatsapp)}</span></a>`;
   }
 
-  const TITLES = { "": null, about: "about.title", difference: "nav.difference", collections: "collections.title", projects: "projects.title", factory: "nav.factory", materials: "materials.title", faq: "faq.title", contact: "contact.title", start: "form.title" };
+  const TITLES = { "": null, about: "about.title", difference: "nav.difference", collections: "collections.title", projects: "projects.title", factory: "nav.factory", faq: "faq.title", contact: "contact.title", start: "form.title" };
 
   // ───────── router ─────────
   function render() {
@@ -742,7 +733,6 @@
       case "prices": body = prices(); break;
       case "projects": body = seg[1] ? project(seg[1]) : projects(q); break;
       case "factory": body = factory(); break;
-      case "materials": body = materials(); break;
       case "faq": body = faq(); break;
       case "reviews": body = reviews(); break;
       case "contact": body = contact(q); break;
