@@ -65,6 +65,7 @@ def page(path, s, h1, intro, links, ld, img=None):
 <base href="/">
 <title>{H.escape(s["t"])}</title>
 <meta name="description" content="{H.escape(s["d"])}">
+{('<meta name="keywords" content="' + H.escape(s["kw"]) + '">') if s.get("kw") else ''}
 <link rel="canonical" href="{url}">
 <meta name="google-site-verification" content="Hvi4XxPfJghOKzs21mGfbKlbg3NJ7ZSS28cKUOulm2E">
 <meta name="theme-color" content="#6b1e2e">
