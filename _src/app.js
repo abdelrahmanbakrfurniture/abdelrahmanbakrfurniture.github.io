@@ -498,8 +498,8 @@
     const p = DATA.prices[L], x = d();
     const row = (r) => `<div class="grid gap-4 border-t border-sand/70 py-6 md:grid-cols-12">
         <div class="md:col-span-3"><p class="font-display text-lg text-charcoal">${esc(r.code)}</p></div>
-        <div class="md:col-span-6"><p class="text-sm leading-7 text-stone">${esc(r.spec)}</p></div>
-        <div class="md:col-span-3">${String(r.price).split(" · ").map((v) => `<p class="font-display text-lg text-maroon" style="text-align:end">${esc(v)}</p>`).join("")}</div>
+        <div class="md:col-span-5"><p class="text-sm leading-7 text-stone">${esc(r.spec)}</p></div>
+        <div class="md:col-span-4">${String(r.price).split(" · ").map((v) => `<p class="font-display text-lg whitespace-nowrap text-maroon" style="text-align:end">${esc(v)}</p>`).join("")}</div>
       </div>`;
     return `${pageHero(p.eyebrow, p.title, p.lead)}
     <section class="py-16 md:py-24"><div class="container-lux max-w-5xl">
@@ -507,6 +507,7 @@
       ${p.sections.map((s) => `<div class="mt-14">
         <h2 class="font-display text-2xl text-charcoal sm:text-3xl">${esc(s.title)}</h2>
         ${s.sub ? `<p class="mt-2 max-w-3xl text-sm leading-7 text-stone">${esc(s.sub)}</p>` : ""}
+        ${s.range ? `<div class="mt-4 border border-sand/80 bg-cream/40 px-4 py-3"><p class="text-[11px] tracking-[0.2em] text-stone uppercase">${esc(p.rangeLabel)}</p><p class="font-display mt-1 text-xl text-maroon">${esc(s.range)}</p></div>` : ""}
         <div class="mt-5">${s.rows.map(row).join("")}</div>
         ${s.extras ? `<ul class="mt-5 space-y-3 border-s-2 border-maroon/30 ps-4 text-sm text-stone">${s.extras.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
       </div>`).join("")}
