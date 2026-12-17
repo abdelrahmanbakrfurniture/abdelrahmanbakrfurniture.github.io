@@ -98,7 +98,7 @@ def write(path, content):
 order = CONF.get("categoryOrder") or list(CATS)
 nav = [("الرئيسية", "/"), ("التصنيفات", "/collections/")] + [(CATS[c]["name_ar"], f"/collections/{c}/") for c in order if c in CATS] + [("أعمالنا", "/projects/"), ("المصنع", "/factory/"), ("آراء العملاء", "/reviews/"), ("نظام الكاتينج", "/katining/"), ("تواصل معنا", "/contact/")]
 urls = []
-HOME_INTRO = "مصنع أثاث حسب الطلب في القاهرة: مطابخ خشب تفصيل، دريسنج روم، غرف نوم مودرن، سفرة وريسبشن وركنات بالمقاس من المصنع مباشرة. أكتر من 300 مشروع و7 سنين خبرة ومصنع 1800 م². " + AREAS_AR
+HOME_INTRO = "مصنع أثاث حسب الطلب في القاهرة: مطابخ خشب تفصيل، دريسنج روم، غرف نوم مودرن، سفرة وريسبشن وركنات بالمقاس من المصنع مباشرة. 363 مشروع و7 سنين خبرة ومصنع 1800 م². " + AREAS_AR
 # home
 home_html = page("/", PAGES[""], "عبدالرحمن بكر فرنيتشر — مصنع أثاث حسب الطلب", HOME_INTRO, nav, [ORG])
 open(OUT + "/index.html", "w").write(home_html); urls.append(("/", "1.0"))

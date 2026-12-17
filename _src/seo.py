@@ -6,9 +6,9 @@ AREAS_EN = "We serve Greater Cairo: Fifth Settlement, New Cairo, Mokattam, Madin
 PAGES = {
   "": dict(
     t="مصنع أثاث حسب الطلب في القاهرة | " + BRAND,
-    d="مصنع أثاث تفصيل من المصنع مباشرة: مطابخ خشب، دريسنج روم، غرف نوم مودرن، سفرة وريسبشن بالمقاس. +300 مشروع و7 سنين خبرة. اطلب معاينة مجانية.",
+    d="مصنع أثاث تفصيل من المصنع مباشرة: مطابخ خشب، دريسنج روم، غرف نوم مودرن، سفرة وريسبشن بالمقاس. 363 مشروع و7 سنين خبرة. اطلب معاينة وعرض سعر.",
     te="Custom Furniture Factory in Cairo | Abdelrahman Bakr Furniture",
-    de="Made-to-measure furniture straight from our factory: kitchens, dressing rooms, bedrooms, dining and reception. 300+ projects. Book a site visit."),
+    de="Made-to-measure furniture straight from our factory: kitchens, dressing rooms, bedrooms, dining and reception. 363 projects. Book a site visit."),
   "collections": dict(
     t="مطابخ ودريسنج وغرف نوم تفصيل | " + BRAND,
     d="كل تصنيفات الأثاث التفصيل: مطابخ خشب مودرن، دريسنج روم، غرف نوم وأطفال، سفرة، ريسبشن، ركنات ووحدات شاشة. تصنيع في مصنعنا بالمقاس.",
@@ -27,12 +27,12 @@ PAGES = {
     te="Our 1,800 m² Factory | Abdelrahman Bakr Furniture", de="An 1,800 m² furniture factory with the latest machinery and skilled craftsmen. Every piece is cut, assembled and checked in-house."),
   "materials": dict(t="خامات الأثاث والإكسسوارات | " + BRAND, d="الخشب والضلف والأسطح والإكسسوارات اللي بنستخدمها في المطابخ والدريسنج وغرف النوم، وإزاي تختار الخامة المناسبة لاستخدامك وميزانيتك.",
     te="Materials & Hardware | Abdelrahman Bakr Furniture", de="The boards, fronts, worktops and hardware we use in kitchens, dressing rooms and bedrooms, and how to choose what suits you."),
-  "faq": dict(t="أسئلة شائعة عن تفصيل الأثاث | " + BRAND, d="إجابات عن سعر المطبخ والدريسنج بالمتر، مدة التصنيع والتركيب، الضمان، المعاينة والتصميم 3D قبل التنفيذ في عبدالرحمن بكر فرنيتشر.",
-    te="FAQ: Custom Furniture | Abdelrahman Bakr Furniture", de="Answers about kitchen and dressing room pricing, production time, warranty, site visits and 3D design before production."),
-  "reviews": dict(t="آراء العملاء | " + BRAND, d="اسمع من عملاء عبدالرحمن بكر فرنيتشر عن تجربتهم في تفصيل المطابخ والدريسنج وغرف النوم والريسبشن، بفيديوهات من بيوتهم.",
+  "faq": dict(t="أسئلة شائعة عن تفصيل الأثاث | " + BRAND, d="إجابات عن التصنيع بالمقاس والخامات، مدة التنفيذ، الضمان من 5 لـ 10 سنين، زيارة المصنع، والتوصيل والتركيب في القاهرة الكبرى.",
+    te="FAQ: Custom Furniture | Abdelrahman Bakr Furniture", de="Answers about custom sizes and materials, production time, our 5 to 10 year warranty, factory visits, delivery and installation."),
+  "reviews": dict(t="آراء العملاء | " + BRAND, d="اسمع من عملاء عبدالرحمن بكر فرنيتشر عن تجربتهم في تفصيل المطابخ والدريسنج وغرف النوم والريسبشن، بفيديوهات حقيقية من بيوتهم بعد التركيب.",
     te="Client Reviews | Abdelrahman Bakr Furniture", de="Hear from our clients about their custom kitchens, dressing rooms, bedrooms and reception, in videos from their homes."),
-  "contact": dict(t="تواصل معنا – معرض المقطم | " + BRAND, d="زورنا في المقطم، شارع 9 بجوار الركن الرياضي، أو كلمنا واتساب 01111262632. مصنعنا في القناطر الخيرية. اطلب معاينة وعرض سعر لأثاثك التفصيل.",
-    te="Contact Us – Mokattam Showroom | Abdelrahman Bakr Furniture", de="Visit us in Mokattam, Street 9, or message us on WhatsApp. Our factory is in El Qanater El Khayreya. Request a site visit and quote."),
+  "contact": dict(t="تواصل معنا – المعرض والمكتب بالمقطم | " + BRAND, d="زورنا في المعرض والمكتب بالمقطم، شارع 9 بجوار الركن الرياضي، أو كلمنا واتساب 01111262632. المصنع في القناطر الخيرية. اطلب معاينة وعرض سعر.",
+    te="Contact Us – Showroom & Office in Mokattam | Abdelrahman Bakr Furniture", de="Visit our showroom and office in Mokattam, Street 9, or message us on WhatsApp. Our factory is in El Qanater El Khayreya. Request a site visit and quote."),
   "start": dict(t="اطلب معاينة وعرض سعر | " + BRAND, d="ابدأ مشروعك: قولنا المكان والمقاسات والستايل، ومهندس من فريقنا يتواصل معاك لمعاينة وعرض سعر للمطبخ أو الدريسنج أو غرفة النوم.",
     te="Request a Site Visit & Quote | Abdelrahman Bakr Furniture", de="Start your project: tell us the space, size and style and one of our engineers will contact you for a site visit and quote."),
 }

@@ -144,7 +144,7 @@
     ar: {
       eyebrow: "عبدالرحمن بكر فرنيتشر · مصنع أثاث حسب الطلب",
       title: "بيتك يستاهل يتعمل على مقاسك.",
-      sub: "من أول رسمة لحد آخر مسمار، إحنا اللي بنصمم وبنصنّع في مصنعنا وبنركّب. أكتر من 300 عميل وثقوا فينا قبلك.",
+      sub: "من أول رسمة لحد آخر مسمار، إحنا اللي بنصمم وبنصنّع في مصنعنا وبنركّب. 363 مشروع اتسلّموا لأصحابهم، و7 سنين خبرة في التشطيب والتنفيذ.",
       ctaStart: "ابدأ حكاية بيتك", ctaWork: "شوف شغلنا",
       story: "كل بيت بيبدأ بحلم صغير. مطبخ تتلم فيه العيلة، دريسنج يشيل حاجتك بترتيب، وأوضة تصحى فيها مرتاح. إحنا بنحوّل الحلم ده لخشب وخامة وتفاصيل، على مقاس حياتك بالظبط.",
       storyEb: "الحكاية",
@@ -173,7 +173,7 @@
     en: {
       eyebrow: "Abdelrahman Bakr Furniture · Custom furniture factory",
       title: "Your home deserves to be made to measure.",
-      sub: "From the first sketch to the last screw, we design, build in our own factory and install. More than 300 clients trusted us before you.",
+      sub: "From the first sketch to the last screw, we design, build in our own factory and install. 363 projects handed over, and 7 years of finishing and build experience.",
       ctaStart: "Start your home's story", ctaWork: "See our work",
       story: "Every home starts with a small dream. A kitchen where the family gathers, a dressing room that keeps everything in its place, a bedroom you wake up rested in. We turn that dream into wood, materials and details, made to fit your life exactly.",
       storyEb: "The story",
@@ -442,10 +442,10 @@
         <li class="flex items-end bg-maroon p-8"><p class="font-display text-xl leading-snug text-ivory"><bdi>${esc(x.about.signature)}</bdi></p></li>
       </ol></div></section>
     <section class="py-24 md:py-32"><div class="container-lux">${heading("Drawing → 3D → Product", f.stagesTitle)}
-      <div class="mt-14 grid gap-4 md:grid-cols-3">${f.stages.map((s, i) => R(`<div class="relative aspect-[4/3] overflow-hidden bg-cream">${media(stageSrc[i], s.title, i === 2 ? "dark" : "light", s.en)}</div><p class="mt-4 flex items-center gap-3"><span class="text-xs text-wood" ${plex}>0${i + 1}</span><span class="font-display text-xl text-charcoal">${esc(s.title)}</span></p>`, "", i * 120)).join("")}</div>
+      <div class="mt-14 grid gap-4 md:grid-cols-3">${f.stages.map((s, i) => stageSrc[i] ? R(`<div class="relative aspect-[4/3] overflow-hidden bg-cream">${media(stageSrc[i], s.title, i === 2 ? "dark" : "light", s.en)}</div><p class="mt-4 flex items-center gap-3"><span class="text-xs text-wood" ${plex}>0${i + 1}</span><span class="font-display text-xl text-charcoal">${esc(s.title)}</span></p>`, "", i * 120) : R(`<span class="text-xs text-wood" ${plex}>0${i + 1}</span><h3 class="font-display mt-4 text-2xl text-charcoal">${esc(s.title)}</h3><p class="mt-2 text-[11px] tracking-[0.25em] text-stone uppercase" ${plex}>${esc(s.en)}</p>`, "border-t-2 border-maroon/25 pt-6", i * 120)).join("")}</div>
     </div></section>
     <section class="border-t border-sand/70 bg-cream/40 py-24 md:py-32"><div class="container-lux">${heading(f.detailsEyebrow, f.detailsTitle, f.detailsBody)}
-      <div class="mt-14 grid grid-cols-2 gap-3 md:grid-cols-5">${f.details.map((label, i) => R(`<div class="img-zoom relative aspect-square overflow-hidden">${media(details[i], label, i % 2 ? "dark" : "light")}</div><p class="mt-3 text-sm text-charcoal">${esc(label)}</p>`, "", (i % 5) * 60)).join("")}</div>
+      <div class="mt-14 grid gap-px bg-sand/70 sm:grid-cols-2 lg:grid-cols-5">${f.details.map((label, i) => details[i] ? R(`<div class="img-zoom relative aspect-square overflow-hidden">${media(details[i], label, i % 2 ? "dark" : "light")}</div><p class="mt-3 text-sm text-charcoal">${esc(label)}</p>`, "", (i % 5) * 60) : R(`<span class="text-xs text-wood" ${plex}>${pad(i + 1)}</span><p class="font-display mt-3 text-lg leading-snug text-charcoal">${esc(label)}</p>`, "bg-ivory p-6", (i % 5) * 60)).join("")}</div>
     </div></section>
     <section class="py-24 md:py-32"><div class="container-lux grid gap-12 lg:grid-cols-2">${heading(f.valueEyebrow, f.valueTitle, f.valueBody)}
       ${R(`<div class="flex flex-wrap gap-2">${f.valueList.map((v) => `<span class="chip cursor-default">${esc(v)}</span>`).join("")}</div><p class="font-display mt-10 text-3xl text-maroon"><bdi>${esc(f.valueSignature)}</bdi></p>`, "", 120)}
@@ -529,7 +529,7 @@
     <section class="bg-maroon text-ivory"><div class="container-lux grid items-center gap-10 py-20 md:grid-cols-12">
       ${R(`${eyebrow(P.inspiredEn, "mb-4 text-white")}<h2 class="h-section !text-ivory">${esc(P.inspired)}</h2><p class="mt-4 max-w-xl leading-8 text-white/85">${esc(P.inspiredBody)}</p>`, "md:col-span-7")}
       <div class="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
-        ${waBtn(P.waMessage.replace("{title}", title).replace("{url}", url), "inline-flex items-center justify-center gap-2 bg-ivory px-6 py-3.5 text-sm font-medium tracking-wide text-charcoal transition-colors hover:bg-cream", P.discuss)}
+        ${waBtn(P.waMessage.replace("{title}", title).replace("{url}", url), "inline-flex items-center justify-center gap-2 bg-ivory px-6 py-3.5 text-sm font-medium tracking-wide text-charcoal transition-colors hover:bg-cream", (L === "ar" ? P.discussAr : P.discuss))}
         <a href="${go("start?ref=" + p.slug + "&type=" + p.category)}" class="btn-light">${esc(x.nav.start)}</a>
       </div></div></section>
     ${similar.length ? `<section class="py-20 md:py-28"><div class="container-lux"><h2 class="h-section mb-12">${esc(P.similar)}</h2><div class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">${similar.map((s, i) => projectCard(s, i)).join("")}</div></div></section>` : ""}`;
@@ -549,7 +549,7 @@
     return `${pageHero(f.eyebrow, f.title, f.lead)}
     <section class="py-24 md:py-32"><div class="container-lux grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
       ${f.stages.map((s, i) => R(`<div class="img-zoom relative overflow-hidden ${i === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}">${media((CONFIG.factoryPhotos || [])[i], s, i % 3 === 0 ? "dark" : "light", "Stage " + pad(i + 1))}</div><div class="mt-4 flex items-baseline gap-4 border-t border-sand pt-4"><span class="text-xs text-wood" ${plex}>${pad(i + 1)}</span><h2 class="font-display text-xl text-charcoal">${esc(s)}</h2></div>`, i === 0 ? "sm:col-span-2 lg:col-span-2" : "", (i % 3) * 100)).join("")}
-    </div><div class="container-lux mt-16"><a href="${go("contact?kind=visit")}" class="btn-dark">${esc(f.visit)}</a></div></section>${ctaBand()}`;
+    </div><div class="container-lux mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-sand/70 pt-8"><p class="text-stone">${esc((L === "ar" ? "المصنع في " : "Factory: ") + (L === "ar" ? C.factory_address_ar : C.factory_address_en))}</p><a href="${go("contact?kind=visit")}" class="btn-dark">${esc(f.visit)}</a></div></section>${ctaBand()}`;
   }
 
   function materials() {
@@ -614,7 +614,7 @@
     const cards = [
       ["☏", c.call, C.phone, "tel:" + C.phone, true],
       ["✉", c.email, C.email, "mailto:" + C.email, true],
-      ["⌖", L === "ar" ? "مقر الشركة" : "Head office", L === "ar" ? C.address_ar : C.address_en, C.maps_url, false, c.openMaps],
+      ["⌖", L === "ar" ? "المعرض والمكتب" : "Showroom & office", L === "ar" ? C.address_ar : C.address_en, C.maps_url, false, c.openMaps],
       ...(C.factory_address_ar ? [["⌂", L === "ar" ? "المصنع" : "Factory", L === "ar" ? C.factory_address_ar : C.factory_address_en, C.factory_maps_url, false, c.openMaps]] : []),
       ["◷", c.hours, L === "ar" ? C.hours_ar : C.hours_en, "", false],
     ];
@@ -646,6 +646,7 @@
         <div class="flex items-center gap-3">
           <button type="button" data-lang class="nav-link hidden text-[13px] sm:inline">${esc(n.language)}</button>
           <a href="${go("start")}" class="hdr-cta hidden sm:inline-flex !px-5 !py-2.5">${esc(n.start)}</a>
+          <a href="tel:${esc(C.phone)}" class="nav-link p-2" aria-label="${L === "ar" ? "اتصل بينا" : "Call us"}"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.3l1.5 3.8-2 1.3a12.5 12.5 0 0 0 6.6 6.6l1.3-2 3.8 1.5v2.3a2.5 2.5 0 0 1-2.7 2.5C11.6 19.9 5.1 13.4 4.1 6.2A2.5 2.5 0 0 1 6.6 3.5Z"/></svg></a>
           <button type="button" data-menu class="nav-link p-2 xl:hidden" aria-label="${esc(n.menu)}" aria-expanded="false"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </div>
       </div>
@@ -670,7 +671,7 @@
           <ul class="space-y-3 text-sm">
             <li><a href="${wa(x.contact.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="text-white/80 hover:text-ivory">${esc(x.contact.whatsapp)}: <span dir="ltr">${esc(C.phone)}</span></a></li>
             <li><a href="mailto:${esc(C.email)}" class="text-white/80 hover:text-ivory">${esc(C.email)}</a></li>
-            <li class="text-white/80"><a href="${esc(C.maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "مقر الشركة: " : "Head office: "}</span>${esc(L === "ar" ? C.address_ar : C.address_en)}</a></li>
+            <li class="text-white/80"><a href="${esc(C.maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المعرض والمكتب: " : "Showroom & office: "}</span>${esc(L === "ar" ? C.address_ar : C.address_en)}</a></li>
             ${C.factory_address_ar ? `<li class="text-white/80"><a href="${esc(C.factory_maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المصنع: " : "Factory: "}</span>${esc(L === "ar" ? C.factory_address_ar : C.factory_address_en)}</a></li>` : ""}<li class="text-white/60">${esc(L === "ar" ? C.hours_ar : C.hours_en)}</li>
           </ul>
           <div class="mt-6 flex gap-5 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-ivory">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-ivory">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-ivory">TikTok</a>` : ""}</div>

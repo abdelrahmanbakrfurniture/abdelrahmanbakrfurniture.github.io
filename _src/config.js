@@ -37,7 +37,7 @@ const CONFIG = {
   videos: [],
 
   // ترتيب التصنيفات حسب الأهمية (أول 3 بيظهروا في الواجهة الرئيسية)
-  categoryOrder: ["kitchens", "dressing-rooms", "master-bedrooms", "dining-rooms", "living-rooms", "sofas", "kids-bedrooms", "tv-units", "home-offices", "offices", "custom-furniture", "complete-home"],
+  categoryOrder: ["kitchens", "dressing-rooms", "master-bedrooms", "dining-rooms", "living-rooms", "sofas", "kids-bedrooms", "tv-units", "offices", "custom-furniture"],
 
   // صور تصنيفات الأثاث (حسب الـ slug)
   categoryCovers: {
@@ -46,7 +46,7 @@ const CONFIG = {
   },
 
   materialsPhotos: ["", "", "", "", "", "", ""], // صور Macro للخامات بنفس ترتيب الصفحة
-  factoryPhotos: ["", "", "", "", "", "", "", "", "", ""], // 10 مراحل المصنع بالترتيب
+  factoryPhotos: ["", "", "", "", "images/sofa-curved-boucle-1-24fd2ef53a.webp", "", "", "", ""], // 9 مراحل المصنع بالترتيب (مرحلة التنجيد مؤقتًا بصورة الكنب المنحني لحد ما توصل صور المصنع)
 
   /* المشروعات — انسخ أي مشروع وعدّله. sample: true = بيظهر عليه "مشروع توضيحي" */
   projects: [
