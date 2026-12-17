@@ -660,7 +660,7 @@
 
   function footer() {
     const x = d(), n = x.nav;
-    const links = [["about", n.about], ["difference", n.difference], ["collections", n.collections], ["projects", n.projects], ["factory", n.factory], ["materials", n.materials], ["reviews", rv().nav], ["faq", n.faq], ["contact", n.contact]];
+    const links = [["about", n.about], ["difference", n.difference], ["collections", n.collections], ["projects", n.projects], ["factory", n.factory], ["materials", n.materials], ["reviews", rv().nav], ["faq", n.faq], ["katining", n.katining], ["contact", n.contact]];
     return `<footer class="bg-burgundy-deep text-white">
       <div class="container-lux grid gap-12 py-20 md:grid-cols-12">
         <div class="md:col-span-5">${logo(true, true)}<p class="mt-4 text-sm text-white/80"><bdi>Crafted to Fit Your Life.</bdi> — متصمم على مقاس حياتك</p><p class="mt-6 max-w-md text-sm leading-7 text-white/70">${esc(x.footer.message)}</p>
@@ -884,6 +884,7 @@
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank") return;
     const href = a.getAttribute("href");
     if (!href.startsWith("/") || href.startsWith("//") || /\.(webp|jpe?g|png|pdf|mp4|xml|txt|apk)$/i.test(href.split("?")[0])) return;
+    if (href.startsWith("/katining")) return;
     e.preventDefault();
     if (href !== location.pathname + location.search) history.pushState(null, "", href);
     onRoute();

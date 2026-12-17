@@ -96,7 +96,7 @@ def write(path, content):
     open(d + "index.html", "w").write(content)
 
 order = CONF.get("categoryOrder") or list(CATS)
-nav = [("الرئيسية", "/"), ("التصنيفات", "/collections/")] + [(CATS[c]["name_ar"], f"/collections/{c}/") for c in order if c in CATS] + [("أعمالنا", "/projects/"), ("المصنع", "/factory/"), ("آراء العملاء", "/reviews/"), ("تواصل معنا", "/contact/")]
+nav = [("الرئيسية", "/"), ("التصنيفات", "/collections/")] + [(CATS[c]["name_ar"], f"/collections/{c}/") for c in order if c in CATS] + [("أعمالنا", "/projects/"), ("المصنع", "/factory/"), ("آراء العملاء", "/reviews/"), ("نظام الكاتينج", "/katining/"), ("تواصل معنا", "/contact/")]
 urls = []
 HOME_INTRO = "مصنع أثاث حسب الطلب في القاهرة: مطابخ خشب تفصيل، دريسنج روم، غرف نوم مودرن، سفرة وريسبشن وركنات بالمقاس من المصنع مباشرة. أكتر من 300 مشروع و7 سنين خبرة ومصنع 1800 م². " + AREAS_AR
 # home
@@ -106,6 +106,7 @@ for k in ["collections", "projects", "about", "difference", "factory", "material
     s = PAGES[k]; name = s["t"].split(" | ")[0]
     write(f"/{k}/", page(f"/{k}/", s, name, s["d"], nav, [crumbs([("الرئيسية", "/"), (name, f"/{k}/")])]))
     urls.append((f"/{k}/", "0.8" if k in ("collections", "projects") else "0.6"))
+urls.append(("/katining/", "0.7"))
 for c in order:
     if c not in CATS: continue
     s = COLS.get(c) or {"t": CATS[c]["name_ar"] + " | " + BRAND, "d": CATS[c]["name_ar"], "h1": CATS[c]["name_ar"], "i": ""}

@@ -302,3 +302,12 @@ td.num { white-space: nowrap; }
 .priceline.bad { background: #fdecee; color: #8e1b28; }
 .ptable td { font-size: 13px; vertical-align: top; }
 .pmnote { font-size: 11px; color: var(--mid); font-style: normal; font-weight: 600; }
+
+/* ---------- نبذة عن البرنامج (نص ثابت في الصفحة) ---------- */
+.kat-about { margin-top: 16px; }
+.kat-about h2 { font-size: 18px; color: var(--burgundy); margin-bottom: 8px; }
+.kat-about h3 { font-size: 15px; font-weight: 800; margin: 14px 0 6px; color: var(--ink); }
+.kat-about p { margin: 0 0 8px; font-size: 14px; line-height: 1.75; color: var(--ink); }
+.kat-about ul { margin: 0 0 8px; padding-inline-start: 20px; }
+.kat-about li { font-size: 14px; line-height: 1.75; color: var(--mid); margin-bottom: 4px; }
+.kat-about a { color: var(--burgundy); font-weight: 700; }
