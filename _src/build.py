@@ -121,6 +121,30 @@ for p in CONF["projects"]:
           {"@context": "https://schema.org", "@type": "CreativeWork", "name": p["title_ar"], "description": p["summary_ar"], "image": [SITE + "/" + i for i in [p["cover"]] + p.get("images", [])], "creator": {"@id": SITE + "/#org"}, "about": cat.get("name_ar", "")}]
     write(f'/projects/{p["slug"]}/', page(f'/projects/{p["slug"]}/', s, p["title_ar"], p["summary_ar"] + " الخامات: " + p.get("finishes_ar", ""), [(cat.get("name_ar", ""), f'/collections/{p["category"]}/')] + nav, ld, p["cover"]))
     urls.append((f'/projects/{p["slug"]}/', "0.7"))
+# /materials/ was removed on the client's instruction; the old address must never show a 404,
+# so it resolves with an instant redirect to /collections/ (200 + meta refresh + JS + canonical).
+os.makedirs(OUT + "/materials", exist_ok=True)
+REDIRECT_TARGET = "/collections/"
+open(OUT + "/materials/index.html", "w").write(f"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>\u0627\u0644\u0627\u0646\u062a\u0642\u0627\u0644 \u0625\u0644\u0649 \u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a | {BRAND}</title>
+<link rel="canonical" href="{SITE}{REDIRECT_TARGET}">
+<meta http-equiv="refresh" content="0; url={REDIRECT_TARGET}">
+<script>location.replace("{REDIRECT_TARGET}");</script>
+<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#faf7f2;color:#3a3a3a;text-align:center;padding:24px}}a{{color:#6b1e2e}}</style>
+</head>
+<body>
+<div>
+<p>\u062c\u0627\u0631\u064a \u062a\u062d\u0648\u064a\u0644\u0643 \u0625\u0644\u0649 \u0635\u0641\u062d\u0629 \u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a\u2026</p>
+<p><a href="{REDIRECT_TARGET}">\u0627\u0636\u063a\u0637 \u0647\u0646\u0627 \u0644\u0648 \u0645\u0627 \u0627\u062a\u062d\u0648\u0644\u062a\u0634 \u062a\u0644\u0642\u0627\u0626\u064a\u064b\u0627</a></p>
+<p style="font-size:14px;color:#8a8a8a">Redirecting to our collections &middot; <a href="{REDIRECT_TARGET}">continue</a></p>
+</div>
+</body>
+</html>
+""")
 # 404 (GitHub Pages serves it for unknown paths; app renders from pathname)
 open(OUT + "/404.html", "w").write(page("/", {"t": "الصفحة غير موجودة | " + BRAND, "d": PAGES[""]["d"]}, "الصفحة غير موجودة", "", nav, []).replace('<link rel="canonical" href="' + SITE + '/">', '<meta name="robots" content="noindex">'))
 # sitemap + robots
