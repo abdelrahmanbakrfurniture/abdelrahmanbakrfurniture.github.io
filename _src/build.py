@@ -53,28 +53,36 @@ def crumbs(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 
 def page(path, s, h1, intro, links, ld, img=None):
-    url = SITE + path
+    lang = s.get("_lang", "ar")
+    ar_url = SITE + path
+    en_url = SITE + "/en" + path
+    url = en_url if lang == "en" else ar_url
+    title = s["te"] if lang == "en" else s["t"]
+    desc = s["de"] if lang == "en" else s["d"]
     img = SITE + "/" + (img or CONF["heroSlides"][0])
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     nos = "".join(f'<li><a href="{u}">{H.escape(n)}</a></li>' for n, u in links)
     return f'''<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="{lang}" dir="{'ltr' if lang == 'en' else 'rtl'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/">
-<title>{H.escape(s["t"])}</title>
-<meta name="description" content="{H.escape(s["d"])}">
-{('<meta name="keywords" content="' + H.escape(s["kw"]) + '">') if s.get("kw") else ''}
+<title>{H.escape(title)}</title>
+<meta name="description" content="{H.escape(desc)}">
+<link rel="alternate" hreflang="ar" href="{ar_url}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="x-default" href="{ar_url}">
+{('<meta name="keywords" content="' + H.escape(s[("kwe" if lang == "en" else "kw")]) + '">') if s.get("kwe" if lang == "en" else "kw") else ''}
 <link rel="canonical" href="{url}">
 <meta name="google-site-verification" content="Hvi4XxPfJghOKzs21mGfbKlbg3NJ7ZSS28cKUOulm2E">
 <meta name="theme-color" content="#6b1e2e">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ar_EG">
+<meta property="og:locale" content="{'en_US' if lang == 'en' else 'ar_EG'}">
 <meta property="og:site_name" content="Abdelrahman Bakr Furniture">
 <meta property="og:url" content="{url}">
-<meta property="og:title" content="{H.escape(s["t"])}">
-<meta property="og:description" content="{H.escape(s["d"])}">
+<meta property="og:title" content="{H.escape(title)}">
+<meta property="og:description" content="{H.escape(desc)}">
 <meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{FAV}">
@@ -103,10 +111,25 @@ HOME_INTRO = "مصنع أثاث حسب الطلب في القاهرة: مطاب�
 # home
 home_html = page("/", PAGES[""], "عبدالرحمن بكر فرنيتشر — مصنع أثاث حسب الطلب", HOME_INTRO, nav, [ORG])
 open(OUT + "/index.html", "w").write(home_html); urls.append(("/", "1.0"))
+
+# ── English site (/en/…) ──
+NAV_EN = [("Home", "/en/"), ("Collections", "/en/collections/"), ("Prices", "/en/prices/")] + [(CATS[c].get("name_en") or c, f"/en/collections/{c}/") for c in order if c in CATS] + [("Projects", "/en/projects/"), ("Factory", "/en/factory/"), ("Reviews", "/en/reviews/"), ("Contact", "/en/contact/")]
+HOME_INTRO_EN = "Custom furniture made in our own factory in Cairo: wooden kitchens, dressing rooms, modern bedrooms, dining and reception furniture built to measure. 363 projects, 7 years of experience, an 1,800 m² workshop. " + AREAS_EN
+
+def en(s):
+    d = dict(s); d["_lang"] = "en"; return d
+
+def write_en(path, s, h1, intro, links, ld, img=None):
+    write("/en" + path, page(path, en(s), h1, intro, links, ld, img))
+    urls.append(("/en" + path, "0.8"))
+
+write_en("/", PAGES[""], "Abdelrahman Bakr Furniture — Custom Furniture Factory in Cairo", HOME_INTRO_EN, NAV_EN, [ORG])
 for k in ["collections", "prices", "projects", "about", "difference", "factory", "faq", "reviews", "contact", "start"]:
     s = PAGES[k]; name = s["t"].split(" | ")[0]
     write(f"/{k}/", page(f"/{k}/", s, name, s["d"], nav, [crumbs([("الرئيسية", "/"), (name, f"/{k}/")])]))
     urls.append((f"/{k}/", "0.9" if k == "prices" else ("0.8" if k in ("collections", "projects") else "0.6")))
+    ename = s["te"].split(" | ")[0]
+    write_en(f"/{k}/", s, ename, s["de"], NAV_EN, [crumbs([("Home", "/en/"), (ename, f"/en/{k}/")])])
 urls.append(("/katining/", "0.7"))
 for c in order:
     if c not in CATS: continue
@@ -116,12 +139,19 @@ for c in order:
     cover = (CONF.get("categoryCovers") or {}).get(c) or (projs[0]["cover"] if projs else None)
     write(f"/collections/{c}/", page(f"/collections/{c}/", s, s["h1"], s["i"] + " " + AREAS_AR, links, [crumbs([("الرئيسية", "/"), ("التصنيفات", "/collections/"), (CATS[c]["name_ar"], f"/collections/{c}/")])], cover))
     urls.append((f"/collections/{c}/", "0.9"))
+    en_links = [(p["title_en"], f'/en/projects/{p["slug"]}/') for p in projs] + NAV_EN
+    en_name = CATS[c].get("name_en") or c
+    write_en(f"/collections/{c}/", s, s.get("h1e") or en_name, (s.get("ie") or s["de"]) + " " + AREAS_EN, en_links, [crumbs([("Home", "/en/"), ("Collections", "/en/collections/"), (en_name, f"/en/collections/{c}/")])], cover)
 for p in CONF["projects"]:
     s = SEO["p:" + p["slug"]]; cat = CATS.get(p["category"], {})
     ld = [crumbs([("الرئيسية", "/"), (cat.get("name_ar", ""), f'/collections/{p["category"]}/'), (p["title_ar"], f'/projects/{p["slug"]}/')]),
           {"@context": "https://schema.org", "@type": "CreativeWork", "name": p["title_ar"], "description": p["summary_ar"], "image": [SITE + "/" + i for i in [p["cover"]] + p.get("images", [])], "creator": {"@id": SITE + "/#org"}, "about": cat.get("name_ar", "")}]
     write(f'/projects/{p["slug"]}/', page(f'/projects/{p["slug"]}/', s, p["title_ar"], p["summary_ar"] + " الخامات: " + p.get("finishes_ar", ""), [(cat.get("name_ar", ""), f'/collections/{p["category"]}/')] + nav, ld, p["cover"]))
     urls.append((f'/projects/{p["slug"]}/', "0.7"))
+    en_cat = cat.get("name_en") or "Collections"
+    ld_en = [crumbs([("Home", "/en/"), (en_cat, f'/en/collections/{p["category"]}/'), (p["title_en"], f'/en/projects/{p["slug"]}/')]),
+             {"@context": "https://schema.org", "@type": "CreativeWork", "name": p["title_en"], "description": p["summary_en"], "image": [SITE + "/" + i for i in [p["cover"]] + p.get("images", [])], "creator": {"@id": SITE + "/#org"}, "about": en_cat}]
+    write_en(f'/projects/{p["slug"]}/', s, p["title_en"], p["summary_en"] + " Materials: " + p.get("finishes_en", ""), [(en_cat, f'/en/collections/{p["category"]}/')] + NAV_EN, ld_en, p["cover"])
 # /materials/ was removed on the client's instruction; the old address must never show a 404,
 # so it resolves with an instant redirect to /collections/ (200 + meta refresh + JS + canonical).
 os.makedirs(OUT + "/materials", exist_ok=True)

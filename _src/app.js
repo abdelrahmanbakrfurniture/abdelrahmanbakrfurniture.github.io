@@ -22,7 +22,8 @@
   const plex = 'style="font-family:Inter,sans-serif"';
   const isVid = (u) => /\.(mp4|webm)(\?|$)/i.test(u || "");
   const wa = (msg) => "https://wa.me/" + String(C.whatsapp).replace(/\D/g, "") + (msg ? "?text=" + encodeURIComponent(msg) : "");
-  const go = (path) => { const [p, q] = path.replace(/^\//, "").split("?"); const c = p.replace(/\/$/, ""); return "/" + (c ? c + "/" : "") + (q ? "?" + q : ""); };
+  let EN = false;
+  const go = (path) => { const [p, q] = path.replace(/^\//, "").split("?"); const c = p.replace(/\/$/, ""); return (EN ? "/en" : "") + "/" + (c ? c + "/" : "") + (q ? "?" + q : ""); };
   const arrow = '<span class="inline-block rtl:rotate-180" aria-hidden="true">→</span>';
   const WA_ICON = '<svg viewBox="0 0 32 32" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.1 3 3.46 8.63 3.46 15.57c0 2.22.58 4.38 1.68 6.29L3.36 28.4l6.7-1.76a12.5 12.5 0 0 0 5.98 1.52h.01c6.93 0 12.58-5.64 12.58-12.58S22.98 3 16.04 3Zm0 22.98h-.01a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.98 1.04 1.06-3.88-.25-.4a10.38 10.38 0 0 1-1.6-5.5c0-5.74 4.68-10.42 10.47-10.42 2.78 0 5.4 1.09 7.37 3.06a10.35 10.35 0 0 1 3.05 7.37c0 5.75-4.68 10.41-10.43 10.41Zm5.72-7.8c-.31-.16-1.85-.91-2.14-1.02-.29-.1-.5-.16-.7.16-.21.31-.8 1.01-.99 1.22-.18.21-.36.23-.68.08-.31-.16-1.32-.49-2.52-1.56-.93-.83-1.56-1.86-1.74-2.17-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.7-1.69-.96-2.31-.25-.61-.51-.53-.7-.54h-.6c-.21 0-.55.08-.83.39-.29.31-1.09 1.07-1.09 2.6s1.12 3.02 1.27 3.23c.16.21 2.2 3.36 5.33 4.71.75.32 1.33.51 1.78.66.75.24 1.43.2 1.97.12.6-.09 1.85-.76 2.11-1.49.26-.73.26-1.36.18-1.49-.08-.13-.28-.21-.6-.36Z"/></svg>';
 
@@ -721,7 +722,10 @@
 
   // ───────── router ─────────
   function render() {
-    const pathPart = location.pathname.replace(/^\/+/, "").replace(/index\.html$/, ""), qs = location.search.slice(1);
+    const raw = location.pathname.replace(/^\/+/, "").replace(/index\.html$/, "");
+    EN = /^en(\/|$)/.test(raw);
+    L = EN ? "en" : "ar";
+    const pathPart = EN ? raw.replace(/^en\/?/, "") : raw, qs = location.search.slice(1);
     const path = decodeURIComponent(pathPart.replace(/\/$/, ""));
     const q = new URLSearchParams(qs || "");
     const seg = path.split("/");
@@ -804,9 +808,8 @@
     }));
     document.body.style.overflow = "";
     document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
-      L = L === "ar" ? "en" : "ar";
-      try { localStorage.setItem("abf-lang", L); } catch (e) {}
-      const y = window.scrollY; render(); window.scrollTo(0, y);
+      const target = EN ? (location.pathname.replace(/^\/en/, "") || "/") + location.search : "/en" + location.pathname + location.search;
+      location.href = target;
     }));
     document.querySelectorAll("[data-noscroll]").forEach((a) => a.addEventListener("click", () => { try { sessionStorage.setItem("abf-noscroll", "1"); } catch (e) {} }));
     document.querySelectorAll("[data-track]").forEach((a) => a.addEventListener("click", () => track(a.dataset.track, { source: location.pathname })));
