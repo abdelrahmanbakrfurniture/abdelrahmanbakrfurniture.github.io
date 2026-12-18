@@ -1,0 +1,34 @@
+name: Build site
+on:
+  push:
+    paths:
+      - "_src/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build
+        run: cd _src && python3 build.py
+      - name: Commit generated site
+        run: |
+          git config user.name "site-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Build: regenerate site (Arabic + English /en pages)" || echo "no changes"
+          git push
+      - name: Trigger Pages build
+        continue-on-error: true
+        run: |
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds
