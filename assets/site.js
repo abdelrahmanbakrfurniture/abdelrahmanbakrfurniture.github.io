@@ -974,7 +974,7 @@ const SEO_AREAS = {"ar": "بنخدم القاهرة الكبرى: التجمع �
         <a href="/" class="shrink-0" aria-label="${esc(D[L].brand)}"><span class="logo-dark">${logo(false)}</span><span class="logo-light">${logo(true)}</span></a>
         <nav class="hidden items-center gap-7 xl:flex" aria-label="Main">${links.slice(1).map(([h, l]) => `<a href="${go(h)}" class="nav-link text-[13px] tracking-wide transition-colors${active(h) ? " is-active" : ""}">${esc(l)}</a>`).join("")}</nav>
         <div class="flex items-center gap-3">
-          <button type="button" data-lang class="nav-link hidden text-[13px] sm:inline">${esc(n.language)}</button>
+          <a href="${(EN ? "" : "/en") + "/" + (path ? path + "/" : "")}" data-lang class="nav-link hidden text-[13px] sm:inline">${esc(n.language)}</a>
           <a href="${go("start")}" class="hdr-cta hidden sm:inline-flex !px-5 !py-2.5">${esc(n.start)}</a>
           <a href="tel:${esc(C.phone)}" class="nav-link p-2" aria-label="${L === "ar" ? "اتصل بينا" : "Call us"}"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.3l1.5 3.8-2 1.3a12.5 12.5 0 0 0 6.6 6.6l1.3-2 3.8 1.5v2.3a2.5 2.5 0 0 1-2.7 2.5C11.6 19.9 5.1 13.4 4.1 6.2A2.5 2.5 0 0 1 6.6 3.5Z"/></svg></a>
           <button type="button" data-menu class="nav-link p-2 xl:hidden" aria-label="${esc(n.menu)}" aria-expanded="false"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -983,7 +983,7 @@ const SEO_AREAS = {"ar": "بنخدم القاهرة الكبرى: التجمع �
       <div id="mmenu" class="invisible fixed inset-x-0 top-[76px] bottom-0 bg-ivory opacity-0 transition-all duration-500 xl:hidden">
         <nav class="container-lux flex h-full flex-col justify-between overflow-y-auto py-8" aria-label="Mobile">
           <ul class="space-y-1">${links.map(([h, l]) => `<li><a href="${go(h)}" class="font-display block border-b border-sand/60 py-3.5 text-2xl ${active(h) ? "text-maroon" : "text-charcoal"}">${esc(l)}</a></li>`).join("")}</ul>
-          <div class="flex items-center justify-between gap-4 pt-6"><a href="${go("start")}" class="btn-primary flex-1">${esc(n.start)}</a><button type="button" data-lang class="btn-ghost">${esc(n.language)}</button></div>
+          <div class="flex items-center justify-between gap-4 pt-6"><a href="${go("start")}" class="btn-primary flex-1">${esc(n.start)}</a><a href="${(EN ? "" : "/en") + "/" + (path ? path + "/" : "")}" data-lang class="btn-ghost">${esc(n.language)}</a></div>
         </nav>
       </div>
     </header>`;
@@ -1101,10 +1101,6 @@ const SEO_AREAS = {"ar": "بنخدم القاهرة الكبرى: التجمع �
       setHdr();
     }));
     document.body.style.overflow = "";
-    document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
-      const target = EN ? (location.pathname.replace(/^\/en/, "") || "/") + location.search : "/en" + location.pathname + location.search;
-      location.href = target;
-    }));
     document.querySelectorAll("[data-noscroll]").forEach((a) => a.addEventListener("click", () => { try { sessionStorage.setItem("abf-noscroll", "1"); } catch (e) {} }));
     document.querySelectorAll("[data-track]").forEach((a) => a.addEventListener("click", () => track(a.dataset.track, { source: location.pathname })));
 
