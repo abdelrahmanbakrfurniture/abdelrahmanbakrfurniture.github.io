@@ -1,5 +1,6 @@
 import json, os, base64, subprocess, shutil, html as H
 from seo import PAGES, COLS, AREAS_AR, AREAS_EN, BRAND
+from home_sections import home_extra, GROUPS_AR, GROUPS_EN
 SITE = "https://abdelrahmanbakrfurniture.github.io"
 OUT = ".."
 css = open('out.css').read(); data = open('data.json').read(); cfg = open('config.js').read(); app = open('app.js').read()
@@ -52,7 +53,7 @@ ORG = {"@context": "https://schema.org", "@type": "FurnitureStore", "@id": SITE 
 def crumbs(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 
-def page(path, s, h1, intro, links, ld, img=None):
+def page(path, s, h1, intro, links, ld, img=None, extra=""):
     lang = s.get("_lang", "ar")
     ar_url = SITE + path
     en_url = SITE + "/en" + path
@@ -94,7 +95,7 @@ def page(path, s, h1, intro, links, ld, img=None):
 {lds}
 </head>
 <body>
-<div id="app"><main style="padding:120px 20px;max-width:900px;margin:auto"><h1>{H.escape(h1)}</h1><p>{H.escape(intro)}</p><ul>{nos}</ul></main></div>
+<div id="app"><main style="padding:120px 20px;max-width:900px;margin:auto"><h1>{H.escape(h1)}</h1><p>{H.escape(intro)}</p><ul>{nos}</ul></main>{extra}</div>
 <script src="/assets/site.js?v={ver}" defer></script>
 </body>
 </html>
@@ -110,7 +111,7 @@ nav = [("الرئيسية", "/"), ("التصنيفات", "/collections/"), ("ا�
 urls = []
 HOME_INTRO = "مصنع أثاث حسب الطلب في القاهرة: مطابخ خشب تفصيل، دريسنج روم، غرف نوم مودرن، سفرة وريسبشن وركنات بالمقاس من المصنع مباشرة. 363 مشروع و7 سنين خبرة ومصنع 1800 م². " + AREAS_AR
 # home
-home_html = page("/", PAGES[""], "عبدالرحمن بكر فرنيتشر — مصنع أثاث حسب الطلب", HOME_INTRO, nav, [ORG])
+home_html = page("/", PAGES[""], "عبدالرحمن بكر فرنيتشر — مصنع أثاث حسب الطلب", HOME_INTRO, nav, [ORG], extra=home_extra(GROUPS_AR, "ar"))
 open(OUT + "/index.html", "w").write(home_html); urls.append(("/", "1.0"))
 
 # ── English site (/en/…) ──
@@ -120,11 +121,11 @@ HOME_INTRO_EN = "Custom furniture made in our own factory in Cairo: wooden kitch
 def en(s):
     d = dict(s); d["_lang"] = "en"; return d
 
-def write_en(path, s, h1, intro, links, ld, img=None):
-    write("/en" + path, page(path, en(s), h1, intro, links, ld, img))
+def write_en(path, s, h1, intro, links, ld, img=None, extra=""):
+    write("/en" + path, page(path, en(s), h1, intro, links, ld, img, extra))
     urls.append(("/en" + path, "0.8"))
 
-write_en("/", PAGES[""], "Abdelrahman Bakr Furniture — Custom Furniture Factory in Cairo", HOME_INTRO_EN, NAV_EN, [ORG])
+write_en("/", PAGES[""], "Abdelrahman Bakr Furniture — Custom Furniture Factory in Cairo", HOME_INTRO_EN, NAV_EN, [ORG], extra=home_extra(GROUPS_EN, "en"))
 for k in ["collections", "prices", "projects", "about", "difference", "factory", "faq", "reviews", "contact", "start"]:
     s = PAGES[k]; name = s["t"].split(" | ")[0]
     write(f"/{k}/", page(f"/{k}/", s, name, s["d"], nav, [crumbs([("الرئيسية", "/"), (name, f"/{k}/")])]))

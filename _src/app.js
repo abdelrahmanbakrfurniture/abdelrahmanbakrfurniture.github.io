@@ -13,6 +13,8 @@
   let L = "ar";
   try { L = localStorage.getItem("abf-lang") === "en" ? "en" : "ar"; } catch (e) {}
   const app = document.getElementById("app");
+  const HOME_EXTRA = document.getElementById("home-extra");
+  if (HOME_EXTRA) HOME_EXTRA.remove();
 
   // ───────── helpers ─────────
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -747,6 +749,7 @@
     document.documentElement.lang = L;
     document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
     app.innerHTML = header(path) + `<main id="main">${body}</main>` + footer();
+    if (seg[0] === "" && HOME_EXTRA) document.getElementById("main").appendChild(HOME_EXTRA);
     // title
     let t = "";
     if (seg[0] === "projects" && seg[1]) { const p = PROJECTS.find((x) => x.slug === seg[1]); t = p ? tr(p, "title") : ""; }
