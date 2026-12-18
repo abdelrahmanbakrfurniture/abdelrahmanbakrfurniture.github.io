@@ -24,7 +24,7 @@ for p in CONF["projects"]:
     t = f'{p["title_ar"]} | {BRAND}'
     if len(t) > 60: t = f'{p["title_ar"]} | {SHORT}'
     te = f'{p["title_en"]} | Abdelrahman Bakr Furniture'
-    if len(te) > 65: te = f'{p["title_en"]} | Abdelrahman Bakr'
+    if len(te) > 70: te = f'{clip(p["title_en"], 70 - 31)} | Abdelrahman Bakr Furniture'
     d = clip(f'{p["summary_ar"]} {cat.get("name_ar","")} تفصيل من مصنع عبدالرحمن بكر فرنيتشر في القاهرة. اطلب معاينة وعرض سعر.', 158)
     de = clip(f'{p["summary_en"]} Built in our own factory.', 155)
     SEO["p:" + p["slug"]] = dict(t=t, d=d, te=te, de=de, img=p.get("cover", ""))
@@ -40,14 +40,14 @@ open(f"{OUT}/assets/site.css", "w").write(css)
 open(f"{OUT}/assets/site.js", "w").write(js)
 ver = str(abs(hash(css + js)) % 10**8)
 
-ORG = {"@context": "https://schema.org", "@type": "FurnitureStore", "@id": SITE + "/#org", "name": "Abdelrahman Bakr Furniture", "alternateName": ["عبدالرحمن بكر فرنيتشر", "عبد الرحمن بكر للأثاث"],
+ORG = {"@context": "https://schema.org", "@type": "FurnitureStore", "@id": SITE + "/#org", "name": "Abdelrahman Bakr Furniture", "alternateName": ["عبدالرحمن بكر فرنيتشر", "عبد الرحمن بكر للأثاث", "Abdelrahman Bakr", "ABF Furniture"], "brand": {"@type": "Brand", "name": "Abdelrahman Bakr Furniture", "alternateName": "عبدالرحمن بكر فرنيتشر"},
        "url": SITE + "/", "logo": SITE + "/brand/logo-h-burgundy.svg", "image": SITE + "/" + CONF["heroSlides"][0],
        "description": PAGES[""]["d"], "slogan": "Crafted to Fit Your Life.", "telephone": "+201111262632",
        "address": {"@type": "PostalAddress", "streetAddress": "شارع 9 بجوار الركن الرياضي، المول الجديد رقم 7971", "addressLocality": "المقطم", "addressRegion": "القاهرة", "addressCountry": "EG"},
        "areaServed": ["التجمع الخامس", "القاهرة الجديدة", "المقطم", "مدينتي", "الرحاب", "العاصمة الإدارية الجديدة", "الشيخ زايد", "6 أكتوبر"],
        "sameAs": [u for u in [CONF["contact"].get("facebook"), CONF["contact"].get("instagram"), CONF["contact"].get("tiktok")] if u],
        "knowsAbout": ["مطابخ خشب تفصيل", "دريسنج روم", "غرف نوم مودرن", "أثاث حسب الطلب", "custom kitchens", "dressing rooms"],
-       "parentOrganization": {"@type": "Organization", "name": "Abdelrahman Bakr Group"}}
+       "parentOrganization": {"@type": "Organization", "name": "Abdelrahman Bakr Group", "sameAs": ["https://www.linkedin.com/company/abdelrahman-bakr-designs"]}}
 
 def crumbs(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}

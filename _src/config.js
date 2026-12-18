@@ -10,7 +10,7 @@ const CONFIG = {
     phone: "+201111262632",
     email: "info@abdelrahmanbakr.com",
     instagram: "https://www.instagram.com/a.bakr.furniture/",
-    facebook: "https://www.facebook.com/share/1A5MZWpJp7/",
+    facebook: "https://www.facebook.com/people/Abdelrahman-Bakr-Furniture/61572238992202/",
     tiktok: "",                       // ضيف لينك التيك توك هنا — فاضي = مش بيظهر
     // مقر الشركة
     address_ar: "المقطم، شارع 9 بجوار الركن الرياضي، المول الجديد رقم 7971",
