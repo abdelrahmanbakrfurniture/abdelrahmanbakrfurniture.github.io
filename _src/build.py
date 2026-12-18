@@ -67,6 +67,7 @@ def page(path, s, h1, intro, links, ld, img=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <base href="/">
 <title>{H.escape(title)}</title>
 <meta name="description" content="{H.escape(desc)}">
