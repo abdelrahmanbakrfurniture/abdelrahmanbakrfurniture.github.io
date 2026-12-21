@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # one-off: pull the factory tour video into videos/ so the site can serve it
       - name: Fetch factory tour video (one-off)
         run: |
           mkdir -p videos
