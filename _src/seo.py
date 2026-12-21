@@ -40,7 +40,7 @@ PAGES = {
     te="FAQ: Custom Furniture | Abdelrahman Bakr Furniture", de="Answers about custom sizes and materials, production time, our 5 to 10 year warranty, factory visits, delivery and installation."),
   "reviews": dict(t="آراء العملاء | " + BRAND, d="اسمع من عملاء عبدالرحمن بكر فرنيتشر عن تجربتهم في تفصيل المطابخ والدريسنج وغرف النوم والريسبشن، بفيديوهات حقيقية من بيوتهم بعد التركيب.",
     te="Client Reviews | Abdelrahman Bakr Furniture", de="Hear from our clients about their custom kitchens, dressing rooms, bedrooms and reception, in videos from their homes."),
-  "contact": dict(t="تواصل معنا – المعرض والمكتب بالمقطم | " + BRAND, d="زورنا في المعرض والمكتب بالمقطم، شارع 9 بجوار الركن الرياضي، أو كلمنا واتساب 01111262632. المصنع في القناطر الخيرية. اطلب معاينة وعرض سعر.",
+  "contact": dict(t="تواصل معنا – المعرض والشركة بالمقطم | " + BRAND, d="زورنا في المعرض والشركة بالمقطم، شارع 9 بجوار الركن الرياضي، أو كلمنا واتساب 01111262632. المصنع في القناطر الخيرية. اطلب معاينة وعرض سعر.",
     te="Contact Us – Showroom & Office in Mokattam | Abdelrahman Bakr Furniture", de="Visit our showroom and office in Mokattam, Street 9, or message us on WhatsApp. Our factory is in El Qanater El Khayreya. Request a site visit and quote."),
   "start": dict(t="اطلب معاينة وعرض سعر | " + BRAND, d="ابدأ مشروعك: قولنا المكان والمقاسات والستايل، ومهندس من فريقنا يتواصل معاك لمعاينة وعرض سعر للمطبخ أو الدريسنج أو غرفة النوم.",
     te="Request a Site Visit & Quote | Abdelrahman Bakr Furniture", de="Start your project: tell us the space, size and style and one of our engineers will contact you for a site visit and quote."),
