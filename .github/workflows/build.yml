@@ -19,6 +19,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Fetch factory tour video (one-off)
+        run: |
+          mkdir -p videos
+          if [ ! -s videos/factory-tour-1080.mp4 ]; then
+            curl -sL --fail -o videos/factory-tour-1080.mp4 "https://drive.usercontent.google.com/download?id=1KVnhiTjfXzrtcure_OOlB-GpBRPYrvQF&export=download&confirm=t"
+          fi
+          ls -la videos/
       - name: Build
         run: cd _src && python3 build.py
       - name: Commit generated site
