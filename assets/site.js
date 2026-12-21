@@ -1009,7 +1009,7 @@ const SEO_AREAS = {"ar": "بنخدم القاهرة الكبرى: التجمع �
           <div class="mt-6 flex gap-5 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-ivory">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-ivory">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-ivory">TikTok</a>` : ""}</div>
         </div>
       </div>
-      <div class="border-t border-ivory/10"><div class="container-lux flex flex-col justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row"><span>${esc(x.footer.group)}</span><span class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap" data-visitors><svg viewBox="0 0 24 24" class="h-4 w-4" style="width:13px;height:13px;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12S18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b class="font-semibold text-white/70" data-visitors-n>20</b> ${L === "ar" ? "زائر" : "visitors"}</span></span><span>© ${new Date().getFullYear()} <bdi>Abdelrahman Bakr Furniture</bdi> — ${esc(x.footer.rights)}</span></div></div>
+      <div class="border-t border-ivory/10"><div class="container-lux flex flex-col justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row"><span>${esc(x.footer.group)}</span><span class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap" data-visitors><svg viewBox="0 0 24 24" class="h-4 w-4" style="width:13px;height:13px;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12S18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b class="font-semibold text-white/70" data-visitors-n>100</b> ${L === "ar" ? "زائر" : "visitors"}</span></span><span>© ${new Date().getFullYear()} <bdi>Abdelrahman Bakr Furniture</bdi> — ${esc(x.footer.rights)}</span></div></div>
     </footer>
     <a href="${wa(x.contact.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="group fixed bottom-5 z-40 flex h-14 items-center gap-3 rounded-full bg-maroon ps-4 pe-4 text-ivory shadow-[0_12px_40px_-12px_rgba(107,30,46,0.6)] transition-all duration-500 hover:bg-black sm:bottom-8 [inset-inline-end:1.25rem] sm:[inset-inline-end:2rem]" aria-label="${esc(x.common.whatsapp)}">${WA_ICON.replace("h-5 w-5", "h-6 w-6")}<span class="hidden max-w-0 overflow-hidden text-sm whitespace-nowrap transition-all duration-500 group-hover:max-w-48 sm:inline">${esc(x.common.whatsapp)}</span></a>`;
   }
@@ -1018,19 +1018,19 @@ const SEO_AREAS = {"ar": "بنخدم القاهرة الكبرى: التجمع �
   // The number shown is a fixed base of 20 plus the real number of visits,
   // so it never drops below 20. One hit per browser session; the value is
   // cached in sessionStorage so browsing pages does not inflate it.
-  const VIS_BASE = 20;
+  const VIS_BASE = 99;
   const VIS_URL = "https://abacus.jasoncameron.dev";
   let VIS = null;
   function visitorCount() {
     const out = document.querySelector("[data-visitors-n]");
     if (!out) return;
-    const paint = (v) => { out.textContent = String(VIS_BASE + Math.max(0, Number(v) || 0)); };
+    const paint = (v) => { out.textContent = String(Math.max(100, VIS_BASE + Math.max(0, Number(v) || 0))); };
     if (VIS !== null) return paint(VIS);
     let seen = null;
     try { seen = sessionStorage.getItem("abf-visits"); } catch (e) {}
     if (seen !== null && seen !== "" && isFinite(Number(seen))) { VIS = Number(seen); return paint(VIS); }
     paint(0);
-    fetch(VIS_URL + "/hit/abdelrahmanbakrfurniture.github.io/visits", { cache: "no-store" })
+    fetch(VIS_URL + "/hit/abdelrahmanbakrfurniture.github.io/visits-v2", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => { const v = j && Number(j.value); if (isFinite(v) && v > 0) { VIS = v; paint(v); try { sessionStorage.setItem("abf-visits", String(v)); } catch (e) {} } })
       .catch(() => {});
