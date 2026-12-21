@@ -594,6 +594,13 @@
   function factory() {
     const f = d().factory;
     return `${pageHero(f.eyebrow, f.title, f.lead)}
+    ${(CONFIG.factoryVideo && CONFIG.factoryVideo.src) ? `<section class="bg-burgundy-deep py-20 text-ivory md:py-28"><div class="container-lux grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">${eyebrow(L === "ar" ? "جوّه المصنع" : "Inside the factory", "mb-5 text-white")}<h2 class="h-section !text-ivory">${esc(L === "ar" ? "شوف المصنع بعينك" : "See the factory for yourself")}</h2><p class="lead mt-5 !text-white/80">${esc(L === "ar" ? "جولة جوّه مصنعنا في القناطر الخيرية: القطع والتجميع والتنجيد، وكل مرحلة بتعدّي على عين مهندسينا قبل ما تطلع للتركيب." : "A walk through our factory in El Qanater El Khayreya: cutting, assembly and upholstery, every stage checked by our engineers before it leaves for installation.")}</p></div>
+      <div class="lg:col-span-5"><div class="fv-wrap mx-auto max-w-md">
+        <video poster="${esc(CONFIG.factoryVideo.poster || "")}" controls playsinline preload="metadata" aria-label="${esc(L === "ar" ? "جولة جوّه مصنع عبدالرحمن بكر فرنيتشر" : "Factory tour, Abdelrahman Bakr Furniture")}"><source src="${esc(CONFIG.factoryVideo.src)}" type="video/mp4"></video>
+        <button type="button" class="fv-play" data-fv-play aria-label="${esc(L === "ar" ? "شغّل فيديو المصنع" : "Play the factory tour")}"><span class="fv-play-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+      </div></div>
+    </div></section>` : ""}
     <section class="py-24 md:py-32"><div class="container-lux grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
       ${f.stages.map((s, i) => R(`<div class="img-zoom relative overflow-hidden ${i === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}">${media((CONFIG.factoryPhotos || [])[i], s, i % 3 === 0 ? "dark" : "light", "Stage " + pad(i + 1))}</div><div class="mt-4 flex items-baseline gap-4 border-t border-sand pt-4"><span class="text-xs text-wood" ${plex}>${pad(i + 1)}</span><h2 class="font-display text-xl text-charcoal">${esc(s)}</h2></div>`, i === 0 ? "sm:col-span-2 lg:col-span-2" : "", (i % 3) * 100)).join("")}
     </div><div class="container-lux mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-sand/70 pt-8"><p class="text-stone">${esc((L === "ar" ? "المصنع في " : "Factory: ") + (L === "ar" ? C.factory_address_ar : C.factory_address_en))}</p><a href="${go("contact?kind=visit")}" class="btn-dark">${esc(f.visit)}</a></div></section>${ctaBand()}`;
@@ -652,7 +659,7 @@
     const cards = [
       ["☏", c.call, C.phone, "tel:" + C.phone, true],
       ["✉", c.email, C.email, "mailto:" + C.email, true],
-      ["⌖", L === "ar" ? "المعرض والشركة" : "Showroom & company", L === "ar" ? C.address_ar : C.address_en, C.maps_url, false, c.openMaps],
+      ["⌖", L === "ar" ? "المعرض والمكتب" : "Showroom & office", L === "ar" ? C.address_ar : C.address_en, C.maps_url, false, c.openMaps],
       ...(C.factory_address_ar ? [["⌂", L === "ar" ? "المصنع" : "Factory", L === "ar" ? C.factory_address_ar : C.factory_address_en, C.factory_maps_url, false, c.openMaps]] : []),
       ["◷", c.hours, L === "ar" ? C.hours_ar : C.hours_en, "", false],
     ];
@@ -709,13 +716,13 @@
           <ul class="space-y-3 text-sm">
             <li><a href="${wa(x.contact.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="text-white/80 hover:text-ivory">${esc(x.contact.whatsapp)}: <span dir="ltr">${esc(C.phone)}</span></a></li>
             <li><a href="mailto:${esc(C.email)}" class="text-white/80 hover:text-ivory">${esc(C.email)}</a></li>
-            <li class="text-white/80"><a href="${esc(C.maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المعرض والشركة: " : "Showroom & company: "}</span>${esc(L === "ar" ? C.address_ar : C.address_en)}</a></li>
+            <li class="text-white/80"><a href="${esc(C.maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المعرض والمكتب: " : "Showroom & office: "}</span>${esc(L === "ar" ? C.address_ar : C.address_en)}</a></li>
             ${C.factory_address_ar ? `<li class="text-white/80"><a href="${esc(C.factory_maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المصنع: " : "Factory: "}</span>${esc(L === "ar" ? C.factory_address_ar : C.factory_address_en)}</a></li>` : ""}<li class="text-white/60">${esc(L === "ar" ? C.hours_ar : C.hours_en)}</li>
           </ul>
           <div class="mt-6 flex gap-5 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-ivory">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-ivory">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-ivory">TikTok</a>` : ""}</div>
         </div>
       </div>
-      <div class="border-t border-ivory/10"><div class="container-lux grid gap-2 py-6 text-center text-xs text-white/50 sm:grid-cols-3 sm:items-center"><span class="sm:justify-self-start">${esc(x.footer.group)}</span><span class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap sm:justify-self-center" data-visitors><svg viewBox="0 0 24 24" class="h-4 w-4" style="width:13px;height:13px;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12S18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b class="font-semibold text-white/70" data-visitors-n>100</b> ${L === "ar" ? "زائر" : "visitors"}</span></span><span class="sm:justify-self-end">© ${new Date().getFullYear()} <bdi>Abdelrahman Bakr Furniture</bdi> — ${esc(x.footer.rights)}</span></div></div>
+      <div class="border-t border-ivory/10"><div class="container-lux flex flex-col justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row"><span>${esc(x.footer.group)}</span><span class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap" data-visitors><svg viewBox="0 0 24 24" class="h-4 w-4" style="width:13px;height:13px;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12S18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b class="font-semibold text-white/70" data-visitors-n>20</b> ${L === "ar" ? "زائر" : "visitors"}</span></span><span>© ${new Date().getFullYear()} <bdi>Abdelrahman Bakr Furniture</bdi> — ${esc(x.footer.rights)}</span></div></div>
     </footer>
     <a href="${wa(x.contact.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="group fixed bottom-5 z-40 flex h-14 items-center gap-3 rounded-full bg-maroon ps-4 pe-4 text-ivory shadow-[0_12px_40px_-12px_rgba(107,30,46,0.6)] transition-all duration-500 hover:bg-black sm:bottom-8 [inset-inline-end:1.25rem] sm:[inset-inline-end:2rem]" aria-label="${esc(x.common.whatsapp)}">${WA_ICON.replace("h-5 w-5", "h-6 w-6")}<span class="hidden max-w-0 overflow-hidden text-sm whitespace-nowrap transition-all duration-500 group-hover:max-w-48 sm:inline">${esc(x.common.whatsapp)}</span></a>`;
   }
@@ -724,19 +731,19 @@
   // The number shown is a fixed base of 20 plus the real number of visits,
   // so it never drops below 20. One hit per browser session; the value is
   // cached in sessionStorage so browsing pages does not inflate it.
-  const VIS_BASE = 99;
+  const VIS_BASE = 20;
   const VIS_URL = "https://abacus.jasoncameron.dev";
   let VIS = null;
   function visitorCount() {
     const out = document.querySelector("[data-visitors-n]");
     if (!out) return;
-    const paint = (v) => { out.textContent = String(Math.max(100, VIS_BASE + Math.max(0, Number(v) || 0))); };
+    const paint = (v) => { out.textContent = String(VIS_BASE + Math.max(0, Number(v) || 0)); };
     if (VIS !== null) return paint(VIS);
     let seen = null;
     try { seen = sessionStorage.getItem("abf-visits"); } catch (e) {}
     if (seen !== null && seen !== "" && isFinite(Number(seen))) { VIS = Number(seen); return paint(VIS); }
     paint(0);
-    fetch(VIS_URL + "/hit/abdelrahmanbakrfurniture.github.io/visits-v2", { cache: "no-store" })
+    fetch(VIS_URL + "/hit/abdelrahmanbakrfurniture.github.io/visits", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => { const v = j && Number(j.value); if (isFinite(v) && v > 0) { VIS = v; paint(v); try { sessionStorage.setItem("abf-visits", String(v)); } catch (e) {} } })
       .catch(() => {});
@@ -939,6 +946,22 @@
     document.body.appendChild(bar);
   }
 
+  document.addEventListener("play", (e) => {
+    const v = e.target;
+    if (!v || v.tagName !== "VIDEO") return;
+    const w = v.closest(".fv-wrap");
+    if (w) w.classList.add("is-playing");
+  }, true);
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fv-play]");
+    if (!b) return;
+    const w = b.closest(".fv-wrap"), v = w && w.querySelector("video");
+    if (!v) return;
+    e.preventDefault();
+    v.controls = true;
+    w.classList.add("is-playing");
+    const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+  });
   window.addEventListener("popstate", onRoute);
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");
