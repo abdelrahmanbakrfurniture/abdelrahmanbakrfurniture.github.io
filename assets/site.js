@@ -37,7 +37,7 @@ const CONFIG = {
   videos: [],
 
   /* فيديو المصنع — بيظهر في صفحة المصنع بس. لو فاضي، السكشن مش بيظهر */
-  factoryVideo: { src: "videos/factory-tour-1080.mp4", poster: "videos/factory-tour-poster.webp" },
+  factoryVideo: { src: "", poster: "videos/factory-tour-poster.webp" }, // مؤقتًا: السكشن بيظهر أول ما ملف الفيديو يتحط في videos/
 
   // ترتيب التصنيفات حسب الأهمية (أول 3 بيظهروا في الواجهة الرئيسية)
   categoryOrder: ["kitchens", "dressing-rooms", "master-bedrooms", "dining-rooms", "living-rooms", "sofas", "kids-bedrooms", "tv-units", "offices", "custom-furniture"],
