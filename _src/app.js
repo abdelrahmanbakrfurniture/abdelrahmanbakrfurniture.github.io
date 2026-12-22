@@ -418,7 +418,13 @@
     return `${pageHero(a.eyebrow, a.title, a.lead)}
     <section class="py-24 md:py-32"><div class="container-lux grid gap-14 lg:grid-cols-12">
       ${R(media(CONFIG.aboutImage, a.title, "dark", "Abdelrahman Bakr Group"), "relative aspect-[4/5] overflow-hidden lg:col-span-5")}
-      <div class="space-y-6 lg:col-span-6 lg:col-start-7">${a.body.map((p, i) => R(`<p class="${i === 0 ? "font-display text-2xl leading-relaxed text-charcoal" : "lead"}">${esc(p)}</p>`, "", i * 80)).join("")}</div>
+      <div class="space-y-6 lg:col-span-6 lg:col-start-7">
+        ${R(`<h2 class="font-display text-3xl text-charcoal">${esc(a.storyTitle)}</h2><p class="lead">${esc(a.story)}</p>`, "", 0)}
+        ${a.body.map((p, i) => R(`<p class="${i === 0 ? "font-display text-2xl leading-relaxed text-charcoal" : "lead"}">${esc(p)}</p>`, "", (i + 1) * 80)).join("")}
+      </div>
+    </div></section>
+    <section class="bg-burgundy py-20 text-white md:py-24"><div class="container-lux grid gap-10 md:grid-cols-2">
+      ${a.identity.map((item, i) => R(`<h3 class="font-display text-3xl text-ivory">${esc(item.title)}</h3><p class="mt-5 leading-8 text-white/80">${esc(item.body)}</p>`, "border-t border-white/20 pt-6", i * 80)).join("")}
     </div></section>
     <section class="border-y border-sand/70 bg-cream/40"><div class="container-lux py-24">
       ${R(eyebrow(a.pillarsTitle, "mb-12"))}
@@ -716,6 +722,7 @@
         <div class="md:col-span-4">${eyebrow(x.footer.contact, "mb-6 text-white/60")}
           <ul class="space-y-3 text-sm">
             <li><a href="${wa(x.contact.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="text-white/80 hover:text-ivory">${esc(x.contact.whatsapp)}: <span dir="ltr">${esc(C.phone)}</span></a></li>
+            ${C.second_phone_tel && C.second_phone_whatsapp ? `<li class="text-white/80"><span class="text-white/50">رقم تاني: </span><a href="tel:${esc(C.second_phone_tel)}" class="hover:text-ivory" dir="ltr">${esc(C.second_phone_display)}</a><span class="text-white/50"> · </span><a href="https://wa.me/${esc(C.second_phone_whatsapp)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="hover:text-ivory">واتساب</a></li>` : ""}
             <li><a href="mailto:${esc(C.email)}" class="text-white/80 hover:text-ivory">${esc(C.email)}</a></li>
             <li class="text-white/80"><a href="${esc(C.maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المعرض والمكتب: " : "Showroom & office: "}</span>${esc(L === "ar" ? C.address_ar : C.address_en)}</a></li>
             ${C.factory_address_ar ? `<li class="text-white/80"><a href="${esc(C.factory_maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المصنع: " : "Factory: "}</span>${esc(L === "ar" ? C.factory_address_ar : C.factory_address_en)}</a></li>` : ""}<li class="text-white/60">${esc(L === "ar" ? C.hours_ar : C.hours_en)}</li>

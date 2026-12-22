@@ -8,6 +8,9 @@ const CONFIG = {
   contact: {
     whatsapp: "201111262632",          // دولي بدون + أو أصفار
     phone: "+201111262632",
+    second_phone_display: "01103355875",
+    second_phone_tel: "+201103355875",
+    second_phone_whatsapp: "201103355875",
     email: "info@abdelrahmanbakr.com",
     instagram: "https://www.instagram.com/a.bakr.furniture/",
     facebook: "https://www.facebook.com/people/Abdelrahman-Bakr-Furniture/61572238992202/",
@@ -270,6 +273,7 @@ const CONFIG = {
     {"slug": "dark-wood-interior-doors", "category": "custom-furniture", "title_ar": "أبواب داخلية بدرجات خشب داكن", "title_en": "Dark Timber-Toned Interior Doors", "summary_ar": "أبواب داخلية داكنة بخطوط بسيطة وإضاءة محيطية عند السقف.", "summary_en": "Simple dark interior doors beneath ceiling perimeter lighting.", "style": "modern", "cover": "images/projects/dark-wood-interior-doors-e950fbb47b.webp", "images": [], "details": [], "drawings": [], "video": ""},
     {"slug": "round-wood-dining-soft-chairs", "category": "dining-rooms", "title_ar": "سفرة خشب مستديرة بكراسي منجدة", "title_en": "Round Timber Dining Set with Upholstered Chairs", "summary_ar": "ترابيزة مستديرة وكراسي منجدة بألوان دافئة.", "summary_en": "A round table paired with warm-toned upholstered chairs.", "style": "contemporary", "cover": "images/projects/round-wood-dining-soft-chairs-3094f22e82.webp", "images": [], "details": [], "drawings": [], "video": ""},
     {"slug": "upholstered-bed-sage-bench", "category": "master-bedrooms", "title_ar": "غرفة نوم بسرير منجد وبنش أخضر", "title_en": "Upholstered Bedroom with Sage Bench", "summary_ar": "سرير منجد بدرجات فاتحة مع بنش أخضر وإضاءة محيطية دافئة.", "summary_en": "A light upholstered bed and sage bench with warm perimeter lighting.", "style": "contemporary", "cover": "images/projects/upholstered-bed-sage-bench-f014e293f4.webp", "images": ["images/projects/upholstered-bed-sage-bench-d7255691bf.webp", "images/projects/upholstered-bed-sage-bench-695870b688.webp"], "details": [], "drawings": [], "video": ""},
+    {"slug": "previous-kitchen-work-01", "category": "kitchens", "title_ar": "مطبخ من الأعمال السابقة", "title_en": "Previous Kitchen Project", "summary_ar": "من الأعمال السابقة للمطابخ.", "summary_en": "One of our previous kitchen projects.", "style": "modern", "cover": "images/projects/previous-kitchen-work-01.webp", "images": ["images/projects/previous-kitchen-work-02.webp", "images/projects/previous-kitchen-work-03.webp", "images/projects/previous-kitchen-work-04.webp", "images/projects/previous-kitchen-work-05.webp"], "details": [], "drawings": [], "video": ""},
   ],
 
 
