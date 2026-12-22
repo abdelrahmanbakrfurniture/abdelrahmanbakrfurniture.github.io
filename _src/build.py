@@ -139,11 +139,11 @@ for c in order:
     projs = [p for p in CONF["projects"] if p["category"] == c]
     links = [(p["title_ar"], f'/projects/{p["slug"]}/') for p in projs] + nav
     cover = (CONF.get("categoryCovers") or {}).get(c) or (projs[0]["cover"] if projs else None)
-    write(f"/collections/{c}/", page(f"/collections/{c}/", s, s["h1"], s["i"] + " " + AREAS_AR, links, [crumbs([("الرئيسية", "/"), ("التصنيفات", "/collections/"), (CATS[c]["name_ar"], f"/collections/{c}/")])], cover))
+    write(f"/collections/{c}/", page(f"/collections/{c}/", s, s["h1"], s["i"] + " " + AREAS_AR, links, [crumbs([("الرئيسية", "/"), ("التصنيفات", "/collections/"), (CATS[c]["name_ar"], f"/collections/{c}/")])], cover, extra=s.get("body", "")))
     urls.append((f"/collections/{c}/", "0.9"))
     en_links = [(p["title_en"], f'/en/projects/{p["slug"]}/') for p in projs] + NAV_EN
     en_name = CATS[c].get("name_en") or c
-    write_en(f"/collections/{c}/", s, s.get("h1e") or en_name, (s.get("ie") or s["de"]) + " " + AREAS_EN, en_links, [crumbs([("Home", "/en/"), ("Collections", "/en/collections/"), (en_name, f"/en/collections/{c}/")])], cover)
+    write_en(f"/collections/{c}/", s, s.get("h1e") or en_name, (s.get("ie") or s["de"]) + " " + AREAS_EN, en_links, [crumbs([("Home", "/en/"), ("Collections", "/en/collections/"), (en_name, f"/en/collections/{c}/")])], cover, extra=s.get("bodye", ""))
 for p in CONF["projects"]:
     s = SEO["p:" + p["slug"]]; cat = CATS.get(p["category"], {})
     ld = [crumbs([("الرئيسية", "/"), (cat.get("name_ar", ""), f'/collections/{p["category"]}/'), (p["title_ar"], f'/projects/{p["slug"]}/')]),
