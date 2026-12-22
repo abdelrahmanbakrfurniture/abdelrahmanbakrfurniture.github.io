@@ -34,12 +34,24 @@ def home_extra(groups, lang):
         head2 = "Abdelrahman Bakr Furniture factory"; body2 = "Our 1,800 m² factory in El Qanater El Khayreya cuts, assembles and checks every piece before it leaves for installation. We run our own cutting optimisation (katining) system to plan each unit's parts, reduce waste and price materials accurately."
         head3 = "Areas we serve"; body3 = AREAS_EN
         head4 = "Frequently asked questions"
+        head_plan = "We plan before we build"
+        intro_plan = "Every piece starts with a measured 2D drawing of your room, then a 3D preview so you see the unit, the materials and the lighting in place before it reaches the factory."
+        cap2d = "2D working drawing: dimensions, furniture layout and electrical points, settled before cutting."
+        cap3d = "3D preview: the finished shape, materials and lighting, approved before production."
+        alt2d = "2D furniture layout drawing of an apartment with every room and dimension"
+        alt3d = "3D render of a dining room with a wood table, upholstered chairs and a lit wall unit"
         link_f, link_k = "Inside the factory", "Katining system"
     else:
         head1 = "اللي بنعمله"; intro1 = "عبدالرحمن بكر فرنيتشر مصنع أثاث تفصيل في القاهرة، وكل قطعة بنبيعها بتتصمم وتتصنع وتتركّب بفريقنا."
         head2 = "مصنع عبدالرحمن بكر فرنيتشر"; body2 = "مصنعنا على مساحة 1,800 م² في القناطر الخيرية، بنقطع ونجمّع ونراجع كل قطعة قبل ما تطلع للتركيب. وبنستخدم نظام الكاتينج بتاعنا لتخطيط قطع كل وحدة وتقليل الهالك وضبط تكلفة الخامات."
         head3 = "المناطق اللي بنخدمها"; body3 = AREAS_AR
         head4 = "أسئلة شائعة"
+        head_plan = "بنخطط قبل ما نصنّع"
+        intro_plan = "كل وحدة بتبدأ بمخطط تنفيذي بمقاسات أوضتك، وبعده معاينة 3D تشوف فيها القطعة والخامات والإضاءة في مكانها قبل ما تدخل المصنع."
+        cap2d = "مخطط تنفيذي 2D: المقاسات وتوزيع الفرش ونقاط الكهرباء، بنحسمها قبل القص."
+        cap3d = "معاينة 3D: الشكل النهائي والخامات والإضاءة، بتتعتمد قبل التصنيع."
+        alt2d = "مخطط تنفيذي ثنائي الأبعاد لشقة بكل أوضها ومقاساتها"
+        alt3d = "معاينة ثلاثية الأبعاد لسفرة بترابيزة خشب وكراسي منجدة ووحدة إضاءة"
         link_f, link_k = "جوّه المصنع", "نظام الكاتينج"
     return f'''<div id="home-extra" class="border-t border-sand/70">
 <section class="py-16 md:py-24"><div class="container-lux">
@@ -47,6 +59,14 @@ def home_extra(groups, lang):
 <p class="mt-3 max-w-3xl text-base leading-relaxed text-charcoal/80">{H.escape(intro1)}</p>
 <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{cards}</div>
 <p class="mt-8 text-sm"><a href="/{'en/' if en else ''}collections/" class="text-maroon underline">{'See all collections' if en else 'شوف كل التصنيفات'}</a></p>
+</div></section>
+<section id="plan" class="py-16 md:py-24"><div class="container-lux">
+<h2 class="font-display text-3xl text-charcoal sm:text-4xl">{H.escape(head_plan)}</h2>
+<p class="mt-3 max-w-3xl text-base leading-relaxed text-charcoal/80">{H.escape(intro_plan)}</p>
+<div class="mt-10 grid gap-8 sm:grid-cols-2">
+<figure><div class="overflow-hidden border border-sand bg-cream"><img src="/images/2d-plan-d7fbdfa44f.webp" alt="{H.escape(alt2d)}" width="1600" height="1000" class="h-auto w-full" loading="lazy" decoding="async"></div><figcaption class="mt-3 text-sm leading-relaxed text-charcoal/80">{H.escape(cap2d)}</figcaption></figure>
+<figure><div class="overflow-hidden border border-sand bg-cream"><img src="/images/3d-render-ebe013082e.webp" alt="{H.escape(alt3d)}" width="1600" height="1000" class="h-auto w-full" loading="lazy" decoding="async"></div><figcaption class="mt-3 text-sm leading-relaxed text-charcoal/80">{H.escape(cap3d)}</figcaption></figure>
+</div>
 </div></section>
 <section class="bg-cream py-16 md:py-24"><div class="container-lux grid gap-10 md:grid-cols-2">
 <div><h2 class="font-display text-3xl text-charcoal sm:text-4xl">{H.escape(head2)}</h2>
