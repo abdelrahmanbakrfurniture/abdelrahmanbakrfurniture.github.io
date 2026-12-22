@@ -29,6 +29,25 @@
   const arrow = '<span class="inline-block rtl:rotate-180" aria-hidden="true">→</span>';
   const WA_ICON = '<svg viewBox="0 0 32 32" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.1 3 3.46 8.63 3.46 15.57c0 2.22.58 4.38 1.68 6.29L3.36 28.4l6.7-1.76a12.5 12.5 0 0 0 5.98 1.52h.01c6.93 0 12.58-5.64 12.58-12.58S22.98 3 16.04 3Zm0 22.98h-.01a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.98 1.04 1.06-3.88-.25-.4a10.38 10.38 0 0 1-1.6-5.5c0-5.74 4.68-10.42 10.47-10.42 2.78 0 5.4 1.09 7.37 3.06a10.35 10.35 0 0 1 3.05 7.37c0 5.75-4.68 10.41-10.43 10.41Zm5.72-7.8c-.31-.16-1.85-.91-2.14-1.02-.29-.1-.5-.16-.7.16-.21.31-.8 1.01-.99 1.22-.18.21-.36.23-.68.08-.31-.16-1.32-.49-2.52-1.56-.93-.83-1.56-1.86-1.74-2.17-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.7-1.69-.96-2.31-.25-.61-.51-.53-.7-.54h-.6c-.21 0-.55.08-.83.39-.29.31-1.09 1.07-1.09 2.6s1.12 3.02 1.27 3.23c.16.21 2.2 3.36 5.33 4.71.75.32 1.33.51 1.78.66.75.24 1.43.2 1.97.12.6-.09 1.85-.76 2.11-1.49.26-.73.26-1.36.18-1.49-.08-.13-.28-.21-.6-.36Z"/></svg>';
 
+  const CALL_ICON = '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.3l1.5 3.8-2 1.3a12.5 12.5 0 0 0 6.6 6.6l1.3-2 3.8 1.5v2.3a2.5 2.5 0 0 1-2.7 2.5C11.6 19.9 5.1 13.4 4.1 6.2A2.5 2.5 0 0 1 6.6 3.5Z"/></svg>';
+  const phoneRecords = () => [
+    { display: C.phone, tel: C.phone, whatsapp: C.whatsapp },
+    { display: C.second_phone_display, tel: C.second_phone_tel, whatsapp: C.second_phone_whatsapp },
+  ].filter((p) => p.display && p.tel && p.whatsapp);
+  const phoneRows = (dark) => phoneRecords().map((p) => {
+    const waLabel = `${L === "ar" ? "واتساب" : "WhatsApp"} ${p.display}`;
+    const callLabel = `${L === "ar" ? "اتصال" : "Call"} ${p.display}`;
+    const actionClass = dark ? "text-ivory/80 transition-colors hover:text-white" : "text-stone transition-colors hover:text-maroon";
+    const borderClass = dark ? "border-white/15" : "border-sand/80";
+    return `<li class="flex items-center justify-between gap-4 border-b ${borderClass} py-3 last:border-b-0">
+      <span dir="ltr" class="font-display whitespace-nowrap text-lg ${dark ? "text-ivory" : "text-charcoal"}">${esc(p.display)}</span>
+      <span class="flex shrink-0 items-center gap-4">
+        <a href="https://wa.me/${esc(String(p.whatsapp).replace(/\D/g, ""))}" target="_blank" rel="noopener" data-track="whatsapp_click" aria-label="${esc(waLabel)}" title="${esc(waLabel)}" class="${actionClass}">${WA_ICON}</a>
+        <a href="tel:${esc(p.tel)}" aria-label="${esc(callLabel)}" title="${esc(callLabel)}" class="${actionClass}">${CALL_ICON}</a>
+      </span>
+    </li>`;
+  }).join("");
+
   function media(src, alt, tone, label, opts) {
     opts = opts || {};
     if (src && isVid(src)) return `<video class="absolute inset-0 h-full w-full object-cover" src="${esc(src)}" muted loop playsinline ${opts.auto ? "autoplay" : "controls"} preload="metadata" aria-label="${esc(alt)}"></video>`;
@@ -664,16 +683,15 @@
     const kinds = ["visit", "consultation", "quote"];
     const kind = kinds.includes(q.get("kind")) ? q.get("kind") : "consultation";
     const cards = [
-      ["☏", c.call, C.phone, "tel:" + C.phone, true],
       ["✉", c.email, C.email, "mailto:" + C.email, true],
-      ["⌖", L === "ar" ? "المعرض والمكتب" : "Showroom & office", L === "ar" ? C.address_ar : C.address_en, C.maps_url, false, c.openMaps],
+      ["⌖", L === "ar" ? "المعرض والشركة" : "Showroom & company", L === "ar" ? C.address_ar : C.address_en, C.maps_url, false, c.openMaps],
       ...(C.factory_address_ar ? [["⌂", L === "ar" ? "المصنع" : "Factory", L === "ar" ? C.factory_address_ar : C.factory_address_en, C.factory_maps_url, false, c.openMaps]] : []),
       ["◷", c.hours, L === "ar" ? C.hours_ar : C.hours_en, "", false],
     ];
     return `${pageHero(c.eyebrow, c.title, c.lead)}
     <section class="py-16 md:py-24"><div class="container-lux grid gap-16 lg:grid-cols-12">
       <div class="space-y-px lg:col-span-5">
-        ${R(`<a href="${wa(c.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="flex items-center justify-between bg-burgundy p-7 text-ivory transition-colors hover:bg-maroon"><span class="flex items-center gap-4">${WA_ICON}<span class="font-display text-2xl">${esc(c.whatsapp)}</span></span><span dir="ltr" class="text-white">${esc(C.phone)}</span></a>`)}
+        ${R(`<div class="bg-burgundy p-7 text-ivory transition-colors hover:bg-maroon"><ul>${phoneRows(true)}</ul></div>`)}
         ${cards.map(([ic, label, val, href, ltr, cta], i) => R(`<span class="mt-1 w-5 text-center text-wood">${ic}</span><div><p class="label">${esc(label)}</p>${href ? `<a href="${esc(href)}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} class="text-lg text-charcoal hover:text-maroon"${ltr ? ' dir="ltr"' : ""}>${esc(val)}</a>` : `<p class="text-lg text-charcoal">${esc(val)}</p>`}${cta ? `<br><a href="${esc(href)}" target="_blank" rel="noopener" class="link-underline mt-2 !text-xs">${esc(cta)}</a>` : ""}</div>`, "flex items-start gap-4 border-b border-sand/80 py-6", i * 60)).join("")}
         <div class="flex gap-6 pt-6 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-maroon">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-maroon">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-maroon">TikTok</a>` : ""}</div>
       </div>
@@ -721,10 +739,9 @@
         <div class="md:col-span-3">${eyebrow(x.footer.explore, "mb-6 text-white/60")}<ul class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:grid-cols-1">${links.map(([h, l]) => `<li><a href="${go(h)}" class="text-white/80 transition-colors hover:text-ivory">${esc(l)}</a></li>`).join("")}</ul></div>
         <div class="md:col-span-4">${eyebrow(x.footer.contact, "mb-6 text-white/60")}
           <ul class="space-y-3 text-sm">
-            <li><a href="${wa(x.contact.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="text-white/80 hover:text-ivory">${esc(x.contact.whatsapp)}: <span dir="ltr">${esc(C.phone)}</span></a></li>
-            ${C.second_phone_tel && C.second_phone_whatsapp ? `<li class="text-white/80"><span class="text-white/50">رقم تاني: </span><a href="tel:${esc(C.second_phone_tel)}" class="hover:text-ivory" dir="ltr">${esc(C.second_phone_display)}</a><span class="text-white/50"> · </span><a href="https://wa.me/${esc(C.second_phone_whatsapp)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="hover:text-ivory">واتساب</a></li>` : ""}
+            ${phoneRows(true)}
             <li><a href="mailto:${esc(C.email)}" class="text-white/80 hover:text-ivory">${esc(C.email)}</a></li>
-            <li class="text-white/80"><a href="${esc(C.maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المعرض والمكتب: " : "Showroom & office: "}</span>${esc(L === "ar" ? C.address_ar : C.address_en)}</a></li>
+            <li class="text-white/80"><a href="${esc(C.maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المعرض والشركة: " : "Showroom & company: "}</span>${esc(L === "ar" ? C.address_ar : C.address_en)}</a></li>
             ${C.factory_address_ar ? `<li class="text-white/80"><a href="${esc(C.factory_maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المصنع: " : "Factory: "}</span>${esc(L === "ar" ? C.factory_address_ar : C.factory_address_en)}</a></li>` : ""}<li class="text-white/60">${esc(L === "ar" ? C.hours_ar : C.hours_en)}</li>
           </ul>
           <div class="mt-6 flex gap-5 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-ivory">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-ivory">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-ivory">TikTok</a>` : ""}</div>

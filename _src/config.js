@@ -11,7 +11,7 @@ const CONFIG = {
     second_phone_display: "01103355875",
     second_phone_tel: "+201103355875",
     second_phone_whatsapp: "201103355875",
-    email: "info@abdelrahmanbakr.com",
+    email: "abdelrahman.furniture.eg@gmail.com",
     instagram: "https://www.instagram.com/a.bakr.furniture/",
     facebook: "https://www.facebook.com/people/Abdelrahman-Bakr-Furniture/61572238992202/",
     tiktok: "",                       // ضيف لينك التيك توك هنا — فاضي = مش بيظهر
