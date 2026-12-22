@@ -771,6 +771,7 @@ const SEO_AREAS = {"ar": "بنخدم القاهرة الكبرى: التجمع �
     <section class="py-20 md:py-28"><div class="container-lux">
       ${fromLine(slug)}
       ${list.length ? `<div class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">${list.map((p, i) => R(projectCard(p, i), "", (i % 3) * 100)).join("")}</div>` : `<p class="lead">${esc(x.collections.empty)}</p>`}
+      ${(L === "en" ? s.bodye : s.body) ? `<div class="mt-20 max-w-3xl border-t border-sand pt-10">${L === "en" ? (s.bodye || "") : (s.body || "")}</div>` : ""}
       <p class="mt-16 max-w-3xl text-stone">${esc(L === "en" ? SEO_AREAS.en : SEO_AREAS.ar)}</p>
       <div class="mt-8 flex flex-wrap gap-3"><a href="${go("start?type=" + slug)}" class="btn-primary">${esc(x.collections.similar)}</a><a href="${go("collections")}" class="btn-ghost">${esc(x.common.back)}</a></div>
     </div></section>${ctaBand()}`;
