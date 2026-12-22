@@ -58,7 +58,24 @@ COLS = {
     te="Custom Wood Kitchens from Our Factory | Abdelrahman Bakr Furniture",
     de="Made-to-measure kitchens built in our own factory: modern high-gloss, acrylic, HPL and lit glass units. Site visit, 3D design and installation in Cairo.",
     h1e="Custom Kitchens",
-    ie="We design and build made-to-measure kitchens in our factory, from modern high-gloss and acrylic fronts to HPL and natural wood, with lit glass units and quartz or marble worktops. Pricing per metre is set after a site visit, based on size, materials and hardware."),
+    ie="We design and build made-to-measure kitchens in our factory, from modern high-gloss and acrylic fronts to HPL and natural wood, with lit glass units and quartz or marble worktops. Pricing per metre is set after a site visit, based on size, materials and hardware.",
+    body="""<h2 class="h-section">دليل المطبخ: من المساحة للمفتاح</h2>
+<p class="lead">المطبخ مش أبواب وخامات بس؛ هو تخطيط لحركة يومية. قبل ما نختار اللون أو الخامة بنقرأ المساحة: مكان الحوض والبوتاجاز والتلاجة بالنسبة لبعض، مساحة فتح الأبواب والأدراج، وارتفاع سطح العمل للي بيقف يطبخ كل يوم.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التخطيط قبل الخامات</h3>
+<p class="mt-3 leading-8 text-stone">المثلث اللي بيتكرر في كل مطبخ شغال هو المسافة بين الحوض والبوتاجاز والتلاجة. لما المسافات دي تبقى مظبوطة، المطبخ بيستوعب أكتر وبيتعب أقل. بعدها بنحدد التخزين: أدراج سفلية للطناجر، واستغلال الوحدات الركنية، ورفوف في حدود اليد. وفي المطابخ الصغيرة بنطلع بالحل لفوق: استغلال الحائط لآخر سنتيمتر بدل ما نتوسع على حساب الحركة.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">الخامات والإكسسوارات</h3>
+<p class="mt-3 leading-8 text-stone">باب المطبخ بيتحدد حسب الاستخدام والميزانية: هاي جلوس وأكريليك لمظهر لامع وسهل التنظيف، كبس HPL لخامة عملية، وخشب طبيعي للي عايز دفء الخشب. الكوتر حسب الموديل: شرفاوي أو جود وود في الأنظمة الأعلى، والمهندس أو إيجيل في الأنظمة الاقتصادية. المفصلات هيفلا ألماني أو أندكس إسباني، والمجاري السفلية هيفلا ألماني في الأنظمة الأعلى. تفاصيل كل موديل وخامته مكتوبة في صفحة الأسعار.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">السعر والتنفيذ</h3>
+<p class="mt-3 leading-8 text-stone">سعر المطبخ بيتحسب بالمتر المربع حسب النظام والخامة، والسعر النهائي بيتحدد بعد رفع المقاسات على أرض الواقع وحصر الكميات، مش على المساحة التقريبية. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا. وبعد التركيب بنمشي معاك في مراجعة الأعمال قبل محضر التسليم النهائي، وتفاصيل الضمان وسياسة ما بعد البيع مكتوبة في صفحة الأسئلة الشائعة.</p>
+<p class="mt-6 leading-8 text-stone">عندك مساحة جاهزة أو لسه بتخطط؟ ابعت المقاسات أو صور المكان على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The kitchen guide: from space to handover</h2>
+<p class="lead">A kitchen is a layout before it is a finish. Before picking a colour or a material we read the space: where the sink, hob and fridge sit relative to each other, how far doors and drawers open, and the worktop height for whoever cooks standing every day.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Layout before materials</h3>
+<p class="mt-3 leading-8 text-stone">The working triangle between sink, hob and fridge is what makes a kitchen efficient. Once those distances work, we set the storage: deep drawers for pots, corner units that are actually reachable, and shelves within arm's length. In small kitchens the answer goes up: use the wall to the last centimetre instead of eating into walkway.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Materials and hardware</h3>
+<p class="mt-3 leading-8 text-stone">Fronts follow use and budget: high-gloss and acrylic for a polished, easy-clean surface, HPL for a practical finish, natural wood for warmth. Carcasses are Sharawi or Good Wood on the upper systems and El Mohandes or Eagle on the economical ones; hinges are Hettich or Index, and lower runners are Hettich on the upper systems. Every model and its spec is listed on our prices page.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Price and execution</h3>
+<p class="mt-3 leading-8 text-stone">Price is per square metre by system and material, and the final figure is set after measuring on site and taking off quantities, not from an approximate area. Manufacturing is in our factory in El Qanater El Khayreya and installation is by our own team. After installation we go through the finished work with you before the final handover, and the warranty and after-sales policy are set out on our FAQ page.</p>""",),
   "dressing-rooms": dict(
     t="دريسنج روم تفصيل بالمقاس | " + BRAND,
     d="دريسنج روم وغرف ملابس تفصيل من المصنع: ضلف زجاج فاميه بإطار ألومنيوم، إضاءة داخلية، وتقسيم داخلي بالمقاس. اطلب معاينة في القاهرة الكبرى.",
