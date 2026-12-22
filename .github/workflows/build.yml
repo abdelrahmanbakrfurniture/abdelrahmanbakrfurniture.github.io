@@ -19,17 +19,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      # one-off: pull the factory tour video into videos/ so the site can serve it
-      - name: Fetch factory tour video (one-off)
-        run: |
-          mkdir -p videos
-          if [ ! -s videos/factory-tour-1080.mp4 ]; then
-            code=$(curl -sSL -A "Mozilla/5.0" -o videos/factory-tour-1080.mp4 -w "%{http_code}" "https://drive.usercontent.google.com/download?id=1KVnhiTjfXzrtcure_OOlB-GpBRPYrvQF&export=download&confirm=t" || echo curlfail)
-            size=$(stat -c%s videos/factory-tour-1080.mp4 2>/dev/null || echo 0)
-            echo "fetch http=$code size=$size"
-            if [ "$size" -lt 10000000 ]; then rm -f videos/factory-tour-1080.mp4; echo "::error::factory video fetch failed http=$code size=$size"; fi
-          fi
-          ls -la videos/
       - name: Build
         run: cd _src && python3 build.py
       - name: Commit generated site
