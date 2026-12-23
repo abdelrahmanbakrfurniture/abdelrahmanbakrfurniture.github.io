@@ -86,7 +86,25 @@ COLS = {
     te="Custom Dressing Rooms | Abdelrahman Bakr Furniture",
     de="Made-to-measure dressing rooms and walk-in closets from our factory: smoked-glass doors, interior lighting and tailored layouts. Cairo site visits.",
     h1e="Custom Dressing Rooms",
-    ie="Walk-in closets and dressing rooms built in our factory to fit your room exactly: smoked-glass framed doors, interior LED lighting, drawers, hanging and shoe storage. Pricing is set after a site visit."),
+    ie="Walk-in closets and dressing rooms built in our factory to fit your room exactly: smoked-glass framed doors, interior LED lighting, drawers, hanging and shoe storage. Pricing is set after a site visit.",
+    body="""<h2 class="h-section">دليل الدريسنج روم: التقسيم قبل الخامة</h2>
+<p class="lead">الدريسنج اللي بيشتغل مش اللي شكله أحلى، لكن اللي كل حاجة فيه لها مكان. قبل ما نختار لون الضلف، بنقعد على المقاس: طول الشماعات، ارتفاع الأدراج، مساحة فتح الضلفة، ومكان كل حاجة بتستخدمها كل يوم.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التقسيم الداخلي</h3>
+<p class="mt-3 leading-8 text-stone">بنبدأ بالشماعات: جزء للهدوم الطويلة زي الفساتين والبالطو، وجزء مزدوج للقمصان والبناطيل عشان تكسب مساحة. بعدها الأدراج في متناول اليد، وأرفف الأحذية قريبة من الأرض، ورف علوي للحاجات الموسمية. ولو الأوضة ضيقة، التقسيم بيطلع لفوق بدل ما ياكل من حركة الأوضة.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">الضلف والخامات</h3>
+<p class="mt-3 leading-8 text-stone">الضلف الزجاج الفاميه بإطار ألومنيوم بتدي إحساس بالمساحة وبتخليك شايف اللي جوه، والإضاءة الداخلية بتخلي الاختيار أسهل الصبح. والخامة بتتحدد حسب الاستخدام: كوتر بكبس HPL في الأنظمة الأعلى، ميلامين على كوتر في الوسط، أو MDF في الاقتصادي. المفصلات هيفلا ألماني أو أندكس إسباني، والمجاري الجانبية سوفت كلوز عشان الضلفة ما تخبطش. تفاصيل كل نظام وسعره مكتوبة في صفحة الأسعار.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">المقاس والتكلفة</h3>
+<p class="mt-3 leading-8 text-stone">التكلفة بتتحسب بالمتر المربع على حسب النظام والخامة، والرقم النهائي بيطلع بعد رفع المقاسات على أرض الواقع وحصر الكميات، لأن الدريسنج بيتحدد بالجدار مش بالمسطرة. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي.</p>
+<p class="mt-6 leading-8 text-stone">عندك أوضة فاضية أو دريسنج قديم عايز تغيّره؟ ابعت المقاسات أو صور المكان على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The dressing room guide: layout before finish</h2>
+<p class="lead">A dressing room that works is not the prettiest one; it is the one where everything has a place. Before choosing a door colour we sit with the dimensions: hanging lengths, drawer heights, how far the doors open, and where the things you use every day actually go.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">The internal layout</h3>
+<p class="mt-3 leading-8 text-stone">We start with hanging: one run for long pieces such as dresses and coats, and a double run for shirts and trousers to win back space. Drawers sit at hand height, shoe shelves near the floor, and the top shelf takes the seasonal items. In a small room the layout goes up rather than eating into the floor you walk on.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Doors and materials</h3>
+<p class="mt-3 leading-8 text-stone">Smoked-glass doors in an aluminium frame make the room feel bigger and let you see what is inside, and interior lighting makes the morning easier. The material follows the use: HPL-pressed carcass on the upper systems, melamine on carcass in the middle, or MDF on the economical one. Hinges are Hettich or Index, and side runners are soft-close so doors never slam. Every system and its price is listed on our prices page.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Size and cost</h3>
+<p class="mt-3 leading-8 text-stone">Cost is per square metre by system and material, and the final figure comes after measuring on site and taking off quantities, because a dressing room is defined by the walls rather than by a sketch. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the finished work with you before final handover.</p>""",
+),
   "master-bedrooms": dict(
     t="غرف نوم مودرن تفصيل | " + BRAND,
     d="غرف نوم ماستر مودرن تفصيل من المصنع: سراير منجدة، ظهر سرير بإضاءة مخفية، دواليب وكومودينو بالمقاس. تصميم 3D قبل التنفيذ وتركيب في القاهرة.",
