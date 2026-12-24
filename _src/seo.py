@@ -115,7 +115,25 @@ COLS = {
     te="Modern Custom Bedrooms | Abdelrahman Bakr Furniture",
     de="Modern master bedrooms made to measure: upholstered beds, lit headboards, wardrobes and nightstands. 3D design before production, installed in Cairo.",
     h1e="Modern Custom Bedrooms",
-    ie="Modern master bedrooms built in our factory: upholstered beds with designed, softly lit headboards, made-to-measure wardrobes, nightstands and dressing tables, and timber wall panelling."),
+    ie="Modern master bedrooms built in our factory: upholstered beds with designed, softly lit headboards, made-to-measure wardrobes, nightstands and dressing tables, and timber wall panelling.",
+    body="""<h2 class="h-section">دليل غرفة النوم: المساحة والاستخدام قبل الشكل</h2>
+<p class="lead">غرفة النوم أول حاجة فيها بتتحدد بالمساحة مش بالصور. قبل ما نختار لون الخشب أو شكل الظهر، بنقيس: المسافة على جنبي السرير، مساحة فتح الدولاب، ومكان التسريحة بالنسبة للإضاءة والحركة.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التخطيط</h3>
+<p class="mt-3 leading-8 text-stone">السرير هو مركز الأوضة، وحركة اليوم بتبدأ من الجنبين. بنسيب مسافة كافية للمشي والفتح، وبنحط الدولاب في الجدار اللي ما بيقطعش الحركة، بعمق يسمح بالشماعات. ولو الأوضة صغيرة، بنستغل الحوائط بوحدات معلقة وتخزين تحت السرير بدل ما نزحم الأرض. التسريحة بتتقفل بإضاءة على الوش مباشرة، مش إضاءة سقف من ورا.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">الخامات</h3>
+<p class="mt-3 leading-8 text-stone">النظام بيتحدد حسب الاستخدام والميزانية: كوتر مكبوس عليه HPL لمظهر عملي وسهل التنظيف، ميلامين على كوتر لخامة اقتصادية، أو نظام الكبس والدهانات (دوكو أو لاكيه) للي عايز طابع كلاسيكي، وفيه الشاشة الداخلية خشب موسكي مدعم بعوارض زان. المفصلات هيفلا ألماني والمجاري سوفت كلوز عشان الضلفة ما تخبطش بالليل. تفاصيل كل نظام وأسعاره مكتوبة في صفحة الأسعار.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
+<p class="mt-3 leading-8 text-stone">غرفة النوم بتتحسب كوحدة كاملة على حسب النظام والمقاس، والسعر النهائي بيطلع بعد رفع المقاسات على أرض الواقع، لأن الغرفة الكاستم بتتحدد بجدرانك. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي.</p>
+<p class="mt-6 leading-8 text-stone">عندك مقاسات أوضة جاهزة أو صور ليها؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The bedroom guide: space and use before looks</h2>
+<p class="lead">A bedroom is set by its dimensions, not by photographs. Before we pick a timber tone or a headboard shape we measure: the space either side of the bed, how far the wardrobe doors swing, and where the dressing table sits relative to light and traffic.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">The layout</h3>
+<p class="mt-3 leading-8 text-stone">The bed is the centre, and the day starts from its two sides. We leave enough room to walk and open doors, put the wardrobe on a wall that does not cut the walkway, and give it the depth hanging actually needs. In a small room we use wall-hung units and under-bed storage instead of crowding the floor, and the dressing table gets light on the face rather than from behind.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Materials</h3>
+<p class="mt-3 leading-8 text-stone">The system follows use and budget: an HPL-pressed carcass for a practical, easy-clean finish, melamine on carcass for an economical one, or the traditional press-and-paint route in duco or lacquer for a classic look, with a muski-timber inner screen braced with beech. Hinges are Hettich and runners are soft-close, so doors do not bang at night. Every system and its price is listed on our prices page.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
+<p class="mt-3 leading-8 text-stone">A bedroom is priced as a complete room by system and size, and the final figure comes after measuring on site, because a made-to-measure room is defined by your walls. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the finished work with you before final handover.</p>""",
+),
   "dining-rooms": dict(
     t="سفرة مودرن وبوفيه تفصيل | " + BRAND,
     d="سفرة مودرن تفصيل من المصنع: ترابيزات سفرة زجاج وخشب، كراسي منجدة، وبوفيه بالمقاس. تصميم يناسب مساحتك وتركيب في القاهرة الكبرى.",
