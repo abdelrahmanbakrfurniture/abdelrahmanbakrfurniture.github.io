@@ -162,7 +162,29 @@ COLS = {
     te="Modern Sofas & Sectionals | Abdelrahman Bakr Furniture",
     de="Made-to-measure sofas from our factory: L-shaped sectionals, curved bouclé sofas and armchairs in the size and fabric you choose.",
     h1e="Modern Custom Sofas",
-    ie="Sofas and sectionals upholstered in our factory: L-shaped sectionals, curved bouclé sofas and armchairs in the size, fabric and colour that suit your space."),
+    ie="Sofas and sectionals upholstered in our factory: L-shaped sectionals, curved bouclé sofas and armchairs in the size, fabric and colour that suit your space.",
+    body="""<h2 class="h-section">دليل الركنة والكنب: المقاس والقماش قبل الشكل</h2>
+<p class="lead">الركنة مش صورة في كتالوج؛ بتتقاس على الجدار اللي هتقعد عليه، وبتتحدد بطريقة استخدامك للأوضة. قبل أي قماش أو لون، بنقيس المكان وبنشوف الركنة هتعدي من الباب والسلالم ولا لأ.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">المقاس والمساحة</h3>
+<p class="mt-3 leading-8 text-stone">بنبدأ بقياس الجدار الفعلي، وبنسيب مساحة مرور كافية بين الركنة والترابيزة عشان الحركة ما تبقاش ضيقة. بعدها بنحدد عمق الجلوس وارتفاع الظهر حسب الاستخدام: قعدة طويلة للفرجة، ولا قعدة أضيق وأكثر رسمية للاستقبال. ولو الأوضة ضيقة، بنشيل الشيزلونج ونحوّله فوتيه بدل ما نضيّع الحركة.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">القماش والتنجيد</h3>
+<p class="mt-3 leading-8 text-stone">القماش بيتحدد حسب البيت مش حسب الترند: بوكليه لمظهر حديث وملمس دافي، وأقمشة عملية أكتر للاستخدام اليومي وبيوت فيها أطفال. الهيكل الأساسي خشب موسكي أو زان، والتنجيد بيتعمل في مصنعنا على المقاس اللي تختاره. بنشوف معاك عينات القماش واللون قبل الاعتماد، وبنوضح الفرق في التنظيف والصيانة لكل اختيار.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التوزيع في الأنتريه</h3>
+<p class="mt-3 leading-8 text-stone">الركنة لوحدها مش أنتريه. بنظّم التوزيع: مكان الركنة والوترية، مسافة الترابيزة، ووحدة الشاشة في الجدار المقابل، والإضاءة اللي بتشتغل وقت القعدة. التوزيع الصح بيخلي الأوضة تستوعب أكتر من غير ما تزحمها.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
+<p class="mt-3 leading-8 text-stone">السعر بيتحدد بالمقاس والخامات والقماش، والرقم النهائي بيطلع بعد رفع المقاسات وحصر الكميات، لأن الركنة بتتفصّل على المكان. التصنيع والتنجيد في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
+<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للركنة اللي عاجبتك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The sofa guide: size and fabric before shape</h2>
+<p class="lead">A sectional is not a catalogue photo; it is measured against the wall it will sit on and set by how you actually use the room. Before any fabric or colour we measure the space and check the piece will go through the door and up the stairs.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Size and space</h3>
+<p class="mt-3 leading-8 text-stone">We start with the real wall measurement and leave enough walkway between the sofa and the table so movement is not cramped. Then we set seat depth and back height by use: a long seat for watching, or a tighter, more formal one for receiving guests. In a narrow room we drop the chaise and use an armchair instead of eating the walkway.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Fabric and upholstery</h3>
+<p class="mt-3 leading-8 text-stone">Fabric follows the home rather than the trend: bouclé for a modern, warm texture, and more practical weaves for everyday use and homes with children. The frame is muski or beech timber, and upholstery is done in our own factory to the size you choose. We go through fabric and colour samples with you before approval and explain the cleaning and care difference between them.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Laying out the reception</h3>
+<p class="mt-3 leading-8 text-stone">A sofa on its own is not a reception room. We set the layout: where the sofa and armchairs sit, the table distance, the TV unit on the facing wall, and the lighting that works in the evening. A good layout lets the room hold more without feeling crowded.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
+<p class="mt-3 leading-8 text-stone">Price is set by size, materials and fabric, and the final figure comes after measuring and taking off quantities, because the piece is built to the room. Manufacturing and upholstery are in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+),
   "kids-bedrooms": dict(
     t="غرف أطفال مودرن تفصيل | " + BRAND,
     d="غرف نوم أطفال مودرن تفصيل من المصنع: سراير منجدة، مكاتب، دواليب ووحدات تخزين، وتصميمات للبنات والأولاد بالمقاس. تركيب في القاهرة الكبرى.",
