@@ -215,7 +215,29 @@ COLS = {
     te="Modern Custom Kids' Rooms | Abdelrahman Bakr Furniture",
     de="Made-to-measure kids' bedrooms: upholstered beds, study desks, wardrobes and storage, with designs for girls and boys.",
     h1e="Modern Custom Kids' Rooms",
-    ie="Kids' bedrooms designed around the room and the child: upholstered beds for one or more children, study desks, wardrobes and storage in safe, easy-to-clean materials."),
+    ie="Kids' bedrooms designed around the room and the child: upholstered beds for one or more children, study desks, wardrobes and storage in safe, easy-to-clean materials.",
+    body="""<h2 class="h-section">دليل غرفة الأطفال: المساحة والنمو قبل الشكل</h2>
+<p class="lead">غرفة الأطفال بتتغير أسرع من أي أوضة في البيت. الطفل اللي عنده خمس سنين مش هو اللي عنده عشر، وعشان كده التصميم لازم يستوعب التغيير من الأول: مساحة للعب، مكان للمذاكرة، وتخزين يكبر معاه.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التخطيط</h3>
+<p class="mt-3 leading-8 text-stone">بنبدأ بمساحة اللعب على الأرض، لأنها أول حاجة بتضيع لما الأوضة تتزحم. بعدها السرير: مفرد، أو سريرين، أو دورين لو الأوضة ضيقة والأطفال في سن مناسب. المكتب بيقعد جنب مصدر النور الطبيعي وبعيد عن مسار الحركة، والدولاب بياخد حائط ما بيقطعش المساحة.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">الأمان والاستخدام اليومي</h3>
+<p class="mt-3 leading-8 text-stone">من أولويات التصميم في غرفة طفل: حواف مدورة في القطع اللي في مستوى حركته، تثبيت الوحدات العالية في الحائط، وخامات سهلة التنظيف تتحمل البقع والاستخدام اليومي. الإكسسوارات بتتختار بمقاسات مريحة ليد الطفل، والكهرباء بتتحدد في أماكن آمنة بعيد عن السرير والمكتب.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">تصميم يكبر مع الطفل</h3>
+<p class="mt-3 leading-8 text-stone">في حاجات بتفضل مع الطفل سنين: الدولاب، وحدات التخزين، والمكتب. وحاجات بتتغير: السرير وديكور الحوائط. عشان كده بنفصل بين الاتنين: نبني الأساس بشكل محايد يتحمل التغيير، ونحط الشخصية في الحاجات اللي تتغير بسهولة زي الألوان والإضاءة والتفاصيل.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
+<p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب المقاس والنظام وعدد القطع، والرقم النهائي بيطلع بعد رفع المقاسات على أرض الواقع. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
+<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للتصميم اللي عاجب طفلك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The kids' room guide: space and growing up before looks</h2>
+<p class="lead">A child's room changes faster than any other room in the house. The child at five is not the child at ten, so the design has to carry that change from the start: floor space to play, a place to study, and storage that grows with them.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">The layout</h3>
+<p class="mt-3 leading-8 text-stone">We start with floor space for play, because that is the first thing lost when a room gets crowded. Then the bed: single, twin, or bunk if the room is tight and the children are at the right age. The desk sits by natural light and away from the walkway, and the wardrobe takes a wall that does not cut the room in half.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Safety and daily use</h3>
+<p class="mt-3 leading-8 text-stone">A child's room puts a few things first: rounded edges on anything within reach, tall units fixed to the wall, and easy-clean materials that take spills and daily wear. Handles and fittings are chosen at a size that suits a child's hand, and sockets are placed away from the bed and the desk.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">A design that grows with the child</h3>
+<p class="mt-3 leading-8 text-stone">Some pieces stay for years: the wardrobe, the storage and the desk. Others change: the bed and the wall decoration. So we separate the two: a neutral base that absorbs change, with the personality carried by things that are easy to change later, such as colour, lighting and details.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
+<p class="mt-3 leading-8 text-stone">Cost is set by size, system and the number of pieces, and the final figure comes after measuring on site. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+),
   "tv-units": dict(
     t="وحدة شاشة مودرن ومكتبة تلفزيون | " + BRAND,
     d="وحدات شاشة مودرن تفصيل من المصنع: مكتبة تلفزيون خشب، وحدات فاصلة بين المساحات، وإضاءة مخفية بالمقاس. تصميم 3D وتركيب في القاهرة.",
