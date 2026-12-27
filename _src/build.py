@@ -43,7 +43,7 @@ ver = str(abs(hash(css + js)) % 10**8)
 
 ORG = {"@context": "https://schema.org", "@type": "FurnitureStore", "@id": SITE + "/#org", "name": "Abdelrahman Bakr Furniture", "alternateName": ["عبدالرحمن بكر فرنيتشر", "عبد الرحمن بكر للأثاث", "Abdelrahman Bakr", "ABF Furniture"], "brand": {"@type": "Brand", "name": "Abdelrahman Bakr Furniture", "alternateName": "عبدالرحمن بكر فرنيتشر"},
        "url": SITE + "/", "logo": SITE + "/brand/logo-h-burgundy.svg", "image": SITE + "/" + CONF["heroSlides"][0],
-       "description": PAGES[""]["d"], "slogan": "Crafted to Fit Your Life.", "telephone": "+201111262632",
+       "description": PAGES[""]["d"], "slogan": "Crafted to Fit Your Life.", "telephone": "+201100381235",
        "address": {"@type": "PostalAddress", "streetAddress": "شارع 9 بجوار الركن الرياضي، المول الجديد رقم 7971", "addressLocality": "المقطم", "addressRegion": "القاهرة", "addressCountry": "EG"},
        "areaServed": ["التجمع الخامس", "القاهرة الجديدة", "المقطم", "مدينتي", "الرحاب", "العاصمة الإدارية الجديدة", "الشيخ زايد", "6 أكتوبر"],
        "sameAs": [u for u in [CONF["contact"].get("facebook"), CONF["contact"].get("instagram"), CONF["contact"].get("tiktok")] if u],
