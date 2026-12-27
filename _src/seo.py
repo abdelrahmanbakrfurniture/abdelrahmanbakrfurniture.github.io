@@ -142,7 +142,29 @@ COLS = {
     te="Modern Custom Dining Rooms | Abdelrahman Bakr Furniture",
     de="Made-to-measure dining rooms from our factory: glass and wood tables, upholstered chairs and buffets sized to your space.",
     h1e="Modern Custom Dining Rooms",
-    ie="Dining rooms built in our factory: oval and rectangular glass and wood tables, upholstered chairs in your choice of colours, and buffets and display cabinets sized to your space."),
+    ie="Dining rooms built in our factory: oval and rectangular glass and wood tables, upholstered chairs in your choice of colours, and buffets and display cabinets sized to your space.",
+    body="""<h2 class="h-section">دليل السفرة: المساحة وعدد الأفراد قبل الشكل</h2>
+<p class="lead">السفرة بتتقاس على الأوضة وعدد الناس اللي بتقعد عليها، مش على صورة. قبل أي خامة أو لون، بنشوف: طول الترابيزة، مسافة سحب الكرسي، والمرور حوالين الترابيزة عشان اللي داخل وخارج ما يتزاحموش.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">المقاس والشكل</h3>
+<p class="mt-3 leading-8 text-stone">بنبدأ بعدد الأفراد المتوقع في الاستخدام اليومي، وبعدها عدد الضيوف في المناسبات. الترابيزة المستطيلة بتستوعب عدد أكبر في مساحة أضيق، والبيضاوية بتحسّن الحركة في الأوضة الضيقة لأن حوافها ما لهاش أركان حادة. وبنحسب مسافة سحب الكرسي من الحائط أو من قطعة أثاث تانية قبل ما نثبت أي مقاس.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">الخامات والتشطيب</h3>
+<p class="mt-3 leading-8 text-stone">سطح الترابيزة بيتحدد حسب الاستخدام: نظام الكبس مع قشرة طبيعي بيدي شكل خشب حقيقي وبيتحمل الاستخدام اليومي، والزجاج بيدي إحساس بالمساحة وبيحتاج عناية أكتر مع الأطفال. الكراسي خشب زان أحمر، والدهانات دوكو أو استر حسب التشطيب اللي تختاره. بنراجع معاك العينات قبل الاعتماد، وبنوضح الفرق في التنظيف والصيانة لكل اختيار.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">البوفيه والتخزين</h3>
+<p class="mt-3 leading-8 text-stone">البوفيه مش قطعة ديكور بس؛ هو مكان أدوات السفرة والضيافة. بنحدد عمقه على حسب المساحة المتاحة، وبنقسمه من جوه على أدواتك الفعلية: أطباق، كوبايات، وأدوات تقديم. ولو المساحة ضيقة، بنحوّل التخزين لوحدة معلقة أو بوفيه أقل عمق بدل ما ناكل من حركة الأوضة.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
+<p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب المقاس والخامات وعدد الكراسي، والرقم النهائي بيطلع بعد رفع المقاسات وحصر الكميات. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
+<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للسفرة اللي عاجبتك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The dining guide: space and seats before shape</h2>
+<p class="lead">A dining room is measured against the room and the number of people who sit at it, not against a photograph. Before any material or colour we look at the table length, the pull-out space for each chair, and the walkway around the table so nobody has to squeeze past.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Size and shape</h3>
+<p class="mt-3 leading-8 text-stone">We start with how many people use it day to day, then how many guests arrive on occasions. A rectangular table seats more in less space, while an oval one moves better in a narrow room because it has no sharp corners. Chair pull-out from the wall or a neighbouring piece is measured before any dimension is fixed.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Materials and finish</h3>
+<p class="mt-3 leading-8 text-stone">The top follows use: a pressed system with natural veneer gives a real timber look and takes daily use, while glass makes the room feel larger and needs more care around children. Chairs are red beech, with duco or lacquer finishes depending on the look you choose. We go through samples with you before approval and explain the cleaning and care difference.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">The buffet and storage</h3>
+<p class="mt-3 leading-8 text-stone">A buffet is not decoration; it is where the dining and hosting pieces live. We set its depth against the space you have and divide it inside around what you actually store: plates, glasses and serving pieces. In a tight room we move that storage to a wall-hung unit or a shallower buffet instead of eating into the walkway.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
+<p class="mt-3 leading-8 text-stone">Cost is set by size, materials and the number of chairs, and the final figure comes after measuring and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+),
   "living-rooms": dict(
     t="ريسبشن مودرن تفصيل وأنتريهات | " + BRAND,
     d="ريسبشن وليفينج مودرن تفصيل من المصنع: كنب منحني وركنات، ترابيزات، وحدات شاشة وتجاليد حوائط. تصميم 3D وتركيب في القاهرة الكبرى.",
