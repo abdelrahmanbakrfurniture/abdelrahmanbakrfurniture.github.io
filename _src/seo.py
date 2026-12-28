@@ -173,7 +173,29 @@ COLS = {
     te="Modern Custom Reception & Living | Abdelrahman Bakr Furniture",
     de="Made-to-measure reception and living rooms: curved sofas, sectionals, tables, TV units and wall panelling, designed together and built in our factory.",
     h1e="Modern Custom Reception & Living",
-    ie="Reception and living rooms built in our factory: curved sofas and bouclé sectionals, wood tables, TV units and wall panelling, designed together as one space."),
+    ie="Reception and living rooms built in our factory: curved sofas and bouclé sectionals, wood tables, TV units and wall panelling, designed together as one space.",
+    body="""<h2 class="h-section">دليل الريسبشن: التوزيع قبل القطع</h2>
+<p class="lead">الريسبشن بيتحكم فيه التوزيع مش القطع. نفس الكنب والترابيزة ممكن يخنقوا الأوضة أو يخلوها مريحة، والفرق في المسافات واتجاه الجلوس. عشان كده بنبدأ من المسار: الناس بتدخل منين، وتقعد فين، وتمشي إزاي.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التوزيع ومسارات الحركة</h3>
+<p class="mt-3 leading-8 text-stone">بنحدد أول حاجة المدخل الرئيسي والمسار اللي بيوصل لباقي البيت، عشان ما نضعش قطعة في نص الطريق. بعدها بنقسم الأوضة لمنطقة قعدة رئيسية، ومنطقة تانية أخف لو المساحة تسمح. المسافة بين الكنب والترابيزة بتتحسب على طول الساق، مش بالعين، والمساحة حوالين الترابيزة لازم تسمح بالمرور من غير ما حد يتنطط.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">تجاليد الحوائط ووحدة الشاشة</h3>
+<p class="mt-3 leading-8 text-stone">التجاليد بتدي عمق للجدار وبتخفي عيوبه، وبتشتغل كخلفية لوحدة الشاشة بدل ما تبقى قطعة معلقة في الفراغ. بنحدد ارتفاع التجليد وعلاقته بخطوط الكهرباء والإضاءة المخفية قبل التنفيذ، لأن أي تعديل بعد التأسيس بيكلّف. ووحدة الشاشة بتتقاس على مقاس الشاشة والمسافة المناسبة للقعدة، مش على مقاس ثابت.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">الخامات والإضاءة</h3>
+<p class="mt-3 leading-8 text-stone">الخامات بتتنسّق مع بعضها: خشب في الترابيزات ووحدات الشاشة، قماش في الكنب، وتجليد بيتوافق مع لون الأرضية. والإضاءة بتتقسم على ثلاث طبقات: إضاءة عامة للسقف، إضاءة على التجليد أو خلف الشاشة، وإضاءة قريبة للقراية جنب القعدة. الطبقات دي هي اللي بتخلي الأوضة تبان مظبوطة بالليل زي النهار.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
+<p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب القطع والمقاسات والخامات، والرقم النهائي بيطلع بعد رفع المقاسات على أرض الواقع وحصر الكميات. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
+<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للتوزيع اللي عاجبك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The reception guide: layout before pieces</h2>
+<p class="lead">A reception room is decided by its layout, not by its furniture. The same sofa and table can make a room feel cramped or comfortable, and the difference is distance and direction. So we start with movement: where people come in, where they sit, and how they walk through.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Layout and walkways</h3>
+<p class="mt-3 leading-8 text-stone">We fix the main entrance and the route through to the rest of the house first, so nothing ends up in the middle of the path. Then the room is divided into a main seating area and a lighter second one if the space allows. The gap between sofa and table is set by leg length rather than by eye, and there has to be room to walk around the table without stepping over it.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Wall panelling and the TV unit</h3>
+<p class="mt-3 leading-8 text-stone">Panelling gives the wall depth and hides its flaws, and it works as a backdrop for the TV unit instead of leaving a piece floating on an empty wall. We set the panelling height and its relationship to the electrical points and hidden lighting before work starts, because changing it after the rough-in costs money. The TV unit is sized to the screen and to the viewing distance, not to a fixed measurement.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Materials and lighting</h3>
+<p class="mt-3 leading-8 text-stone">Materials are chosen together: timber for tables and TV units, fabric for seating, and panelling that sits with the floor colour. Lighting is layered in three: general ceiling light, accent light on the panelling or behind the screen, and a near light for reading beside the seating. Those layers are what make the room read the same at night as it does in daylight.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
+<p class="mt-3 leading-8 text-stone">Cost is set by the pieces, sizes and materials, and the final figure comes after measuring on site and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+),
   "sofas": dict(
     t="ركنة مودرن وكنب وأنتريه تفصيل | " + BRAND,
     d="ركنات وأنتريهات مودرن وكنب تفصيل من المصنع: ركنة L، كنب منحني بوكليه، وكراسي فوتيه بالمقاس واللون اللي تختاره. تنجيد في مصنعنا وتوصيل في القاهرة.",
