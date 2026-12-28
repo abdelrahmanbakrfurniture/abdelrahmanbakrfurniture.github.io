@@ -1,16 +1,16 @@
 # SEO data: titles, meta descriptions, keyword intros per page (Arabic primary, English secondary)
 BRAND = "عبدالرحمن بكر فرنيتشر"
-AREAS_AR = "بنخدم القاهرة الكبرى: التجمع الخامس والقاهرة الجديدة والمقطم ومدينتي والرحاب والعاصمة الإدارية والشيخ زايد و6 أكتوبر."
-AREAS_EN = "We serve Greater Cairo: Fifth Settlement, New Cairo, Mokattam, Madinaty, El Rehab, the New Capital, Sheikh Zayed and 6th of October."
+AREAS_AR = "بنخدم القاهرة الكبرى: التجمع الخامس والقاهرة الجديدة والمقطم ومدينتي والرحاب والعاصمة الإدارية والشيخ زايد و6 أكتوبر، وبنوصل ونركّب في كل محافظات مصر."
+AREAS_EN = "We serve Greater Cairo: Fifth Settlement, New Cairo, Mokattam, Madinaty, El Rehab, the New Capital, Sheikh Zayed and 6th of October, and we deliver and install in every governorate in Egypt."
 
 PAGES = {
   "": dict(
     t="مصنع أثاث حسب الطلب في القاهرة | " + BRAND,
-    d="مصنع أثاث تفصيل في القاهرة من المصنع مباشرة: مطابخ خشب، دريسنج روم، غرف نوم مودرن، سفرة وريسبشن وركنات بالمقاس. 363 مشروع و7 سنين خبرة. اطلب معاينة وعرض سعر.",
+    d="مصنع أثاث تفصيل في القاهرة من المصنع مباشرة: مطابخ خشب، دريسنج روم، غرف نوم مودرن، سفرة وريسبشن وركنات بالمقاس. أكتر من 500 وحدة و10 سنين خبرة. اطلب معاينة.",
     kw="مصنع أثاث, مصنع أثاث في القاهرة, أثاث تفصيل, أثاث حسب الطلب, أثاث مودرن, مطابخ خشب, غرف نوم مودرن, دريسنج روم, سفرة مودرن, ركنة مودرن, عبدالرحمن بكر فرنيتشر",
     kwe="furniture factory cairo, custom furniture egypt, modern furniture cairo, wooden kitchens, dressing rooms, made to measure furniture",
     te="Custom Furniture Factory in Cairo | Abdelrahman Bakr Furniture",
-    de="Made-to-measure furniture straight from our factory: kitchens, dressing rooms, bedrooms, dining and reception. 363 projects. Book a site visit."),
+    de="Made-to-measure furniture straight from our factory: kitchens, dressing rooms, bedrooms, dining and reception. 500+ units delivered. Book a site visit."),
   "collections": dict(
     t="أثاث تفصيل: مطابخ ودريسنج وغرف نوم | " + BRAND,
     d="كل تصنيفات الأثاث التفصيل: مطابخ خشب مودرن، دريسنج روم، غرف نوم وأطفال، سفرة، ريسبشن، ركنات ووحدات شاشة. تصنيع في مصنعنا بالمقاس.",
@@ -30,18 +30,20 @@ PAGES = {
     d="شوف صور حقيقية من مشروعاتنا: مطابخ، دريسنج، غرف نوم، سفرة وريسبشن اتصممت واتصنّعت واتركّبت في بيوت عملائنا في القاهرة. فلتر حسب المكان والستايل.",
     te="Our Projects: Real Custom Furniture | Abdelrahman Bakr Furniture",
     de="Real photos of kitchens, dressing rooms, bedrooms, dining and reception we designed, built and installed in our clients' homes in Cairo."),
-  "about": dict(t="من نحن | " + BRAND, d="عبدالرحمن بكر فرنيتشر مصنع أثاث حسب الطلب بخبرة 7 سنين في التشطيبات والتصميم الداخلي. بنصمم ونصنّع ونركّب الأثاث بالمقاس في القاهرة الكبرى.",
-    te="About Us | Abdelrahman Bakr Furniture", de="A custom furniture factory with 7 years of finishing and interior design experience. We design, build and install made-to-measure furniture in Cairo."),
+  "about": dict(t="من نحن | " + BRAND, d="عبدالرحمن بكر فرنيتشر مصنع أثاث حسب الطلب بخبرة أكتر من 10 سنين في التشطيبات والتصميم الداخلي. بنصمم ونصنّع ونركّب الأثاث بالمقاس في القاهرة الكبرى.",
+    te="About Us | Abdelrahman Bakr Furniture", de="A custom furniture factory with over 10 years of finishing and interior design experience. We design, build and install made-to-measure furniture in Cairo."),
   "difference": dict(t="ليه تختار أثاث من المصنع مباشرة؟ | " + BRAND, d="تصميم هندسي، تصنيع في مصنعنا بدون وسطاء، خامات بنختارها معاك، وتركيب بفريقنا. اعرف إيه اللي بيفرق أثاث عبدالرحمن بكر فرنيتشر.",
     te="Why Choose Us | Abdelrahman Bakr Furniture", de="Engineering-led design, built in our own factory with no middlemen, materials chosen with you and installed by our team."),
   "factory": dict(t="مصنعنا 1800 م² بالقناطر الخيرية | " + BRAND, d="مصنع أثاث على مساحة 1800 م² مجهز بأحدث المعدات وأمهر الفنيين في القناطر الخيرية. كل قطعة بتتقطع وتتجمع وتتراجع عندنا قبل التركيب.",
     te="Our 1,800 m² Factory | Abdelrahman Bakr Furniture", de="An 1,800 m² furniture factory with the latest machinery and skilled craftsmen. Every piece is cut, assembled and checked in-house."),
-  "faq": dict(t="أسئلة شائعة عن تفصيل الأثاث | " + BRAND, d="إجابات عن التصنيع بالمقاس والخامات، مدة التنفيذ، الضمان من 5 لـ 10 سنين، زيارة المصنع، والتوصيل والتركيب في القاهرة الكبرى.",
-    te="FAQ: Custom Furniture | Abdelrahman Bakr Furniture", de="Answers about custom sizes and materials, production time, our 5 to 10 year warranty, factory visits, delivery and installation."),
+  "faq": dict(t="أسئلة شائعة عن تفصيل الأثاث | " + BRAND, d="إجابات عن التصنيع بالمقاس والخامات، مدة التنفيذ، ضمان 5 سنين، زيارة المصنع، والتوصيل والتركيب في القاهرة الكبرى.",
+    te="FAQ: Custom Furniture | Abdelrahman Bakr Furniture", de="Answers about custom sizes and materials, production time, our 5 year warranty, factory visits, delivery and installation."),
   "reviews": dict(t="آراء العملاء | " + BRAND, d="اسمع من عملاء عبدالرحمن بكر فرنيتشر عن تجربتهم في تفصيل المطابخ والدريسنج وغرف النوم والريسبشن، بفيديوهات حقيقية من بيوتهم بعد التركيب.",
     te="Client Reviews | Abdelrahman Bakr Furniture", de="Hear from our clients about their custom kitchens, dressing rooms, bedrooms and reception, in videos from their homes."),
   "contact": dict(t="تواصل معنا – المعرض والشركة بالمقطم | " + BRAND, d="زورنا في المعرض والشركة بالمقطم، شارع 9 بجوار الركن الرياضي، أو كلمنا واتساب 01100381235. المصنع في القناطر الخيرية. اطلب معاينة وعرض سعر.",
     te="Contact Us – Showroom & Office in Mokattam | Abdelrahman Bakr Furniture", de="Visit our showroom and office in Mokattam, Street 9, or message us on WhatsApp. Our factory is in El Qanater El Khayreya. Request a site visit and quote."),
+  "abroad": dict(t="فرش شقق للمصريين بره مصر | " + BRAND, d="مقيم بره مصر وعايز تفرش بيتك في مصر؟ معاينة ورفع مقاسات، تصميم 3D ومقايسة أونلاين، وصور التصنيع على واتساب أول بأول لحد التسليم.",
+    te="Furnish Your Home in Egypt from Abroad | Abdelrahman Bakr Furniture", de="Live abroad and furnishing a home in Egypt? We measure on site, agree the 3D design and quotation online, and send production photos until handover."),
   "start": dict(t="اطلب معاينة وعرض سعر | " + BRAND, d="ابدأ مشروعك: قولنا المكان والمقاسات والستايل، ومهندس من فريقنا يتواصل معاك لمعاينة وعرض سعر للمطبخ أو الدريسنج أو غرفة النوم.",
     te="Request a Site Visit & Quote | Abdelrahman Bakr Furniture", de="Start your project: tell us the space, size and style and one of our engineers will contact you for a site visit and quote."),
 }
@@ -291,9 +293,9 @@ COLS = {
     h1e="Bespoke Furniture", ie="Have an idea or a space that needs a special piece? We build it in our factory: buffets, coffee corners, bathroom units, shelving and storage, to your size and materials."),
   "complete-home": dict(
     t="فرش شقق كامل من المصنع | " + BRAND,
-    d="فرش شقة كامل تفصيل من مصنعنا: مطبخ ودريسنج وغرف نوم وسفرة وريسبشن بتصميم واحد متناسق، من المعاينة لحد التسليم في القاهرة الكبرى.",
+    d="فرش شقة كامل تفصيل من مصنعنا: مطبخ ودريسنج وغرف نوم وسفرة وريسبشن بتصميم واحد متناسق، من المعاينة لحد التسليم في كل محافظات مصر.",
     h1="فرش شقق كامل تفصيل",
-    i="فرش شقة أو فيلا كاملة من مصنع واحد: المطبخ والدريسنج وغرف النوم والسفرة والريسبشن بتصميم واحد متناسق، ومسؤول واحد عن البيت كله من المعاينة لحد التسليم.",
+    i="فرش شقة أو فيلا كاملة من مصنع واحد: المطبخ والدريسنج وغرف النوم والسفرة والريسبشن بتصميم واحد متناسق، ومسؤول واحد عن البيت كله من المعاينة لحد التسليم. باقة الفرش 5,500 ج.م للمتر المربع، والتنفيذ في المتوسط 60 يوم.",
     te="Complete Home Furnishing | Abdelrahman Bakr Furniture", de="Furnish your whole home from one factory: kitchen, dressing room, bedrooms, dining and reception in one coherent design.",
-    h1e="Complete Home Furnishing", ie="Furnish a whole apartment or villa from one factory: kitchen, dressing room, bedrooms, dining and reception in one coherent design, with one team responsible from site visit to handover."),
+    h1e="Complete Home Furnishing", ie="Furnish a whole apartment or villa from one factory: kitchen, dressing room, bedrooms, dining and reception in one coherent design, with one team responsible from site visit to handover. The furniture package is EGP 5,500 per m² and typically takes 60 days."),
 }

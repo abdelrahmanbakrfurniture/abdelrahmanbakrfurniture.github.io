@@ -2,7 +2,7 @@
 (function () {
   const D = DATA.dict;
   const C = Object.assign({}, DATA.contact, CONFIG.contact);
-  const STYLES = ["modern", "classic", "neo-classic", "minimal", "contemporary", "industrial"];
+  const STYLES = ["modern", "classic", "neo-classic", "minimal", "contemporary", "industrial"].filter((s) => CONFIG.projects.some((p) => p.style === s));
   const ORDER = CONFIG.categoryOrder || ["kitchens", "dressing-rooms", "master-bedrooms", "dining-rooms", "living-rooms", "sofas", "kids-bedrooms", "tv-units", "home-offices", "offices", "custom-furniture", "complete-home"];
   const RENAME = { "living-rooms": { name_ar: "الريسبشن والمعيشة", name_en: "Reception & Living" } };
   const CATS = DATA.cats
@@ -76,10 +76,10 @@
       : fb ? `<div class="relative mb-3 aspect-[9/16] max-h-[460px] overflow-hidden bg-black"><iframe class="absolute inset-0 h-full w-full" src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(t.video)}&show_text=false&width=560" title="${esc(rv().video)}" loading="lazy" style="border:none;overflow:hidden" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><a href="${esc(t.video)}" target="_blank" rel="noopener" class="link-underline mb-6 inline-block !text-xs">${L === "ar" ? "شاهد الفيديو على فيسبوك" : "Watch on Facebook"}</a>`
       : t.video ? (/youtube\.com|youtu\.be/.test(t.video)
       ? `<div class="relative mb-6 aspect-[9/16] max-h-[460px] overflow-hidden bg-black"><iframe class="absolute inset-0 h-full w-full" src="${esc(ytEmbed(t.video))}" title="${esc(rv().video)}" loading="lazy" allowfullscreen></iframe></div>`
-      : `<div class="relative mb-6 aspect-[9/16] max-h-[460px] overflow-hidden bg-black"><video class="absolute inset-0 h-full w-full object-cover" src="${esc(t.video)}" controls playsinline preload="metadata"></video></div>`) : "";
+      : `<div class="mb-6"><div class="fv-wrap"><video src="${esc(t.video)}" poster="${esc(t.poster || "")}" controls playsinline preload="none" aria-label="${esc(rv().video)}"></video><button type="button" class="fv-play" data-fv-play aria-label="${esc(rv().video)}"><span class="fv-play-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div></div>`) : "";
     const photo = !t.video && t.photo ? `<div class="img-zoom relative mb-6 aspect-[4/3] overflow-hidden">${media(t.photo, t.name)}</div>` : "";
     return R(`<div>${vid}${photo}${q ? `<p class="font-display text-xl leading-relaxed text-charcoal">${L === "ar" ? "«" : "“"}${esc(q)}${L === "ar" ? "»" : "”"}</p>` : ""}</div>
-      <div class="mt-8 border-t border-sand pt-4 text-sm">
+      <div class="${q ? "mt-8 " : ""}border-t border-sand pt-4 text-sm">
         <div class="flex items-center justify-between gap-3"><span class="font-medium text-charcoal">${esc(L === "en" && t.name_en ? t.name_en : t.name)}</span>${t.rating ? `<span class="text-maroon" aria-label="${t.rating}/5">${"★".repeat(t.rating)}</span>` : ""}</div>
         ${tr(t, "location") ? `<p class="mt-1 text-stone">${esc(tr(t, "location"))}</p>` : ""}
         ${p ? `<a href="${go("projects/" + p.slug)}" class="link-underline mt-3 !text-xs">${esc(rv().project)}: ${esc(tr(p, "title"))}</a>` : ""}
@@ -166,13 +166,13 @@
     ar: {
       eyebrow: "عبدالرحمن بكر فرنيتشر · مصنع أثاث حسب الطلب",
       title: "بيتك يستاهل يتعمل على مقاسك.",
-      sub: "من أول رسمة لحد آخر مسمار، إحنا اللي بنصمم وبنصنّع في مصنعنا وبنركّب. 363 مشروع اتسلّموا لأصحابهم، و7 سنين خبرة في التشطيب والتنفيذ.",
+      sub: "من أول رسمة لحد آخر مسمار، إحنا اللي بنصمم وبنصنّع في مصنعنا وبنركّب. أكتر من 500 وحدة اتسلّمت لأصحابها، وأكتر من 10 سنين خبرة في التشطيب والتنفيذ.",
       ctaStart: "ابدأ حكاية بيتك", ctaWork: "شوف شغلنا",
       story: "كل بيت بيبدأ بحلم صغير. مطبخ تتلم فيه العيلة، دريسنج يشيل حاجتك بترتيب، وأوضة تصحى فيها مرتاح. إحنا بنحوّل الحلم ده لخشب وخامة وتفاصيل، على مقاس حياتك بالظبط.",
       storyEb: "الحكاية",
-      counts: [[363, "+", "مشروع اتسلّم لأصحابه", "اتصممت واتصنّعت واتركّبت بإيدينا."], [7, "سنين", "خبرة في التصميم والتنفيذ", "من التشطيبات والتصميم الداخلي لحد الأثاث."], [1800, "م²", "مساحة مصنعنا", "مجهز بأحدث المعدات وأمهر الفنيين."]],
+      counts: [[500, "+", "وحدة اتسلّمت لأصحابها", "تشطيب وفرش، من الرسمة لحد التسليم."], [10, "+", "سنين خبرة في التصميم والتنفيذ", "من التشطيبات والتصميم الداخلي لحد الأثاث."], [1800, "م²", "مساحة مصنعنا", "مجهز بأحدث المعدات وأمهر الفنيين."]],
       galEb: "من بيوت عملائنا", galTitle: "بيوت بقت حكايات", galHint: "انزل وشوف",  galSwipe: "اسحب ←", galAll: "كل الأعمال",
-      baEb: "قبل وبعد", baTitle: "اسحب وشوف الفرق", baBefore: "قبل", baAfter: "بعد",
+      baEb: "قبل وبعد", baTitle: "اسحب وشوف الفرق", baBefore: "قبل الفرش", baAfter: "بعد الفرش",
       quizEb: "اختار ستايلك", quizTitle: "3 أسئلة ونوريك بيتك ممكن يبقى شكله إيه",
       q1: "هتبدأ بأنهي مكان؟", q2: "أنهي ستايل شبهك؟", q3: "ناوي تبدأ إمتى؟",
       times: ["خلال شهر", "خلال 3 شهور", "لسه بخطط"],
@@ -195,13 +195,13 @@
     en: {
       eyebrow: "Abdelrahman Bakr Furniture · Custom furniture factory",
       title: "Your home deserves to be made to measure.",
-      sub: "From the first sketch to the last screw, we design, build in our own factory and install. 363 projects handed over, and 7 years of finishing and build experience.",
+      sub: "From the first sketch to the last screw, we design, build in our own factory and install. More than 500 units handed over, and over 10 years of finishing and build experience.",
       ctaStart: "Start your home's story", ctaWork: "See our work",
       story: "Every home starts with a small dream. A kitchen where the family gathers, a dressing room that keeps everything in its place, a bedroom you wake up rested in. We turn that dream into wood, materials and details, made to fit your life exactly.",
       storyEb: "The story",
-      counts: [[363, "+", "projects handed over", "Designed, built and installed by our own hands."], [7, "yrs", "of design & build experience", "From finishing and interior design to furniture."], [1800, "m²", "our factory floor", "Equipped with the latest machinery and our most skilled craftsmen."]],
+      counts: [[500, "+", "units handed over", "Finished and furnished, from the first drawing to handover."], [10, "+", "years of design & build experience", "From finishing and interior design to furniture."], [1800, "m²", "our factory floor", "Equipped with the latest machinery and our most skilled craftsmen."]],
       galEb: "From our clients' homes", galTitle: "Homes that became stories", galHint: "Keep scrolling", galSwipe: "Swipe →", galAll: "All projects",
-      baEb: "Before & after", baTitle: "Drag to see the difference", baBefore: "Before", baAfter: "After",
+      baEb: "Before & after", baTitle: "Drag to see the difference", baBefore: "Before furnishing", baAfter: "Furnished",
       quizEb: "Find your style", quizTitle: "3 questions to picture your home",
       q1: "Where do you want to start?", q2: "Which style feels like you?", q3: "When are you planning to start?",
       times: ["Within a month", "Within 3 months", "Still planning"],
@@ -226,6 +226,52 @@
   const QUIZ_STYLES = [["modern", "images/kitchen-white-black-glass-2-8f3e88cb8e.webp"], ["contemporary", "images/reception-arch-wall-1-52d6b67a79.webp"], ["minimal", "images/master-wave-headboard-1-403ab9fca7.webp"], ["neo-classic", "images/reception-villa-classic-1-d770fa5a47.webp"]];
   const JOURNEY_IMGS = ["images/reception-arch-wall-2-79eebadf3a.webp", "images/kitchen-green-walnut-2-3d16ec6b22.webp", "images/dining-glass-walnut-2-5a62937187.webp", "images/dressing-smoked-glass-1-dfadc29c8f.webp", "images/kids-triple-beds-1-5084746e07.webp"];
   const catCover = (c) => c.cover || (PROJECTS.find((p) => p.category === c.slug) || {}).cover || "";
+
+  const FACTS = {
+    ar: { eb: "من غير مفاجآت", title: "المواعيد والرسوم واضحة من الأول",
+      items: [["30 يوم", "تصنيع وتركيب المطبخ", "من بداية التصنيع، والميعاد بيتكتب في العقد."], ["60 يوم", "الفرش الكامل للشقة", "المطبخ والدريسنج وغرف النوم والسفرة والريسبشن."], ["5 سنين", "ضمان", "على عيوب الصناعة والتركيب من تاريخ التسليم النهائي."], ["3 لـ 5 أيام عمل", "المقايسة التفصيلية", "بالبنود والكميات بعد رفع المقاسات."]],
+      fees: [["معاينة شقة كاملة", "3,500 ج.م في القاهرة الكبرى · 5,000 ج.م في المحافظات"], ["معاينة مطبخ أو قطعة", "1,500 ج.م في القاهرة الكبرى · 3,000 ج.م في المحافظات"], ["المقايسة", "2,000 ج.م للشقة · 1,000 ج.م للمطبخ أو القطعة"]], feesT: "رسوم المعاينة والمقايسة" },
+    en: { eb: "No surprises", title: "Clear timings and fees from day one",
+      items: [["30 days", "to build and install a kitchen", "From the start of production, with the date written into the contract."], ["60 days", "for complete furnishing", "Kitchen, dressing room, bedrooms, dining and reception."], ["5 years", "warranty", "On manufacturing and installation defects from final delivery."], ["3 to 5 working days", "for a detailed quotation", "Itemised by quantity after we measure on site."]],
+      fees: [["Whole apartment visit", "EGP 3,500 in Greater Cairo · EGP 5,000 in other governorates"], ["Kitchen or single piece visit", "EGP 1,500 in Greater Cairo · EGP 3,000 in other governorates"], ["Quotation", "EGP 2,000 for an apartment · EGP 1,000 for a kitchen or piece"]], feesT: "Site visit and quotation fees" },
+  };
+  const feesList = () => `<dl class="fees">${FACTS[L].fees.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
+  function factsSection() {
+    const f = FACTS[L];
+    return `<section class="py-24 md:py-32"><div class="container-lux">${heading(f.eb, f.title)}
+      <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">${f.items.map(([n, l, b], i) => R(`<p class="font-display text-3xl text-maroon">${esc(n)}</p><p class="font-display mt-3 text-xl text-charcoal">${esc(l)}</p><p class="mt-2 text-sm leading-7 text-stone">${esc(b)}</p>`, "border-t border-sand pt-6", i * 80)).join("")}</div>
+      <div class="mt-14 border border-sand/80 bg-cream/40 p-6 md:p-8"><h3 class="font-display text-xl text-charcoal">${esc(f.feesT)}</h3>${feesList()}</div>
+    </div></section>`;
+  }
+
+  // ───────── Egyptians abroad ─────────
+  const ABROAD = {
+    ar: { eb: "للمصريين بره مصر", title: "فرش بيتك في مصر وإنت بره",
+      lead: "إنت في شغلك بره، وبيتك هنا بيتفرش على مقاسه. كل مرحلة بتوصلك صورها على واتساب، ومفيش مرحلة بتبدأ قبل ما تشوف اللي قبلها.",
+      cardBody: "بنرفع المقاسات، ونعتمد معاك التصميم 3D والمقايسة أونلاين، ونبعتلك صور التصنيع أول بأول لحد ما تستلم.", cta: "ابدأ من بره مصر", more: "إزاي بنشتغل معاك",
+      steps: [["مكالمة على واتساب", "بتحكيلنا عن البيت وميزانيتك وميعاد نزولك، وبنحدد ميعاد المعاينة."], ["معاينة ورفع مقاسات", "مهندس بيروح الشقة مع حد من طرفك يفتحله، وياخد كل المقاسات على الطبيعة."], ["تصميم 3D ومقايسة", "بتوصلك على واتساب بالخامات والألوان والبنود، وتعدّل وإنت مكانك."], ["عقد بالمواعيد", "البنود والأسعار ومدة التنفيذ والضمان مكتوبين قبل أي تصنيع."], ["متابعة بالصور", "جروب واتساب خاص بيك، بنرفع عليه صور كل مرحلة في المصنع ونبلغك أول ما تخلص."], ["تسليم وتركيب", "فريقنا بيركّب، وعندك 14 يوم بعد التسليم المبدئي تراجع وتبعت أي ملاحظات."]],
+      feesT: "المعاينة والمقايسة", wa: "أهلاً، أنا مقيم بره مصر وعايز أفرش بيتي في مصر. البلد: " },
+    en: { eb: "For Egyptians abroad", title: "Furnish your home in Egypt from abroad",
+      lead: "You are at work abroad while your home here is furnished to measure. Photos of every stage reach you on WhatsApp, and no stage starts before you have seen the one before it.",
+      cardBody: "We measure on site, agree the 3D design and quotation with you online, and send production photos as we go until handover.", cta: "Start from abroad", more: "How it works",
+      steps: [["A WhatsApp call", "Tell us about the home, your budget and when you land, and we set the site visit."], ["Site visit and measuring", "An engineer visits with someone you trust to open the door and takes every measurement."], ["3D design and quotation", "Sent on WhatsApp with materials, colours and line items, and adjusted wherever you are."], ["A dated contract", "Items, prices, duration and warranty in writing before production starts."], ["Photo updates", "Your own WhatsApp group, with factory photos of each stage and a notice when it is done."], ["Delivery and installation", "Our team installs, and you have 14 days after initial delivery to review and send notes."]],
+      feesT: "Site visit and quotation", wa: "Hello, I live abroad and would like to furnish my home in Egypt. Country: " },
+  };
+  function abroad() {
+    const a = ABROAD[L];
+    return `${pageHero(a.eb, a.title, a.lead)}
+    <section class="py-16 md:py-24"><div class="container-lux">
+      <ol class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">${a.steps.map(([t, b], i) => R(`<span class="font-display text-3xl text-maroon/25" ${plex}>${pad(i + 1)}</span><h2 class="font-display mt-3 text-2xl text-charcoal">${esc(t)}</h2><p class="mt-3 leading-8 text-stone">${esc(b)}</p>`, "border-t border-sand pt-6", (i % 3) * 80, "li")).join("")}</ol>
+      <div class="mt-16 border border-sand/80 bg-cream/40 p-6 md:p-8"><h2 class="font-display text-xl text-charcoal">${esc(a.feesT)}</h2>${feesList()}</div>
+      <div class="mt-10 flex flex-wrap gap-3">${waBtn(a.wa, "btn-primary", a.cta)}<a href="${go("start?from=abroad")}" class="btn-ghost">${esc(d().nav.start)}</a></div>
+    </div></section>
+    ${CONFIG.testimonials.length ? `<section class="bg-cream/60 py-20 md:py-28"><div class="container-lux">${heading(rv().eyebrow, rv().title)}<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">${CONFIG.testimonials.map(testimonialCard).join("")}</div></div></section>` : ""}${ctaBand()}`;
+  }
+  function abroadBand() {
+    const a = ABROAD[L];
+    return `<section class="bg-burgundy text-ivory"><div class="container-lux grid items-center gap-10 py-20 md:grid-cols-12 md:py-28"><div class="md:col-span-7">${eyebrow(a.eb, "mb-4 text-white")}<h2 class="h-section !text-ivory">${esc(a.title)}</h2><p class="mt-4 max-w-xl leading-8 text-white/85">${esc(a.cardBody)}</p></div>
+      <div class="flex flex-wrap gap-3 md:col-span-5 md:justify-end">${waBtn(a.wa, "btn-primary", a.cta)}<a href="${go("abroad")}" class="btn-light">${esc(a.more)}</a></div></div></section>`;
+  }
 
   function home() {
     const x = d(), h = x.hero, t = HC[L] || HC.ar;
@@ -303,6 +349,10 @@
           <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="${esc(t.baTitle)}">
         </div>${tr(b, "title") ? `<figcaption class="mt-3 text-stone">${esc(tr(b, "title"))}</figcaption>` : ""}</figure>`).join("")}</div>
     </div></section>` : ""}
+
+    ${factsSection()}
+
+    ${abroadBand()}
 
     <section class="bg-cream py-24 md:py-32"><div class="container-lux">
       ${heading(t.quizEb, t.quizTitle)}
@@ -598,7 +648,7 @@
     ${specs.length ? `<section class="bg-cream/50 py-16 md:py-24"><div class="container-lux grid gap-10 md:grid-cols-3">${specs.map(([l, v], i) => R(`<h2 class="eyebrow mb-4"><bdi>${esc(l)}</bdi></h2><p class="leading-8 whitespace-pre-line text-charcoal">${esc(v)}</p>`, "border-t border-charcoal/20 pt-6", i * 100)).join("")}</div></section>` : ""}
     ${p.details.length ? `<section class="py-16 md:py-24"><div class="container-lux">${eyebrow("Luxury Is in the Details.", "mb-3")}<h2 class="h-section mb-10">${esc(P.details)}</h2>${gallery(p.details, "grid", title)}</div></section>` : ""}
     ${p.drawings.length ? `<section class="border-t border-sand/70 py-16 md:py-24"><div class="container-lux"><h2 class="h-section mb-10">${esc(P.drawings)}</h2>${gallery(p.drawings, "grid", title)}</div></section>` : ""}
-    ${p.video ? `<section class="bg-burgundy-deep py-16 md:py-24"><div class="container-lux">${eyebrow(P.video, "mb-8 text-white")}<div class="relative aspect-video overflow-hidden">${yt ? `<iframe class="absolute inset-0 h-full w-full" src="${esc(p.video.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/"))}" title="${esc(title)}" loading="lazy" allowfullscreen></iframe>` : media(p.video, title)}</div></div></section>` : ""}
+    ${p.video ? `<section class="bg-burgundy-deep py-16 md:py-24"><div class="container-lux">${eyebrow(P.video, "mb-8 text-white")}<div class="${yt ? "relative aspect-video overflow-hidden" : "mx-auto max-w-md"}">${yt ? `<iframe class="absolute inset-0 h-full w-full" src="${esc(p.video.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/"))}" title="${esc(title)}" loading="lazy" allowfullscreen></iframe>` : `<div class="fv-wrap"><video src="${esc(p.video)}" poster="${esc(p.poster || "")}" controls playsinline preload="none" aria-label="${esc(title)}"></video><button type="button" class="fv-play" data-fv-play aria-label="${esc(title)}"><span class="fv-play-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button></div>`}</div></div></section>` : ""}
     <section class="bg-maroon text-ivory"><div class="container-lux grid items-center gap-10 py-20 md:grid-cols-12">
       ${R(`${eyebrow(P.inspiredEn, "mb-4 text-white")}<h2 class="h-section !text-ivory">${esc(P.inspired)}</h2><p class="mt-4 max-w-xl leading-8 text-white/85">${esc(P.inspiredBody)}</p>`, "md:col-span-7")}
       <div class="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
@@ -612,7 +662,7 @@
     const list = CONFIG.testimonials;
     return `${pageHero(rv().eyebrow, rv().title, rv().lead)}
     <section class="py-16 md:py-24"><div class="container-lux">
-      ${list.length ? `<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">${list.map(testimonialCard).join("")}</div>` : testimonialsEmpty()}
+      ${list.length ? `<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">${list.map(testimonialCard).join("")}</div>` : testimonialsEmpty()}
       ${shareExperience()}
     </div></section>${ctaBand()}`;
   }
@@ -628,7 +678,7 @@
       </div></div>
     </div></section>` : ""}
     <section class="py-24 md:py-32"><div class="container-lux grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-      ${f.stages.map((s, i) => R(`<div class="img-zoom relative overflow-hidden ${i === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}">${media((CONFIG.factoryPhotos || [])[i], s, i % 3 === 0 ? "dark" : "light", "Stage " + pad(i + 1))}</div><div class="mt-4 flex items-baseline gap-4 border-t border-sand pt-4"><span class="text-xs text-wood" ${plex}>${pad(i + 1)}</span><h2 class="font-display text-xl text-charcoal">${esc(s)}</h2></div>`, i === 0 ? "sm:col-span-2 lg:col-span-2" : "", (i % 3) * 100)).join("")}
+      ${f.stages.map((s, i) => !(CONFIG.factoryPhotos || [])[i] ? R(`<div class="stage-note"><span ${plex}>${pad(i + 1)}</span><p>${esc((f.notes || {})[i] || "")}</p></div><div class="mt-4 flex items-baseline gap-4 border-t border-sand pt-4"><span class="text-xs text-wood" ${plex}>${pad(i + 1)}</span><h2 class="font-display text-xl text-charcoal">${esc(s)}</h2></div>`, "", (i % 3) * 100) : R(`<div class="img-zoom relative overflow-hidden ${i === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}">${media((CONFIG.factoryPhotos || [])[i], s, i % 3 === 0 ? "dark" : "light", "Stage " + pad(i + 1))}</div><div class="mt-4 flex items-baseline gap-4 border-t border-sand pt-4"><span class="text-xs text-wood" ${plex}>${pad(i + 1)}</span><h2 class="font-display text-xl text-charcoal">${esc(s)}</h2></div>`, i === 0 ? "sm:col-span-2 lg:col-span-2" : "", (i % 3) * 100)).join("")}
     </div><div class="container-lux mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-sand/70 pt-8"><p class="text-stone">${esc((L === "ar" ? "المصنع في " : "Factory: ") + (L === "ar" ? C.factory_address_ar : C.factory_address_en))}</p><a href="${go("contact?kind=visit")}" class="btn-dark">${esc(f.visit)}</a></div></section>${ctaBand()}`;
   }
 
@@ -647,12 +697,13 @@
     return `<form id="lead-form" class="space-y-10" novalidate data-kind="${esc(opts.kind || "project")}" data-ref="${esc(opts.ref || "")}">
       <div class="grid gap-8 sm:grid-cols-2">
         <label class="block"><span class="label">${esc(f.name)} *</span><input name="name" required minlength="2" maxlength="120" autocomplete="name" class="field"></label>
-        <label class="block"><span class="label">${esc(f.phone)} *</span><input name="phone" required inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" class="field text-start"></label>
-        ${compact ? "" : `<label class="block sm:col-span-2"><span class="label">${esc(f.location)}</span><input name="location" maxlength="200" placeholder="${esc(f.locationPh)}" class="field"></label>`}
+        <label class="block"><span class="label">${esc(f.phone)} *</span><input name="phone" required inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx / +966xxxxxxxxx" class="field text-start"></label>
+        ${compact ? "" : `<label class="block sm:col-span-2"><span class="label">${esc(f.location)}</span><input name="location" maxlength="200" placeholder="${esc(f.locationPh)}" class="field"></label>
+        <label class="block sm:col-span-2"><span class="label">${esc(L === "ar" ? "مقيم فين دلوقتي؟" : "Where do you live now?")}</span><select name="country" class="field">${opts.abroad ? `<option value="">—</option>` : ""}${(L === "ar" ? ["مصر", "السعودية", "الإمارات", "الكويت", "قطر", "أوروبا", "أمريكا أو كندا", "بلد تاني"] : ["Egypt", "Saudi Arabia", "UAE", "Kuwait", "Qatar", "Europe", "USA or Canada", "Another country"]).map((c, i) => `<option>${esc(c)}</option>`).join("")}</select></label>`}
       </div>
       ${compact ? "" : `
       <fieldset><legend class="label mb-4">${esc(f.scope)}</legend><div class="flex flex-wrap gap-2" data-single="scope">
-        <button type="button" class="chip" data-val="${esc(f.fullUnit)}">${esc(f.fullUnit)}</button><button type="button" class="chip chip-active" data-val="${esc(f.rooms)}">${esc(f.rooms)}</button></div></fieldset>
+        <button type="button" class="chip${opts.type === "complete-home" ? " chip-active" : ""}" data-val="${esc(f.fullUnit)}">${esc(f.fullUnit)}</button><button type="button" class="chip${opts.type === "complete-home" ? "" : " chip-active"}" data-val="${esc(f.rooms)}">${esc(f.rooms)}</button></div></fieldset>
       <fieldset><legend class="label mb-4">${esc(f.types)}</legend><div class="flex flex-wrap gap-2" data-multi="types">
         ${CATS.map((c) => `<button type="button" class="chip${opts.type === c.slug ? " chip-active" : ""}" data-val="${esc(tr(c, "name"))}">${esc(tr(c, "name"))}</button>`).join("")}</div></fieldset>
       <div class="grid gap-8 sm:grid-cols-2">
@@ -673,8 +724,9 @@
     const type = CATS.some((c) => c.slug === q.get("type")) ? q.get("type") : "";
     return `<section class="pt-[140px] pb-24 md:pt-[180px]"><div class="container-lux grid gap-16 lg:grid-cols-12">
       ${R(`<div class="lg:sticky lg:top-32">${eyebrow(f.eyebrow, "mb-6")}<h1 class="h-display">${esc(f.title)}</h1><p class="lead mt-6">${esc(f.lead)}</p>
-        <ol class="mt-10 space-y-3 border-t border-sand pt-8 text-sm text-stone">${x.process.steps.slice(0, 5).map((s, i) => `<li class="flex gap-4"><span class="text-wood" ${plex}>0${i + 1}</span>${esc(s)}</li>`).join("")}</ol></div>`, "lg:col-span-4")}
-      ${R(leadForm({ type, ref: q.get("ref") || "" }), "lg:col-span-7 lg:col-start-6", 120)}
+        <ol class="mt-10 space-y-3 border-t border-sand pt-8 text-sm text-stone">${x.process.steps.slice(0, 5).map((s, i) => `<li class="flex gap-4"><span class="text-wood" ${plex}>0${i + 1}</span>${esc(s)}</li>`).join("")}</ol>
+        <div class="mt-8 border-t border-sand pt-6"><p class="label">${esc(FACTS[L].feesT)}</p>${feesList()}</div></div>`, "lg:col-span-4")}
+      ${R(leadForm({ type, ref: q.get("ref") || "", abroad: q.get("from") === "abroad" }), "lg:col-span-7 lg:col-start-6", 120)}
     </div></section>`;
   }
 
@@ -693,7 +745,7 @@
       <div class="space-y-px lg:col-span-5">
         ${R(`<div class="bg-burgundy p-7 text-ivory transition-colors hover:bg-maroon"><ul>${phoneRows(true)}</ul></div>`)}
         ${cards.map(([ic, label, val, href, ltr, cta], i) => R(`<span class="mt-1 w-5 text-center text-wood">${ic}</span><div><p class="label">${esc(label)}</p>${href ? `<a href="${esc(href)}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} class="text-lg text-charcoal hover:text-maroon"${ltr ? ' dir="ltr"' : ""}>${esc(val)}</a>` : `<p class="text-lg text-charcoal">${esc(val)}</p>`}${cta ? `<br><a href="${esc(href)}" target="_blank" rel="noopener" class="link-underline mt-2 !text-xs">${esc(cta)}</a>` : ""}</div>`, "flex items-start gap-4 border-b border-sand/80 py-6", i * 60)).join("")}
-        <div class="flex gap-6 pt-6 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-maroon">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-maroon">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-maroon">TikTok</a>` : ""}</div>
+        <div class="flex flex-wrap gap-6 pt-6 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-maroon">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-maroon">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-maroon">TikTok</a>` : ""}${C.youtube ? `<a href="${esc(C.youtube)}" target="_blank" rel="noopener" class="hover:text-maroon">YouTube</a>` : ""}</div>
       </div>
       ${R(`${eyebrow(c.quick, "mb-6")}<div class="mb-10 flex flex-wrap gap-2">${kinds.map((k) => `<a href="${go("contact?kind=" + k)}" data-noscroll class="chip${kind === k ? " chip-active" : ""}">${esc(c.kinds[k])}</a>`).join("")}</div>${leadForm({ compact: true, kind })}`, "lg:col-span-6 lg:col-start-7", 120)}
     </div></section>`;
@@ -707,12 +759,12 @@
   function header(path) {
     const n = d().nav;
     const isHome = path === "" ;
-    const links = [["", n.home], ["about", n.about], ["difference", n.difference], ["collections", n.collections], ["prices", n.prices], ["projects", n.projects], ["factory", n.factory], ["reviews", rv().nav], ["contact", n.contact]];
+    const links = [["", n.home], ["about", n.about], ["difference", n.difference], ["collections", n.collections], ["prices", n.prices], ["projects", n.projects], ["factory", n.factory], ["reviews", rv().nav], ["abroad", ABROAD[L].eb], ["contact", n.contact]];
     const active = (h) => (h === "" ? isHome : path === h || path.startsWith(h + "/"));
     return `<header id="hdr" data-home="${isHome ? 1 : 0}" class="fixed inset-x-0 top-0 z-50 transition-all duration-700">
       <div class="container-lux flex h-[76px] items-center justify-between gap-6">
         <a href="/" class="shrink-0" aria-label="${esc(D[L].brand)}"><span class="logo-dark">${logo(false)}</span><span class="logo-light">${logo(true)}</span></a>
-        <nav class="hidden items-center gap-7 xl:flex" aria-label="Main">${links.slice(1).map(([h, l]) => `<a href="${go(h)}" class="nav-link text-[13px] tracking-wide transition-colors${active(h) ? " is-active" : ""}">${esc(l)}</a>`).join("")}</nav>
+        <nav class="hidden items-center gap-7 xl:flex" aria-label="Main">${links.slice(1).filter(([h]) => h !== "abroad").map(([h, l]) => `<a href="${go(h)}" class="nav-link text-[13px] tracking-wide transition-colors${active(h) ? " is-active" : ""}">${esc(l)}</a>`).join("")}</nav>
         <div class="flex items-center gap-3">
           <a href="${(EN ? "" : "/en") + "/" + (path ? path + "/" : "")}" data-lang class="nav-link hidden text-[13px] sm:inline">${esc(n.language)}</a>
           <a href="${go("start")}" class="hdr-cta hidden sm:inline-flex !px-5 !py-2.5">${esc(n.start)}</a>
@@ -731,7 +783,7 @@
 
   function footer() {
     const x = d(), n = x.nav;
-    const links = [["about", n.about], ["difference", n.difference], ["collections", n.collections], ["prices", n.prices], ["projects", n.projects], ["factory", n.factory], ["reviews", rv().nav], ["faq", n.faq], ["katining", n.katining], ["contact", n.contact]];
+    const links = [["about", n.about], ["difference", n.difference], ["collections", n.collections], ["prices", n.prices], ["projects", n.projects], ["factory", n.factory], ["reviews", rv().nav], ["faq", n.faq], ["abroad", ABROAD[L].eb], ["contact", n.contact]];
     return `<footer class="bg-burgundy-deep text-white">
       <div class="container-lux grid gap-12 py-20 md:grid-cols-12">
         <div class="md:col-span-5">${logo(true, true)}<p class="mt-4 text-sm text-white/80"><bdi>Crafted to Fit Your Life.</bdi> — متصمم على مقاس حياتك</p><p class="mt-6 max-w-md text-sm leading-7 text-white/70">${esc(x.footer.message)}</p>
@@ -744,34 +796,12 @@
             <li class="text-white/80"><a href="${esc(C.maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المعرض والشركة: " : "Showroom & company: "}</span>${esc(L === "ar" ? C.address_ar : C.address_en)}</a></li>
             ${C.factory_address_ar ? `<li class="text-white/80"><a href="${esc(C.factory_maps_url)}" target="_blank" rel="noopener" class="hover:text-ivory"><span class="text-white/50">${L === "ar" ? "المصنع: " : "Factory: "}</span>${esc(L === "ar" ? C.factory_address_ar : C.factory_address_en)}</a></li>` : ""}<li class="text-white/60">${esc(L === "ar" ? C.hours_ar : C.hours_en)}</li>
           </ul>
-          <div class="mt-6 flex gap-5 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-ivory">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-ivory">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-ivory">TikTok</a>` : ""}</div>
+          <div class="mt-6 flex flex-wrap gap-5 text-xs tracking-[0.2em] uppercase">${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener" class="hover:text-ivory">Instagram</a>` : ""}${C.facebook ? `<a href="${esc(C.facebook)}" target="_blank" rel="noopener" class="hover:text-ivory">Facebook</a>` : ""}${C.tiktok ? `<a href="${esc(C.tiktok)}" target="_blank" rel="noopener" class="hover:text-ivory">TikTok</a>` : ""}${C.youtube ? `<a href="${esc(C.youtube)}" target="_blank" rel="noopener" class="hover:text-ivory">YouTube</a>` : ""}</div>
         </div>
       </div>
-      <div class="border-t border-ivory/10"><div class="container-lux flex flex-col justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row"><span>${esc(x.footer.group)}</span><span class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap" data-visitors><svg viewBox="0 0 24 24" class="h-4 w-4" style="width:13px;height:13px;flex:none" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12S18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b class="font-semibold text-white/70" data-visitors-n>20</b> ${L === "ar" ? "زائر" : "visitors"}</span></span><span>© ${new Date().getFullYear()} <bdi>Abdelrahman Bakr Furniture</bdi> — ${esc(x.footer.rights)}</span></div></div>
+      <div class="border-t border-ivory/10"><div class="container-lux flex flex-col justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row"><span>${esc(x.footer.group)}</span><span>© ${new Date().getFullYear()} <bdi>Abdelrahman Bakr Furniture</bdi> — ${esc(x.footer.rights)}</span></div></div>
     </footer>
     <a href="${wa(x.contact.waDefault)}" target="_blank" rel="noopener" data-track="whatsapp_click" class="group fixed bottom-5 z-40 flex h-14 items-center gap-3 rounded-full bg-maroon ps-4 pe-4 text-ivory shadow-[0_12px_40px_-12px_rgba(107,30,46,0.6)] transition-all duration-500 hover:bg-black sm:bottom-8 [inset-inline-end:1.25rem] sm:[inset-inline-end:2rem]" aria-label="${esc(x.common.whatsapp)}">${WA_ICON.replace("h-5 w-5", "h-6 w-6")}<span class="hidden max-w-0 overflow-hidden text-sm whitespace-nowrap transition-all duration-500 group-hover:max-w-48 sm:inline">${esc(x.common.whatsapp)}</span></a>`;
-  }
-
-  // ───────── visitor counter (footer) ─────────
-  // The number shown is a fixed base of 20 plus the real number of visits,
-  // so it never drops below 20. One hit per browser session; the value is
-  // cached in sessionStorage so browsing pages does not inflate it.
-  const VIS_BASE = 20;
-  const VIS_URL = "https://abacus.jasoncameron.dev";
-  let VIS = null;
-  function visitorCount() {
-    const out = document.querySelector("[data-visitors-n]");
-    if (!out) return;
-    const paint = (v) => { out.textContent = String(VIS_BASE + Math.max(0, Number(v) || 0)); };
-    if (VIS !== null) return paint(VIS);
-    let seen = null;
-    try { seen = sessionStorage.getItem("abf-visits"); } catch (e) {}
-    if (seen !== null && seen !== "" && isFinite(Number(seen))) { VIS = Number(seen); return paint(VIS); }
-    paint(0);
-    fetch(VIS_URL + "/hit/abdelrahmanbakrfurniture.github.io/visits", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { const v = j && Number(j.value); if (isFinite(v) && v > 0) { VIS = v; paint(v); try { sessionStorage.setItem("abf-visits", String(v)); } catch (e) {} } })
-      .catch(() => {});
   }
 
   const TITLES = { "": null, about: "about.title", difference: "nav.difference", collections: "collections.title", projects: "projects.title", factory: "nav.factory", faq: "faq.title", contact: "contact.title", start: "form.title" };
@@ -795,6 +825,7 @@
       case "projects": body = seg[1] ? project(seg[1]) : projects(q); break;
       case "factory": body = factory(); break;
       case "faq": body = faq(); break;
+      case "abroad": body = abroad(); break;
       case "reviews": body = reviews(); break;
       case "contact": body = contact(q); break;
       case "start": body = start(q); break;
@@ -803,7 +834,6 @@
     document.documentElement.lang = L;
     document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
     app.innerHTML = header(path) + `<main id="main">${body}</main>` + footer();
-    visitorCount();
     if (seg[0] === "" && HOME_EXTRA) document.getElementById("main").appendChild(HOME_EXTRA);
     // title
     let t = "";
@@ -891,7 +921,7 @@
       e.preventDefault();
       const f = d().form, fd = new FormData(form), err = form.querySelector("[data-error]");
       const name = String(fd.get("name") || "").trim();
-      const phone = String(fd.get("phone") || "").replace(/[٠-٩]/g, (x) => "٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/[^\d+]/g, "");
+      const phone = String(fd.get("phone") || "").replace(/[٠-٩]/g, (x) => "٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/[۰-۹]/g, (x) => "۰۱۲۳۴۵۶۷۸۹".indexOf(x)).replace(/[^\d+]/g, "");
       err.classList.add("hidden");
       if (name.length < 2) { err.textContent = f.name + ": " + f.required; err.classList.remove("hidden"); return; }
       if (!/^(\+|00)?\d{8,15}$/.test(phone)) { err.textContent = f.invalidPhone; err.classList.remove("hidden"); return; }
@@ -903,6 +933,7 @@
         L === "ar" ? `طلب جديد من الموقع — ${kind === "project" ? f.title : d().contact.kinds[kind] || ""}` : `New website request — ${kind === "project" ? f.title : d().contact.kinds[kind] || ""}`,
         `${f.name}: ${name}`, `${f.phone}: ${phone}`,
         get("location") && `${f.location}: ${get("location")}`,
+        get("country") && `${L === "ar" ? "مقيم في" : "Lives in"}: ${get("country")}`,
         single && `${f.scope}: ${single.dataset.val}`,
         types.length && `${f.types}: ${types.join("، ")}`,
         get("style") && `${f.style}: ${get("style")}`,

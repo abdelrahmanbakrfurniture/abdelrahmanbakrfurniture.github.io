@@ -1,4 +1,4 @@
-import json, os, base64, subprocess, shutil, html as H
+import hashlib, json, os, base64, subprocess, shutil, html as H
 from seo import PAGES, COLS, AREAS_AR, AREAS_EN, BRAND
 from home_sections import home_extra, GROUPS_AR, GROUPS_EN
 SITE = "https://abdelrahmanbakrfurniture.github.io"
@@ -39,14 +39,14 @@ const SEO_AREAS = {json.dumps({"ar": AREAS_AR, "en": AREAS_EN}, ensure_ascii=Fal
 os.makedirs(f"{OUT}/assets", exist_ok=True)
 open(f"{OUT}/assets/site.css", "w").write(css)
 open(f"{OUT}/assets/site.js", "w").write(js)
-ver = str(abs(hash(css + js)) % 10**8)
+ver = hashlib.md5((css + js).encode()).hexdigest()[:8]
 
 ORG = {"@context": "https://schema.org", "@type": "FurnitureStore", "@id": SITE + "/#org", "name": "Abdelrahman Bakr Furniture", "alternateName": ["عبدالرحمن بكر فرنيتشر", "عبد الرحمن بكر للأثاث", "Abdelrahman Bakr", "ABF Furniture"], "brand": {"@type": "Brand", "name": "Abdelrahman Bakr Furniture", "alternateName": "عبدالرحمن بكر فرنيتشر"},
        "url": SITE + "/", "logo": SITE + "/brand/logo-h-burgundy.svg", "image": SITE + "/" + CONF["heroSlides"][0],
        "description": PAGES[""]["d"], "slogan": "Crafted to Fit Your Life.", "telephone": "+201100381235",
        "address": {"@type": "PostalAddress", "streetAddress": "شارع 9 بجوار الركن الرياضي، المول الجديد رقم 7971", "addressLocality": "المقطم", "addressRegion": "القاهرة", "addressCountry": "EG"},
-       "areaServed": ["التجمع الخامس", "القاهرة الجديدة", "المقطم", "مدينتي", "الرحاب", "العاصمة الإدارية الجديدة", "الشيخ زايد", "6 أكتوبر"],
-       "sameAs": [u for u in [CONF["contact"].get("facebook"), CONF["contact"].get("instagram"), CONF["contact"].get("tiktok")] if u],
+       "areaServed": ["التجمع الخامس", "القاهرة الجديدة", "المقطم", "مدينتي", "الرحاب", "العاصمة الإدارية الجديدة", "الشيخ زايد", "6 أكتوبر", "مصر"],
+       "sameAs": [u for u in [CONF["contact"].get("facebook"), CONF["contact"].get("instagram"), CONF["contact"].get("tiktok"), CONF["contact"].get("youtube")] if u],
        "knowsAbout": ["مطابخ خشب تفصيل", "دريسنج روم", "غرف نوم مودرن", "أثاث حسب الطلب", "custom kitchens", "dressing rooms"],
        "parentOrganization": {"@type": "Organization", "name": "Abdelrahman Bakr Group", "sameAs": ["https://www.linkedin.com/company/abdelrahman-bakr-designs"]}}
 
@@ -107,16 +107,16 @@ def write(path, content):
     open(d + "index.html", "w").write(content)
 
 order = CONF.get("categoryOrder") or list(CATS)
-nav = [("الرئيسية", "/"), ("التصنيفات", "/collections/"), ("الأسعار", "/prices/")] + [(CATS[c]["name_ar"], f"/collections/{c}/") for c in order if c in CATS] + [("أعمالنا", "/projects/"), ("المصنع", "/factory/"), ("آراء العملاء", "/reviews/"), ("نظام الكاتينج", "/katining/"), ("تواصل معنا", "/contact/")]
+nav = [("الرئيسية", "/"), ("التصنيفات", "/collections/"), ("الأسعار", "/prices/")] + [(CATS[c]["name_ar"], f"/collections/{c}/") for c in order if c in CATS] + [("أعمالنا", "/projects/"), ("المصنع", "/factory/"), ("آراء العملاء", "/reviews/"), ("للمصريين بره مصر", "/abroad/"), ("تواصل معنا", "/contact/")]
 urls = []
-HOME_INTRO = "مصنع أثاث حسب الطلب في القاهرة: مطابخ خشب تفصيل، دريسنج روم، غرف نوم مودرن، سفرة وريسبشن وركنات بالمقاس من المصنع مباشرة. 363 مشروع و7 سنين خبرة ومصنع 1800 م². " + AREAS_AR
+HOME_INTRO = "مصنع أثاث حسب الطلب في القاهرة: مطابخ خشب تفصيل، دريسنج روم، غرف نوم مودرن، سفرة وريسبشن وركنات بالمقاس من المصنع مباشرة. أكتر من 500 وحدة و10 سنين خبرة ومصنع 1800 م². " + AREAS_AR
 # home
 home_html = page("/", PAGES[""], "عبدالرحمن بكر فرنيتشر — مصنع أثاث حسب الطلب", HOME_INTRO, nav, [ORG], extra=home_extra(GROUPS_AR, "ar"))
 open(OUT + "/index.html", "w").write(home_html); urls.append(("/", "1.0"))
 
 # ── English site (/en/…) ──
-NAV_EN = [("Home", "/en/"), ("Collections", "/en/collections/"), ("Prices", "/en/prices/")] + [(CATS[c].get("name_en") or c, f"/en/collections/{c}/") for c in order if c in CATS] + [("Projects", "/en/projects/"), ("Factory", "/en/factory/"), ("Reviews", "/en/reviews/"), ("Contact", "/en/contact/")]
-HOME_INTRO_EN = "Custom furniture made in our own factory in Cairo: wooden kitchens, dressing rooms, modern bedrooms, dining and reception furniture built to measure. 363 projects, 7 years of experience, an 1,800 m² workshop. " + AREAS_EN
+NAV_EN = [("Home", "/en/"), ("Collections", "/en/collections/"), ("Prices", "/en/prices/")] + [(CATS[c].get("name_en") or c, f"/en/collections/{c}/") for c in order if c in CATS] + [("Projects", "/en/projects/"), ("Factory", "/en/factory/"), ("Reviews", "/en/reviews/"), ("For Egyptians abroad", "/en/abroad/"), ("Contact", "/en/contact/")]
+HOME_INTRO_EN = "Custom furniture made in our own factory in Cairo: wooden kitchens, dressing rooms, modern bedrooms, dining and reception furniture built to measure. More than 500 units, over 10 years of experience, an 1,800 m² workshop. " + AREAS_EN
 
 def en(s):
     d = dict(s); d["_lang"] = "en"; return d
@@ -126,13 +126,12 @@ def write_en(path, s, h1, intro, links, ld, img=None, extra=""):
     urls.append(("/en" + path, "0.8"))
 
 write_en("/", PAGES[""], "Abdelrahman Bakr Furniture — Custom Furniture Factory in Cairo", HOME_INTRO_EN, NAV_EN, [ORG], extra=home_extra(GROUPS_EN, "en"))
-for k in ["collections", "prices", "projects", "about", "difference", "factory", "faq", "reviews", "contact", "start"]:
+for k in ["collections", "prices", "projects", "about", "difference", "factory", "faq", "reviews", "abroad", "contact", "start"]:
     s = PAGES[k]; name = s["t"].split(" | ")[0]
     write(f"/{k}/", page(f"/{k}/", s, name, s["d"], nav, [crumbs([("الرئيسية", "/"), (name, f"/{k}/")])]))
     urls.append((f"/{k}/", "0.9" if k == "prices" else ("0.8" if k in ("collections", "projects") else "0.6")))
     ename = s["te"].split(" | ")[0]
     write_en(f"/{k}/", s, ename, s["de"], NAV_EN, [crumbs([("Home", "/en/"), (ename, f"/en/{k}/")])])
-urls.append(("/katining/", "0.7"))
 for c in order:
     if c not in CATS: continue
     s = COLS.get(c) or {"t": CATS[c]["name_ar"] + " | " + BRAND, "d": CATS[c]["name_ar"], "h1": CATS[c]["name_ar"], "i": ""}

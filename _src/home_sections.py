@@ -31,7 +31,7 @@ def home_extra(groups, lang):
     faq = "".join(f'<details class="border-b border-sand/80 py-5"><summary class="cursor-pointer list-none font-display text-lg text-charcoal">{H.escape(q)}<span class="float-end text-wood">+</span></summary><p class="mt-3 text-sm leading-relaxed text-charcoal/80">{H.escape(a)}</p></details>' for q, a in faq_items)
     if en:
         head1 = "What we make"; intro1 = "Abdelrahman Bakr Furniture is a custom furniture factory in Cairo. Everything we sell is designed, built and installed by our own team."
-        head2 = "Abdelrahman Bakr Furniture factory"; body2 = "Our 1,800 m² factory in El Qanater El Khayreya cuts, assembles and checks every piece before it leaves for installation. We run our own cutting optimisation (katining) system to plan each unit's parts, reduce waste and price materials accurately."
+        head2 = "Abdelrahman Bakr Furniture factory"; body2 = "Our 1,800 m² factory in El Qanater El Khayreya cuts, assembles and checks every piece before it leaves for installation. Every board is planned before it is cut, which reduces waste and keeps material costs accurate."
         head3 = "Areas we serve"; body3 = AREAS_EN
         head4 = "Frequently asked questions"
         head_plan = "We plan before we build"
@@ -40,10 +40,10 @@ def home_extra(groups, lang):
         cap3d = "3D preview: the finished shape, materials and lighting, approved before production."
         alt2d = "2D furniture layout drawing of a full apartment showing every room and its dimensions"
         alt3d = "3D render of a master bedroom with an upholstered bed, a fitted wardrobe and a wood side table"
-        link_f, link_k = "Inside the factory", "Katining system"
+        link_f = "Inside the factory"
     else:
         head1 = "اللي بنعمله"; intro1 = "عبدالرحمن بكر فرنيتشر مصنع أثاث تفصيل في القاهرة، وكل قطعة بنبيعها بتتصمم وتتصنع وتتركّب بفريقنا."
-        head2 = "مصنع عبدالرحمن بكر فرنيتشر"; body2 = "مصنعنا على مساحة 1,800 م² في القناطر الخيرية، بنقطع ونجمّع ونراجع كل قطعة قبل ما تطلع للتركيب. وبنستخدم نظام الكاتينج بتاعنا لتخطيط قطع كل وحدة وتقليل الهالك وضبط تكلفة الخامات."
+        head2 = "مصنع عبدالرحمن بكر فرنيتشر"; body2 = "مصنعنا على مساحة 1,800 م² في القناطر الخيرية، بنقطع ونجمّع ونراجع كل قطعة قبل ما تطلع للتركيب. وكل لوح بيتخطط قبل ما يتقطع، عشان الهالك يقل وتكلفة الخامات تفضل مظبوطة."
         head3 = "المناطق اللي بنخدمها"; body3 = AREAS_AR
         head4 = "أسئلة شائعة"
         head_plan = "بنخطط قبل ما نصنّع"
@@ -52,7 +52,7 @@ def home_extra(groups, lang):
         cap3d = "معاينة 3D: الشكل النهائي والخامات والإضاءة، بتتعتمد قبل التصنيع."
         alt2d = "مسقط توزيع الفرش بمقاسات أوض الشقة والريسبشن"
         alt3d = "معاينة ثلاثية الأبعاد لغرفة نوم بسرير منجد وخزانة وتسريحة خشب"
-        link_f, link_k = "جوّه المصنع", "نظام الكاتينج"
+        link_f = "جوّه المصنع"
     return f'''<div id="home-extra" class="border-t border-sand/70">
 <section class="py-16 md:py-24"><div class="container-lux">
 <h2 class="font-display text-3xl text-charcoal sm:text-4xl">{H.escape(head1)}</h2>
@@ -71,7 +71,7 @@ def home_extra(groups, lang):
 <section class="bg-cream py-16 md:py-24"><div class="container-lux grid gap-10 md:grid-cols-2">
 <div><h2 class="font-display text-3xl text-charcoal sm:text-4xl">{H.escape(head2)}</h2>
 <p class="mt-4 text-base leading-relaxed text-charcoal/80">{H.escape(body2)}</p>
-<p class="mt-6 flex flex-wrap gap-6 text-sm"><a href="/{'en/' if en else ''}factory/" class="text-maroon underline">{H.escape(link_f)}</a><a href="/katining/" class="text-maroon underline">{H.escape(link_k)}</a></p></div>
+<p class="mt-6 flex flex-wrap gap-6 text-sm"><a href="/{'en/' if en else ''}factory/" class="text-maroon underline">{H.escape(link_f)}</a></p></div>
 <div><h2 class="font-display text-3xl text-charcoal sm:text-4xl">{H.escape(head3)}</h2>
 <p class="mt-4 text-base leading-relaxed text-charcoal/80">{H.escape(body3)}</p>
 <p class="mt-6 text-sm"><a href="/{'en/' if en else ''}prices/" class="text-maroon underline">{'Price list' if en else 'قائمة الأسعار'}</a></p></div>
@@ -85,17 +85,17 @@ def home_extra(groups, lang):
 
 FAQS_AR = [
  ("إزاي بتتحدد تكلفة الأثاث؟","بعد دراسة المساحة وتحديد التصميم والخامات بنعد عرض سعر تفصيلي. السعر بيعتمد على المقاسات والخامات والتشطيبات والاكسسوارات اللي تختارها."),
- ("مدة التصنيع قد إيه؟","بتختلف حسب حجم المشروع ونوع الخامات والتشطيبات، وبتتحدد بوضوح في عرض السعر قبل ما نبدأ."),
+ ("مدة التصنيع قد إيه؟","في المتوسط المطبخ 30 يوم والفرش الكامل 60 يوم، والمدة النهائية بتتكتب في العقد حسب حجم المشروع والخامات."),
  ("بتصنّعوا بمقاسات خاصة؟","أيوه، كل اللي بنصنعه بالمقاس وبمقاسات مساحتك الفعلية، مش مقاسات جاهزة."),
  ("أقدر أختار الخامات والألوان؟","أيوه، بتختار من عينات الخامات والألوان، وفريقنا بيرشح اللي يناسب طبيعة الاستخدام والميزانية."),
  ("أقدر أزور المصنع؟","أيوه، اطلب زيارة وتشوف مراحل التصنيع والخامات على الطبيعة قبل ما تقرر."),
- ("الضمان وخدمة ما بعد البيع؟","الضمان من 5 لـ 10 سنين وتفاصيله بتتكتب في العقد مع كل مشروع، وخدمة ما بعد البيع بتكمل معاك بعد التسليم."),
+ ("الضمان وخدمة ما بعد البيع؟","الضمان 5 سنين على عيوب الصناعة والتركيب من تاريخ التسليم النهائي، وتفاصيله بتتكتب في العقد مع كل مشروع، وخدمة ما بعد البيع بتكمل معاك بعد التسليم."),
 ]
 FAQS_EN = [
  ("How is the cost of a piece decided?","After studying the space and agreeing the design and materials we prepare a detailed quotation. The price depends on dimensions, materials, finishes and the hardware you choose."),
- ("How long does manufacturing take?","It depends on the size of the project, the materials and the finishes, and it is stated clearly in the quotation before we start."),
+ ("How long does manufacturing take?","Typically a kitchen takes 30 days and complete furnishing 60 days. The final duration is written into the contract according to project size and materials."),
  ("Do you build to custom dimensions?","Yes. Everything we make is built to measure, to your space's actual dimensions, not to standard sizes."),
  ("Can I choose materials and colours?","Yes. You choose from material and colour samples, and our team recommends what suits the use and the budget."),
  ("Can I visit the factory?","Yes. Ask for a visit and see the production stages and materials in person before you decide."),
- ("What about warranty and after-sales?","The warranty runs from 5 to 10 years, with its terms written into the contract for each project, and after-sales continues after handover."),
+ ("What about warranty and after-sales?","The warranty covers manufacturing and installation defects for 5 years from final delivery, with its terms written into the contract for each project, and after-sales continues after handover."),
 ]

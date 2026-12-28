@@ -9,3 +9,11 @@ html{color-scheme:only light}
 .fv-play-ic{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:9999px;background:rgb(255 255 255 / .92);color:#5b1220}
 .fv-play-ic svg{width:26px;height:26px;fill:currentColor;margin-inline-start:3px}
 .fv-wrap.is-playing .fv-play{opacity:0;pointer-events:none}
+.fees{margin-top:1rem;font-size:.9rem;line-height:1.9}
+.fees>div{padding:.75rem 0;border-top:1px solid rgb(120 100 80 / .18)}
+.fees>div:first-child{border-top:0}
+.fees dt{font-weight:600;color:#2b2623}
+.fees dd{margin:0;color:#6f655c}
+.stage-note{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/3;padding:1.5rem;background:#5b1220;color:#fff}
+.stage-note span{font-size:3rem;line-height:1;opacity:.35}
+.stage-note p{margin:0;font-size:1.05rem;line-height:1.9}
