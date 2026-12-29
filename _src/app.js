@@ -50,7 +50,7 @@
 
   function media(src, alt, tone, label, opts) {
     opts = opts || {};
-    if (src && isVid(src)) return `<video class="absolute inset-0 h-full w-full object-cover" src="${esc(src)}" muted loop playsinline ${opts.auto ? "autoplay" : "controls"} preload="metadata" aria-label="${esc(alt)}"></video>`;
+    if (src && isVid(src)) return `<video class="absolute inset-0 h-full w-full object-cover" src="${esc(src)}" ${opts.poster ? `poster="${esc(opts.poster)}" ` : ""}muted loop playsinline ${opts.auto ? "autoplay" : "controls"} preload="metadata" aria-label="${esc(alt)}"></video>`;
     if (src) return `<img src="${esc(src)}" alt="${esc(alt)}" loading="${opts.eager ? "eager" : "lazy"}" decoding="async" class="absolute inset-0 h-full w-full object-cover">`;
     const t = tone && tone !== "light" ? " tone-" + tone : "";
     return `<div role="img" aria-label="${esc(alt)}" class="zoom-target media-placeholder${t} absolute inset-0 flex items-end p-5">${label ? `<span class="text-[10px] tracking-[0.3em] uppercase ${tone && tone !== "light" ? "text-ivory/40" : "text-wood-dark/60"}" ${plex}>${esc(label)}</span>` : ""}</div>`;
@@ -678,7 +678,7 @@
       </div></div>
     </div></section>` : ""}
     <section class="py-24 md:py-32"><div class="container-lux grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-      ${f.stages.map((s, i) => !(CONFIG.factoryPhotos || [])[i] ? R(`<div class="stage-note"><span ${plex}>${pad(i + 1)}</span><p>${esc((f.notes || {})[i] || "")}</p></div><div class="mt-4 flex items-baseline gap-4 border-t border-sand pt-4"><span class="text-xs text-wood" ${plex}>${pad(i + 1)}</span><h2 class="font-display text-xl text-charcoal">${esc(s)}</h2></div>`, "", (i % 3) * 100) : R(`<div class="img-zoom relative overflow-hidden ${i === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}">${media((CONFIG.factoryPhotos || [])[i], s, i % 3 === 0 ? "dark" : "light", "Stage " + pad(i + 1))}</div><div class="mt-4 flex items-baseline gap-4 border-t border-sand pt-4"><span class="text-xs text-wood" ${plex}>${pad(i + 1)}</span><h2 class="font-display text-xl text-charcoal">${esc(s)}</h2></div>`, i === 0 ? "sm:col-span-2 lg:col-span-2" : "", (i % 3) * 100)).join("")}
+      ${f.stages.map((s, i) => !(CONFIG.factoryPhotos || [])[i] ? R(`<div class="stage-note"><span ${plex}>${pad(i + 1)}</span><p>${esc((f.notes || {})[i] || "")}</p></div><div class="mt-4 flex items-baseline gap-4 border-t border-sand pt-4"><span class="text-xs text-wood" ${plex}>${pad(i + 1)}</span><h2 class="font-display text-xl text-charcoal">${esc(s)}</h2></div>`, "", (i % 3) * 100) : R(`<div class="img-zoom relative overflow-hidden ${i === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}">${media((CONFIG.factoryPhotos || [])[i], s, i % 3 === 0 ? "dark" : "light", "Stage " + pad(i + 1), { auto: true, poster: isVid(CONFIG.factoryPhotos[i]) ? CONFIG.factoryPhotos[i].replace(/\.mp4$/, "-poster.webp") : "" })}</div><div class="mt-4 flex items-baseline gap-4 border-t border-sand pt-4"><span class="text-xs text-wood" ${plex}>${pad(i + 1)}</span><h2 class="font-display text-xl text-charcoal">${esc(s)}</h2></div>`, i === 0 ? "sm:col-span-2 lg:col-span-2" : "", (i % 3) * 100)).join("")}
     </div><div class="container-lux mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-sand/70 pt-8"><p class="text-stone">${esc((L === "ar" ? "المصنع في " : "Factory: ") + (L === "ar" ? C.factory_address_ar : C.factory_address_en))}</p><a href="${go("contact?kind=visit")}" class="btn-dark">${esc(f.visit)}</a></div></section>${ctaBand()}`;
   }
 
