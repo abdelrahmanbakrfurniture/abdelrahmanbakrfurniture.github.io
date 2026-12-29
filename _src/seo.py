@@ -270,7 +270,29 @@ COLS = {
     te="Modern TV Units | Abdelrahman Bakr Furniture",
     de="Made-to-measure TV units from our factory: wood wall units with hidden lighting and partition units between spaces.",
     h1e="Modern Custom TV Units",
-    ie="TV units built in our factory: wood panelling with hidden lighting, partition units between reception and living, and built-in storage sized to your wall."),
+    ie="TV units built in our factory: wood panelling with hidden lighting, partition units between reception and living, and built-in storage sized to your wall.",
+    body="""<h2 class="h-section">دليل وحدة الشاشة: المسافة والمقاس قبل الشكل</h2>
+<p class="lead">وحدة الشاشة بتتبني على مقاس الشاشة والمسافة اللي هتتفرج منها، مش على صورة. قبل أي تجليد أو إضاءة، بنحدد: ارتفاع الشاشة عن الأرض، عرض الوحدة بالنسبة للجدار، ومكان الأجهزة والكابلات.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">المقاس ومسافة المشاهدة</h3>
+<p class="mt-3 leading-8 text-stone">ارتفاع الشاشة بيتحدد بحيث يكون نص الشاشة في مستوى العين وانت قاعد، مش أعلى من كده. ومسافة المشاهدة بتتحدد على حسب مقاس الشاشة، ولو المسافة أقل من اللازم بتختار شاشة أصغر أو ترجع الكنب. وعرض الوحدة بيتوزن على عرض الجدار، عشان ما تبقاش قطعة معلقة في الفراغ أو زحمة على الطرفين.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التخزين والوظيفة</h3>
+<p class="mt-3 leading-8 text-stone">الوحدة بتشتغل كتخزين قبل ما تبقى ديكور: أدراج للأجهزة والريموتات، رفوف للديكور، وأماكن مخفية للكابلات. بنحدد فتحات التهوية للأجهزة اللي بتسخّن، ومسار الكابلات قبل التصنيع عشان ما نضطرش نفتح في الوحدة بعد التركيب. ولو الوحدة فاصلة بين الريسبشن والمعيشة، بنخلي وشّين ليهم نفس المستوى التشطيبي.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التجليد والإضاءة</h3>
+<p class="mt-3 leading-8 text-stone">التجليد الخشب بيدي الوحدة عمق وبيخفي عيوب الجدار، والإضاءة المخفية بتحدد شكلها بالليل. بنختار خامة تتحمل حرارة الأجهزة وسهلة التنظيف، وبنحدد مكان الإضاءة والبرايز قبل التصنيع. ولو الجدار عليه شباك أو باب، التوزيع بيتغيّر بالكامل عشان ما نغطيش فتحة طبيعية.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
+<p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب المقاس والخامة وكمية التخزين والإضاءة، والرقم النهائي بيطلع بعد رفع المقاسات على أرض الواقع. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
+<p class="mt-6 leading-8 text-stone">عندك مقاس الجدار ومقاس الشاشة؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The TV unit guide: distance and size before looks</h2>
+<p class="lead">A TV unit is built around the screen size and the distance you watch from, not around a photograph. Before any panelling or lighting we set the screen height, the unit width against the wall, and where the equipment and cables live.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Size and viewing distance</h3>
+<p class="mt-3 leading-8 text-stone">The screen height is set so its centre sits at eye level when you are seated, not above it. Viewing distance follows the screen size, so if the room is short you either take a smaller screen or move the sofa back. The unit width is balanced against the wall so it neither floats on a long wall nor crowds both ends.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Storage and function</h3>
+<p class="mt-3 leading-8 text-stone">The unit is storage before it is decoration: drawers for devices and remotes, shelves for display, and hidden runs for cables. Ventilation for equipment that heats up and the cable route are planned before manufacturing, so nothing has to be cut open after installation. Where the unit divides reception from living, both faces are finished to the same standard.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Panelling and lighting</h3>
+<p class="mt-3 leading-8 text-stone">Timber panelling gives the unit depth and covers the wall behind it, and hidden lighting decides how it reads at night. We choose a surface that takes equipment heat and cleans easily, and fix the lighting and socket positions before production. If the wall carries a window or a door, the whole layout changes so no natural opening gets covered.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
+<p class="mt-3 leading-8 text-stone">Cost is set by size, material, the amount of storage and the lighting, and the final figure comes after measuring on site. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+),
   "home-offices": dict(
     t="مكاتب منزلية تفصيل | " + BRAND,
     d="مكاتب منزلية ومكتبات تفصيل من المصنع بالمقاس، بتخزين مدمج وإضاءة. تصميم يناسب مساحة شغلك في البيت وتركيب في القاهرة الكبرى.",
