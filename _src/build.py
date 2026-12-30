@@ -177,6 +177,30 @@ open(OUT + "/materials/index.html", "w").write(f"""<!doctype html>
 </body>
 </html>
 """)
+# /collections/home-offices/ was retired in the site audit but is still indexed by Google;
+# keep the old address alive with an instant redirect to its replacement instead of a 404.
+os.makedirs(OUT + "/collections/home-offices", exist_ok=True)
+OLD_TARGET = "/collections/offices/"
+open(OUT + "/collections/home-offices/index.html", "w").write(f"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>\u0627\u0644\u0627\u0646\u062a\u0642\u0627\u0644 \u0625\u0644\u0649 \u0645\u0643\u0627\u062a\u0628 \u0627\u0644\u0634\u0631\u0643\u0627\u062a | {BRAND}</title>
+<link rel="canonical" href="{SITE}{OLD_TARGET}">
+<meta http-equiv="refresh" content="0; url={OLD_TARGET}">
+<script>location.replace("{OLD_TARGET}");</script>
+<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#faf7f2;color:#3a3a3a;text-align:center;padding:24px}}a{{color:#6b1e2e}}</style>
+</head>
+<body>
+<div>
+<p>\u062c\u0627\u0631\u064a \u062a\u062d\u0648\u064a\u0644\u0643 \u0625\u0644\u0649 \u0635\u0641\u062d\u0629 \u0623\u062b\u0627\u062b \u0627\u0644\u0645\u0643\u0627\u062a\u0628\u2026</p>
+<p><a href="{OLD_TARGET}">\u0627\u0636\u063a\u0637 \u0647\u0646\u0627 \u0644\u0648 \u0645\u0627 \u0627\u062a\u062d\u0648\u0644\u062a\u0634 \u062a\u0644\u0642\u0627\u0626\u064a\u064b\u0627</a></p>
+</div>
+</body>
+</html>
+""")
+
 # 404 (GitHub Pages serves it for unknown paths; app renders from pathname)
 open(OUT + "/404.html", "w").write(page("/", {"t": "الصفحة غير موجودة | " + BRAND, "d": PAGES[""]["d"]}, "الصفحة غير موجودة", "", nav, []).replace('<link rel="canonical" href="' + SITE + '/">', '<meta name="robots" content="noindex">'))
 # sitemap + robots
