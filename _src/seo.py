@@ -305,7 +305,29 @@ COLS = {
     h1="أثاث مكاتب إدارية تفصيل",
     i="بنصمم ونصنّع أثاث المكاتب والشركات في مصنعنا: مكاتب مديرين وموظفين، ترابيزات اجتماعات، وحدات تخزين ومكتبات وتجاليد حوائط، بهوية واحدة متناسقة لمقر شركتك.",
     te="Custom Office Furniture | Abdelrahman Bakr Furniture", de="Made-to-measure office furniture from our factory: executive desks, meeting tables, storage and wall panelling for company HQs.",
-    h1e="Custom Office Furniture", ie="We design and build office furniture in our factory: executive and staff desks, meeting tables, storage, bookcases and wall panelling in one coherent identity for your HQ."),
+    h1e="Custom Office Furniture", ie="We design and build office furniture in our factory: executive and staff desks, meeting tables, storage, bookcases and wall panelling in one coherent identity for your HQ.",
+    body="""<h2 class="h-section">دليل أثاث المكاتب: المساحة وعدد الناس قبل الشكل</h2>
+<p class="lead">أثاث المكتب بيتحسب على عدد الناس اللي بيشتغلوا فيه وطريقة شغلهم، مش على كتالوج. قبل أي شكل، بنشوف: عدد المكاتب، مسارات المرور، مين بيقعد جنب مين، والاجتماعات بتتعمل فين.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">تخطيط المساحة</h3>
+<p class="mt-3 leading-8 text-stone">بنبدأ بعدد المكاتب وترتيبها: مكاتب مديرين في مساحات منفصلة أو أقرب للفريق حسب طريقة الشغل، ومكاتب الموظفين في صفوف بمسافات تسمح بالمرور وفتح الأدراج. وترابيزة الاجتماعات بتتقاس على عدد الحضور المعتاد مش على أقصى عدد ممكن، عشان ما تاخدش من مساحة الشغل اليومي.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التخزين والكابلات</h3>
+<p class="mt-3 leading-8 text-stone">كل مكتب محتاج تخزين للورق والأدوات في متناول اليد، ووحدات مشتركة للملفات. وتمرير الكابلات وفتحات التهوية للأجهزة بيتحددوا قبل التصنيع، عشان ما نضطرش نفتح في الوحدات بعد التركيب. ولو المكتب فيه أجهزة طباعة أو سيرفرات، بنحسب مكانها وتهويتها من الأول.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">الخامات والاستخدام اليومي</h3>
+<p class="mt-3 leading-8 text-stone">المكتب بيستخدم أكتر من أي أثاث في البيت، فبنختار خامات بتتحمل الاستخدام اليومي وسهلة التنظيف، وبحواف تتحمل الحركة والاصطدام. الأسطح بتتنفذ بتشطيبات عملية، والتجاليد بتتوافق مع هوية المكان لو فيه لوجو أو ألوان مؤسسية.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
+<p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب عدد الوحدات والمقاسات والخامات، والرقم النهائي بيطلع بعد رفع المقاسات على أرض الواقع وحصر الكميات. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
+<p class="mt-6 leading-8 text-stone">عندك مساحة مكتب أو مقاسات جاهزة؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The office furniture guide: space and headcount before looks</h2>
+<p class="lead">Office furniture is set by how many people work there and how they work, not by a catalogue. Before any finish we look at the number of desks, the walkways, who sits next to whom, and where meetings actually happen.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Laying out the space</h3>
+<p class="mt-3 leading-8 text-stone">We start with the desks and their arrangement: manager desks in separate or team-adjacent areas depending on how the office works, and staff desks in runs with room to walk and open drawers. The meeting table is sized to the usual attendance rather than the maximum, so it does not eat the working floor.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Storage and cables</h3>
+<p class="mt-3 leading-8 text-stone">Every desk needs storage for paper and tools within reach, plus shared units for files. Cable routes and equipment ventilation are planned before production so nothing has to be cut open afterwards. Where the office runs printers or servers, their footprint and airflow are worked out from the start.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Materials and daily use</h3>
+<p class="mt-3 leading-8 text-stone">Office furniture takes more use than anything at home, so we pick materials that hold up to daily work and clean easily, with edges that survive knocks and movement. Surfaces get practical finishes, and panelling can carry the company's logo or colours where that matters.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
+<p class="mt-3 leading-8 text-stone">Cost is set by the number of units, sizes and materials, and the final figure comes after measuring on site and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+),
   "custom-furniture": dict(
     t="أثاث تفصيل حسب الطلب | " + BRAND,
     d="أي قطعة أثاث تفصيل حسب الطلب من مصنعنا: بوفيهات، ركن قهوة، وحدات حمام، رفوف ووحدات تخزين بالمقاس والخامة اللي تختارها. اطلب معاينة.",
