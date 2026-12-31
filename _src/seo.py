@@ -334,7 +334,29 @@ COLS = {
     h1="أثاث تفصيل حسب الطلب",
     i="لو عندك فكرة أو مساحة محتاجة قطعة مخصوص، بنصنّعها لك في مصنعنا: بوفيهات، ركن قهوة، وحدات حمام، رفوف ووحدات تخزين، بالمقاس والخامة اللي تختارها.",
     te="Bespoke Custom Furniture | Abdelrahman Bakr Furniture", de="Any bespoke piece from our factory: buffets, coffee corners, bathroom units, shelving and storage made to measure.",
-    h1e="Bespoke Furniture", ie="Have an idea or a space that needs a special piece? We build it in our factory: buffets, coffee corners, bathroom units, shelving and storage, to your size and materials."),
+    h1e="Bespoke Furniture", ie="Have an idea or a space that needs a special piece? We build it in our factory: buffets, coffee corners, bathroom units, shelving and storage, to your size and materials.",
+    body="""<h2 class="h-section">دليل الأثاث حسب الطلب: الفكرة والمقاس قبل الخامة</h2>
+<p class="lead">الأثاث حسب الطلب بيبدأ من مشكلة في المكان: ركن مش مستغل، جدار مش متساوي، أو قطعة جاهزة مش داخلة. بناخد المشكلة دي ونحوّلها لقطعة بمقاس، والخطوة الأولى هي الرسمة مش الخشب.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">من الفكرة للرسمة التنفيذية</h3>
+<p class="mt-3 leading-8 text-stone">بنبدأ بصورة مرجعية أو فكرة مبدئية، وبعدها بنقيس المكان على أرض الواقع: طول الجدار، أي عوائق زي برايز أو مواسير، ومساحة الفتح حوالين القطعة. من القياس ده بنطلع رسمة تنفيذية واضحة بالمقاسات وارتفاع كل جزء، وتتعتمد قبل التصنيع. التصميم اللي بيتعمل من غير مقاس بيطلع تقريبي، وأي تعديل بعد التصنيع بيكلّف.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">قطع بنعملها كتير</h3>
+<p class="mt-3 leading-8 text-stone">أكتر القطع اللي بتتطلب: بوفيهات بمساحات تخزين، ركن قهوة صغير في الممر أو الريسبشن، وحدات حمام تحت الحوض، رفوف ووحدات تخزين في الأماكن الضيقة، ووحدات بتتقفل على زاوية أو عمود. ولو القطعة هتاخد أجهزة، بنحدد التهوية ومسار الكابل قبل التصنيع.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">الخامات والتشطيب</h3>
+<p class="mt-3 leading-8 text-stone">الخامة بتتحدد حسب الاستخدام ومكان القطعة: كوتر بكبس HPL للأماكن اللي بتستخدم يوميًا، ميلامين لخامة اقتصادية، أو دهانات دوكو ولاكيه لطابع مختلف. التشطيب بيتنسّق مع باقي الأثاث في المكان، وبنراجع معاك عينات الخامة واللون قبل الاعتماد.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
+<p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب المقاس والخامة وكمية التفاصيل، والرقم النهائي بيطلع بعد رفع المقاسات وحصر الكميات. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
+<p class="mt-6 leading-8 text-stone">عندك فكرة أو صورة أو مقاسات ركن؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The bespoke furniture guide: the idea and the size before the material</h2>
+<p class="lead">Bespoke furniture starts from a problem in the space: a corner nothing fits, a wall that is not straight, or a ready-made piece that will not go in. We take that problem and turn it into a piece built to size, and the first step is a drawing rather than timber.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">From idea to shop drawing</h3>
+<p class="mt-3 leading-8 text-stone">We start from a reference image or a rough idea, then measure on site: the wall length, any obstacles such as sockets or pipes, and the clearance around the piece. From that measurement we produce a clear drawing with dimensions and the height of every part, approved before production. A design made without measurement comes out approximate, and any change after production costs money.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Pieces we build most</h3>
+<p class="mt-3 leading-8 text-stone">The most requested pieces: buffets with storage, a small coffee corner in a hallway or reception, bathroom units under the basin, shelving and storage for tight spots, and units built around a corner or a column. Where the piece will hold equipment, ventilation and cable routes are fixed before production.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Materials and finish</h3>
+<p class="mt-3 leading-8 text-stone">The material follows use and position: an HPL-pressed carcass where the piece takes daily wear, melamine for an economical build, or duco and lacquer for a different look. The finish is chosen to sit with the other furniture in the room, and we go through samples with you before approval.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
+<p class="mt-3 leading-8 text-stone">Cost is set by size, material and the amount of detail, and the final figure comes after measuring and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+),
   "complete-home": dict(
     t="فرش شقق كامل من المصنع | " + BRAND,
     d="فرش شقة كامل تفصيل من مصنعنا: مطبخ ودريسنج وغرف نوم وسفرة وريسبشن بتصميم واحد متناسق، من المعاينة لحد التسليم في كل محافظات مصر.",
