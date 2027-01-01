@@ -363,5 +363,28 @@ COLS = {
     h1="فرش شقق كامل تفصيل",
     i="فرش شقة أو فيلا كاملة من مصنع واحد: المطبخ والدريسنج وغرف النوم والسفرة والريسبشن بتصميم واحد متناسق، ومسؤول واحد عن البيت كله من المعاينة لحد التسليم. باقة الفرش 5,500 ج.م للمتر المربع، والتنفيذ في المتوسط 60 يوم.",
     te="Complete Home Furnishing | Abdelrahman Bakr Furniture", de="Furnish your whole home from one factory: kitchen, dressing room, bedrooms, dining and reception in one coherent design.",
-    h1e="Complete Home Furnishing", ie="Furnish a whole apartment or villa from one factory: kitchen, dressing room, bedrooms, dining and reception in one coherent design, with one team responsible from site visit to handover. The furniture package is EGP 5,500 per m² and typically takes 60 days."),
+    h1e="Complete Home Furnishing", ie="Furnish a whole apartment or villa from one factory: kitchen, dressing room, bedrooms, dining and reception in one coherent design, with one team responsible from site visit to handover. The furniture package is EGP 5,500 per m² and typically takes 60 days.",
+    body="""<h2 class="h-section">دليل فرش الشقة: الترتيب قبل القطع</h2>
+<p class="lead">فرش شقة كاملة مش مجموع قطع حلوة؛ هو ترتيب. لو بدأت بالريسبشن وسبت المطبخ لآخر، هتضطر تعدّل في التأسيس. عشان كده بنمشي على ترتيب بيقلل التعديل وبيخلي التصميم متناسق من الأول.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">الترتيب اللي بنشتغل بيه</h3>
+<p class="mt-3 leading-8 text-stone">المطبخ الأول، لأنه بيتحدد قبل تأسيس الكهرباء والسباكة. بعده الدريسنج وغرف النوم، لأن مقاساتها مرتبطة بالجدران والأبواب. بعدها السفرة والريسبشن، وهم أسهل في التعديل لو الأوضة اتغير ترتيبها. الترتيب ده بيخلي كل قطعة بتتصنع وهي عارفة مكانها.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">لغة تصميم واحدة</h3>
+<p class="mt-3 leading-8 text-stone">أهم فرق بين فرش كامل وشراء قطعة قطعة هو التناسق: نفس عائلة الخامات، نفس منطق الألوان، ودرجات التشطيب متفقة من أوضة لأوضة. القطعة اللي بتشتريها لوحدها بتبقى حلوة في المعرض، لكن لما تتحط جنب قطع من مصادر مختلفة بيبان إنها مش من بيت واحد.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">مسؤول واحد وجدول واحد</h3>
+<p class="mt-3 leading-8 text-stone">لما كل القطع بتتصنع في مصنع واحد، بيبقى فيه جدول واحد للتسليم ومرحلة تركيب واحدة، ومفيش تنسيق بين موردين بيتأخر واحد منهم ويوقف الباقي. وبنراجع كل قطعة بعد التركيب معاك قبل محضر التسليم النهائي.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة</h3>
+<p class="mt-3 leading-8 text-stone">الفرش الكامل بيتحسب على حسب المساحة والأنظمة اللي تختارها لكل جزء، والرقم النهائي بيطلع بعد رفع المقاسات وحصر الكميات. تقدر تبدأ بالترتيب ده حتى لو هتنفّذ على مراحل، بس بشرط إن الخامات والألوان تتحدد من الأول. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
+<p class="mt-6 leading-8 text-stone">عندك مساحة شقة أو فيلا ومحتاج تعرف تبدأ منين؟ ابعت المساحة أو المخطط على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+    bodye="""<h2 class="h-section">The complete home guide: sequence before pieces</h2>
+<p class="lead">Furnishing a whole apartment is not a collection of nice pieces; it is a sequence. Start with the reception and leave the kitchen last, and you will be reworking the rough-in. So we follow an order that cuts rework and keeps the design coherent from the start.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">The order we work in</h3>
+<p class="mt-3 leading-8 text-stone">The kitchen first, because it is fixed before electrical and plumbing rough-in. Then the dressing room and bedrooms, because their dimensions depend on walls and doors. Dining and reception come after, and they are the easiest to adjust if the room layout changes. That order means every piece is made knowing where it will stand.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">One design language</h3>
+<p class="mt-3 leading-8 text-stone">The real difference between furnishing a home and buying piece by piece is coherence: the same family of materials, the same logic of colour, and finishes that agree from one room to the next. A piece bought on its own can look good in a showroom and still read as an outsider once it sits beside pieces from different sources.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">One team, one schedule</h3>
+<p class="mt-3 leading-8 text-stone">When everything is made in one factory there is one delivery schedule and one installation phase, instead of several suppliers where one delay stops the rest. We review each piece with you after installation, before final handover.</p>
+<h3 class="font-display mt-8 text-2xl text-charcoal">Cost</h3>
+<p class="mt-3 leading-8 text-stone">A complete home is priced by area and by the systems you choose for each part, and the final figure comes after measuring and taking off quantities. You can follow the same order while fitting out in stages, provided materials and colours are settled up front. Systems and prices are listed on our prices page.</p>""",
+),
+
 }
