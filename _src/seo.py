@@ -69,7 +69,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">باب المطبخ بيتحدد حسب الاستخدام والميزانية: هاي جلوس وأكريليك لمظهر لامع وسهل التنظيف، كبس HPL لخامة عملية، وخشب طبيعي للي عايز دفء الخشب. الكوتر حسب الموديل: شرفاوي أو جود وود في الأنظمة الأعلى، والمهندس أو إيجيل في الأنظمة الاقتصادية. المفصلات هيفلا ألماني أو أندكس إسباني، والمجاري السفلية هيفلا ألماني في الأنظمة الأعلى. تفاصيل كل موديل وخامته مكتوبة في صفحة الأسعار.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">السعر والتنفيذ</h3>
 <p class="mt-3 leading-8 text-stone">سعر المطبخ بيتحسب بالمتر المربع حسب النظام والخامة، والسعر النهائي بيتحدد بعد رفع المقاسات على أرض الواقع وحصر الكميات، مش على المساحة التقريبية. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا. وبعد التركيب بنمشي معاك في مراجعة الأعمال قبل محضر التسليم النهائي، وتفاصيل الضمان وسياسة ما بعد البيع مكتوبة في صفحة الأسئلة الشائعة.</p>
-<p class="mt-6 leading-8 text-stone">عندك مساحة جاهزة أو لسه بتخطط؟ ابعت المقاسات أو صور المكان على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك مساحة جاهزة أو لسه بتخطط؟ ابعت المقاسات أو صور المكان على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/dressing-rooms/">دريسنج روم تفصيل</a> · <a href="/collections/complete-home/">فرش شقة كامل</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The kitchen guide: from space to handover</h2>
 <p class="lead">A kitchen is a layout before it is a finish. Before picking a colour or a material we read the space: where the sink, hob and fridge sit relative to each other, how far doors and drawers open, and the worktop height for whoever cooks standing every day.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Layout before materials</h3>
@@ -77,7 +78,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">Materials and hardware</h3>
 <p class="mt-3 leading-8 text-stone">Fronts follow use and budget: high-gloss and acrylic for a polished, easy-clean surface, HPL for a practical finish, natural wood for warmth. Carcasses are Sharawi or Good Wood on the upper systems and El Mohandes or Eagle on the economical ones; hinges are Hettich or Index, and lower runners are Hettich on the upper systems. Every model and its spec is listed on our prices page.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Price and execution</h3>
-<p class="mt-3 leading-8 text-stone">Price is per square metre by system and material, and the final figure is set after measuring on site and taking off quantities, not from an approximate area. Manufacturing is in our factory in El Qanater El Khayreya and installation is by our own team. After installation we go through the finished work with you before the final handover, and the warranty and after-sales policy are set out on our FAQ page.</p>""",),
+<p class="mt-3 leading-8 text-stone">Price is per square metre by system and material, and the final figure is set after measuring on site and taking off quantities, not from an approximate area. Manufacturing is in our factory in El Qanater El Khayreya and installation is by our own team. After installation we go through the finished work with you before the final handover, and the warranty and after-sales policy are set out on our FAQ page.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/dressing-rooms/">Dressing rooms</a> · <a href="/en/collections/complete-home/">Complete home</a> · <a href="/en/prices/">Price list</a></p>""",),
   "dressing-rooms": dict(
     t="دريسنج روم تفصيل بالمقاس | " + BRAND,
     d="دريسنج روم وغرف ملابس تفصيل من المصنع: ضلف زجاج فاميه بإطار ألومنيوم، إضاءة داخلية، وتقسيم داخلي بالمقاس. اطلب معاينة في القاهرة الكبرى.",
@@ -97,7 +99,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">الضلف الزجاج الفاميه بإطار ألومنيوم بتدي إحساس بالمساحة وبتخليك شايف اللي جوه، والإضاءة الداخلية بتخلي الاختيار أسهل الصبح. والخامة بتتحدد حسب الاستخدام: كوتر بكبس HPL في الأنظمة الأعلى، ميلامين على كوتر في الوسط، أو MDF في الاقتصادي. المفصلات هيفلا ألماني أو أندكس إسباني، والمجاري الجانبية سوفت كلوز عشان الضلفة ما تخبطش. تفاصيل كل نظام وسعره مكتوبة في صفحة الأسعار.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">المقاس والتكلفة</h3>
 <p class="mt-3 leading-8 text-stone">التكلفة بتتحسب بالمتر المربع على حسب النظام والخامة، والرقم النهائي بيطلع بعد رفع المقاسات على أرض الواقع وحصر الكميات، لأن الدريسنج بيتحدد بالجدار مش بالمسطرة. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي.</p>
-<p class="mt-6 leading-8 text-stone">عندك أوضة فاضية أو دريسنج قديم عايز تغيّره؟ ابعت المقاسات أو صور المكان على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك أوضة فاضية أو دريسنج قديم عايز تغيّره؟ ابعت المقاسات أو صور المكان على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/master-bedrooms/">غرف نوم ماستر</a> · <a href="/collections/kitchens/">مطابخ خشب تفصيل</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The dressing room guide: layout before finish</h2>
 <p class="lead">A dressing room that works is not the prettiest one; it is the one where everything has a place. Before choosing a door colour we sit with the dimensions: hanging lengths, drawer heights, how far the doors open, and where the things you use every day actually go.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">The internal layout</h3>
@@ -105,7 +108,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">Doors and materials</h3>
 <p class="mt-3 leading-8 text-stone">Smoked-glass doors in an aluminium frame make the room feel bigger and let you see what is inside, and interior lighting makes the morning easier. The material follows the use: HPL-pressed carcass on the upper systems, melamine on carcass in the middle, or MDF on the economical one. Hinges are Hettich or Index, and side runners are soft-close so doors never slam. Every system and its price is listed on our prices page.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Size and cost</h3>
-<p class="mt-3 leading-8 text-stone">Cost is per square metre by system and material, and the final figure comes after measuring on site and taking off quantities, because a dressing room is defined by the walls rather than by a sketch. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the finished work with you before final handover.</p>""",
+<p class="mt-3 leading-8 text-stone">Cost is per square metre by system and material, and the final figure comes after measuring on site and taking off quantities, because a dressing room is defined by the walls rather than by a sketch. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the finished work with you before final handover.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/master-bedrooms/">Master bedrooms</a> · <a href="/en/collections/kitchens/">Custom kitchens</a> · <a href="/en/prices/">Price list</a></p>""",
 ),
   "master-bedrooms": dict(
     t="غرف نوم مودرن تفصيل | " + BRAND,
@@ -126,7 +130,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">النظام بيتحدد حسب الاستخدام والميزانية: كوتر مكبوس عليه HPL لمظهر عملي وسهل التنظيف، ميلامين على كوتر لخامة اقتصادية، أو نظام الكبس والدهانات (دوكو أو لاكيه) للي عايز طابع كلاسيكي، وفيه الشاشة الداخلية خشب موسكي مدعم بعوارض زان. المفصلات هيفلا ألماني والمجاري سوفت كلوز عشان الضلفة ما تخبطش بالليل. تفاصيل كل نظام وأسعاره مكتوبة في صفحة الأسعار.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
 <p class="mt-3 leading-8 text-stone">غرفة النوم بتتحسب كوحدة كاملة على حسب النظام والمقاس، والسعر النهائي بيطلع بعد رفع المقاسات على أرض الواقع، لأن الغرفة الكاستم بتتحدد بجدرانك. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي.</p>
-<p class="mt-6 leading-8 text-stone">عندك مقاسات أوضة جاهزة أو صور ليها؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك مقاسات أوضة جاهزة أو صور ليها؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/dressing-rooms/">دريسنج روم تفصيل</a> · <a href="/collections/kids-bedrooms/">غرف أطفال</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The bedroom guide: space and use before looks</h2>
 <p class="lead">A bedroom is set by its dimensions, not by photographs. Before we pick a timber tone or a headboard shape we measure: the space either side of the bed, how far the wardrobe doors swing, and where the dressing table sits relative to light and traffic.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">The layout</h3>
@@ -134,7 +139,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">Materials</h3>
 <p class="mt-3 leading-8 text-stone">The system follows use and budget: an HPL-pressed carcass for a practical, easy-clean finish, melamine on carcass for an economical one, or the traditional press-and-paint route in duco or lacquer for a classic look, with a muski-timber inner screen braced with beech. Hinges are Hettich and runners are soft-close, so doors do not bang at night. Every system and its price is listed on our prices page.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
-<p class="mt-3 leading-8 text-stone">A bedroom is priced as a complete room by system and size, and the final figure comes after measuring on site, because a made-to-measure room is defined by your walls. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the finished work with you before final handover.</p>""",
+<p class="mt-3 leading-8 text-stone">A bedroom is priced as a complete room by system and size, and the final figure comes after measuring on site, because a made-to-measure room is defined by your walls. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the finished work with you before final handover.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/dressing-rooms/">Dressing rooms</a> · <a href="/en/collections/kids-bedrooms/">Kids' rooms</a> · <a href="/en/prices/">Price list</a></p>""",
 ),
   "dining-rooms": dict(
     t="سفرة مودرن وبوفيه تفصيل | " + BRAND,
@@ -155,7 +161,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">البوفيه مش قطعة ديكور بس؛ هو مكان أدوات السفرة والضيافة. بنحدد عمقه على حسب المساحة المتاحة، وبنقسمه من جوه على أدواتك الفعلية: أطباق، كوبايات، وأدوات تقديم. ولو المساحة ضيقة، بنحوّل التخزين لوحدة معلقة أو بوفيه أقل عمق بدل ما ناكل من حركة الأوضة.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
 <p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب المقاس والخامات وعدد الكراسي، والرقم النهائي بيطلع بعد رفع المقاسات وحصر الكميات. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
-<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للسفرة اللي عاجبتك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للسفرة اللي عاجبتك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/living-rooms/">ريسبشن وليفينج</a> · <a href="/collections/kitchens/">مطابخ خشب تفصيل</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The dining guide: space and seats before shape</h2>
 <p class="lead">A dining room is measured against the room and the number of people who sit at it, not against a photograph. Before any material or colour we look at the table length, the pull-out space for each chair, and the walkway around the table so nobody has to squeeze past.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Size and shape</h3>
@@ -165,7 +172,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">The buffet and storage</h3>
 <p class="mt-3 leading-8 text-stone">A buffet is not decoration; it is where the dining and hosting pieces live. We set its depth against the space you have and divide it inside around what you actually store: plates, glasses and serving pieces. In a tight room we move that storage to a wall-hung unit or a shallower buffet instead of eating into the walkway.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
-<p class="mt-3 leading-8 text-stone">Cost is set by size, materials and the number of chairs, and the final figure comes after measuring and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+<p class="mt-3 leading-8 text-stone">Cost is set by size, materials and the number of chairs, and the final figure comes after measuring and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/living-rooms/">Reception & living</a> · <a href="/en/collections/kitchens/">Custom kitchens</a> · <a href="/en/prices/">Price list</a></p>""",
 ),
   "living-rooms": dict(
     t="ريسبشن مودرن تفصيل وأنتريهات | " + BRAND,
@@ -186,7 +194,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">الخامات بتتنسّق مع بعضها: خشب في الترابيزات ووحدات الشاشة، قماش في الكنب، وتجليد بيتوافق مع لون الأرضية. والإضاءة بتتقسم على ثلاث طبقات: إضاءة عامة للسقف، إضاءة على التجليد أو خلف الشاشة، وإضاءة قريبة للقراية جنب القعدة. الطبقات دي هي اللي بتخلي الأوضة تبان مظبوطة بالليل زي النهار.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
 <p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب القطع والمقاسات والخامات، والرقم النهائي بيطلع بعد رفع المقاسات على أرض الواقع وحصر الكميات. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
-<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للتوزيع اللي عاجبك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للتوزيع اللي عاجبك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/sofas/">ركنات وكنب</a> · <a href="/collections/tv-units/">وحدات شاشة</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The reception guide: layout before pieces</h2>
 <p class="lead">A reception room is decided by its layout, not by its furniture. The same sofa and table can make a room feel cramped or comfortable, and the difference is distance and direction. So we start with movement: where people come in, where they sit, and how they walk through.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Layout and walkways</h3>
@@ -196,7 +205,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">Materials and lighting</h3>
 <p class="mt-3 leading-8 text-stone">Materials are chosen together: timber for tables and TV units, fabric for seating, and panelling that sits with the floor colour. Lighting is layered in three: general ceiling light, accent light on the panelling or behind the screen, and a near light for reading beside the seating. Those layers are what make the room read the same at night as it does in daylight.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
-<p class="mt-3 leading-8 text-stone">Cost is set by the pieces, sizes and materials, and the final figure comes after measuring on site and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+<p class="mt-3 leading-8 text-stone">Cost is set by the pieces, sizes and materials, and the final figure comes after measuring on site and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/sofas/">Sofas & sectionals</a> · <a href="/en/collections/tv-units/">TV units</a> · <a href="/en/prices/">Price list</a></p>""",
 ),
   "sofas": dict(
     t="ركنة مودرن وكنب وأنتريه تفصيل | " + BRAND,
@@ -219,7 +229,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">الركنة لوحدها مش أنتريه. بنظّم التوزيع: مكان الركنة والوترية، مسافة الترابيزة، ووحدة الشاشة في الجدار المقابل، والإضاءة اللي بتشتغل وقت القعدة. التوزيع الصح بيخلي الأوضة تستوعب أكتر من غير ما تزحمها.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
 <p class="mt-3 leading-8 text-stone">السعر بيتحدد بالمقاس والخامات والقماش، والرقم النهائي بيطلع بعد رفع المقاسات وحصر الكميات، لأن الركنة بتتفصّل على المكان. التصنيع والتنجيد في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
-<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للركنة اللي عاجبتك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للركنة اللي عاجبتك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/living-rooms/">ريسبشن وليفينج</a> · <a href="/collections/tv-units/">وحدات شاشة</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The sofa guide: size and fabric before shape</h2>
 <p class="lead">A sectional is not a catalogue photo; it is measured against the wall it will sit on and set by how you actually use the room. Before any fabric or colour we measure the space and check the piece will go through the door and up the stairs.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Size and space</h3>
@@ -229,7 +240,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">Laying out the reception</h3>
 <p class="mt-3 leading-8 text-stone">A sofa on its own is not a reception room. We set the layout: where the sofa and armchairs sit, the table distance, the TV unit on the facing wall, and the lighting that works in the evening. A good layout lets the room hold more without feeling crowded.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
-<p class="mt-3 leading-8 text-stone">Price is set by size, materials and fabric, and the final figure comes after measuring and taking off quantities, because the piece is built to the room. Manufacturing and upholstery are in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+<p class="mt-3 leading-8 text-stone">Price is set by size, materials and fabric, and the final figure comes after measuring and taking off quantities, because the piece is built to the room. Manufacturing and upholstery are in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/living-rooms/">Reception & living</a> · <a href="/en/collections/tv-units/">TV units</a> · <a href="/en/prices/">Price list</a></p>""",
 ),
   "kids-bedrooms": dict(
     t="غرف أطفال مودرن تفصيل | " + BRAND,
@@ -250,7 +262,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">في حاجات بتفضل مع الطفل سنين: الدولاب، وحدات التخزين، والمكتب. وحاجات بتتغير: السرير وديكور الحوائط. عشان كده بنفصل بين الاتنين: نبني الأساس بشكل محايد يتحمل التغيير، ونحط الشخصية في الحاجات اللي تتغير بسهولة زي الألوان والإضاءة والتفاصيل.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
 <p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب المقاس والنظام وعدد القطع، والرقم النهائي بيطلع بعد رفع المقاسات على أرض الواقع. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
-<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للتصميم اللي عاجب طفلك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك مقاسات الأوضة أو صورة للتصميم اللي عاجب طفلك؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/master-bedrooms/">غرف نوم ماستر</a> · <a href="/collections/custom-furniture/">أثاث حسب الطلب</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The kids' room guide: space and growing up before looks</h2>
 <p class="lead">A child's room changes faster than any other room in the house. The child at five is not the child at ten, so the design has to carry that change from the start: floor space to play, a place to study, and storage that grows with them.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">The layout</h3>
@@ -260,7 +273,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">A design that grows with the child</h3>
 <p class="mt-3 leading-8 text-stone">Some pieces stay for years: the wardrobe, the storage and the desk. Others change: the bed and the wall decoration. So we separate the two: a neutral base that absorbs change, with the personality carried by things that are easy to change later, such as colour, lighting and details.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
-<p class="mt-3 leading-8 text-stone">Cost is set by size, system and the number of pieces, and the final figure comes after measuring on site. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+<p class="mt-3 leading-8 text-stone">Cost is set by size, system and the number of pieces, and the final figure comes after measuring on site. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/master-bedrooms/">Master bedrooms</a> · <a href="/en/collections/custom-furniture/">Bespoke pieces</a> · <a href="/en/prices/">Price list</a></p>""",
 ),
   "tv-units": dict(
     t="وحدة شاشة مودرن ومكتبة تلفزيون | " + BRAND,
@@ -281,7 +295,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">التجليد الخشب بيدي الوحدة عمق وبيخفي عيوب الجدار، والإضاءة المخفية بتحدد شكلها بالليل. بنختار خامة تتحمل حرارة الأجهزة وسهلة التنظيف، وبنحدد مكان الإضاءة والبرايز قبل التصنيع. ولو الجدار عليه شباك أو باب، التوزيع بيتغيّر بالكامل عشان ما نغطيش فتحة طبيعية.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
 <p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب المقاس والخامة وكمية التخزين والإضاءة، والرقم النهائي بيطلع بعد رفع المقاسات على أرض الواقع. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
-<p class="mt-6 leading-8 text-stone">عندك مقاس الجدار ومقاس الشاشة؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك مقاس الجدار ومقاس الشاشة؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/living-rooms/">ريسبشن وليفينج</a> · <a href="/collections/sofas/">ركنات وكنب</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The TV unit guide: distance and size before looks</h2>
 <p class="lead">A TV unit is built around the screen size and the distance you watch from, not around a photograph. Before any panelling or lighting we set the screen height, the unit width against the wall, and where the equipment and cables live.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Size and viewing distance</h3>
@@ -291,7 +306,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">Panelling and lighting</h3>
 <p class="mt-3 leading-8 text-stone">Timber panelling gives the unit depth and covers the wall behind it, and hidden lighting decides how it reads at night. We choose a surface that takes equipment heat and cleans easily, and fix the lighting and socket positions before production. If the wall carries a window or a door, the whole layout changes so no natural opening gets covered.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
-<p class="mt-3 leading-8 text-stone">Cost is set by size, material, the amount of storage and the lighting, and the final figure comes after measuring on site. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+<p class="mt-3 leading-8 text-stone">Cost is set by size, material, the amount of storage and the lighting, and the final figure comes after measuring on site. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/living-rooms/">Reception & living</a> · <a href="/en/collections/sofas/">Sofas & sectionals</a> · <a href="/en/prices/">Price list</a></p>""",
 ),
   "home-offices": dict(
     t="مكاتب منزلية تفصيل | " + BRAND,
@@ -316,7 +332,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">المكتب بيستخدم أكتر من أي أثاث في البيت، فبنختار خامات بتتحمل الاستخدام اليومي وسهلة التنظيف، وبحواف تتحمل الحركة والاصطدام. الأسطح بتتنفذ بتشطيبات عملية، والتجاليد بتتوافق مع هوية المكان لو فيه لوجو أو ألوان مؤسسية.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
 <p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب عدد الوحدات والمقاسات والخامات، والرقم النهائي بيطلع بعد رفع المقاسات على أرض الواقع وحصر الكميات. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
-<p class="mt-6 leading-8 text-stone">عندك مساحة مكتب أو مقاسات جاهزة؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك مساحة مكتب أو مقاسات جاهزة؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/custom-furniture/">أثاث حسب الطلب</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The office furniture guide: space and headcount before looks</h2>
 <p class="lead">Office furniture is set by how many people work there and how they work, not by a catalogue. Before any finish we look at the number of desks, the walkways, who sits next to whom, and where meetings actually happen.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Laying out the space</h3>
@@ -326,7 +343,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">Materials and daily use</h3>
 <p class="mt-3 leading-8 text-stone">Office furniture takes more use than anything at home, so we pick materials that hold up to daily work and clean easily, with edges that survive knocks and movement. Surfaces get practical finishes, and panelling can carry the company's logo or colours where that matters.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
-<p class="mt-3 leading-8 text-stone">Cost is set by the number of units, sizes and materials, and the final figure comes after measuring on site and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+<p class="mt-3 leading-8 text-stone">Cost is set by the number of units, sizes and materials, and the final figure comes after measuring on site and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/custom-furniture/">Bespoke pieces</a> · <a href="/en/prices/">Price list</a></p>""",
 ),
   "custom-furniture": dict(
     t="أثاث تفصيل حسب الطلب | " + BRAND,
@@ -345,7 +363,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">الخامة بتتحدد حسب الاستخدام ومكان القطعة: كوتر بكبس HPL للأماكن اللي بتستخدم يوميًا، ميلامين لخامة اقتصادية، أو دهانات دوكو ولاكيه لطابع مختلف. التشطيب بيتنسّق مع باقي الأثاث في المكان، وبنراجع معاك عينات الخامة واللون قبل الاعتماد.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة والتسليم</h3>
 <p class="mt-3 leading-8 text-stone">التكلفة بتتحسب على حسب المقاس والخامة وكمية التفاصيل، والرقم النهائي بيطلع بعد رفع المقاسات وحصر الكميات. التصنيع في مصنعنا في القناطر الخيرية، والتركيب بفريقنا، وبعد التركيب بنراجع الأعمال معاك قبل محضر التسليم النهائي. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
-<p class="mt-6 leading-8 text-stone">عندك فكرة أو صورة أو مقاسات ركن؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك فكرة أو صورة أو مقاسات ركن؟ ابعتهم على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/offices/">أثاث مكاتب</a> · <a href="/collections/complete-home/">فرش شقة كامل</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The bespoke furniture guide: the idea and the size before the material</h2>
 <p class="lead">Bespoke furniture starts from a problem in the space: a corner nothing fits, a wall that is not straight, or a ready-made piece that will not go in. We take that problem and turn it into a piece built to size, and the first step is a drawing rather than timber.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">From idea to shop drawing</h3>
@@ -355,7 +374,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">Materials and finish</h3>
 <p class="mt-3 leading-8 text-stone">The material follows use and position: an HPL-pressed carcass where the piece takes daily wear, melamine for an economical build, or duco and lacquer for a different look. The finish is chosen to sit with the other furniture in the room, and we go through samples with you before approval.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Cost and handover</h3>
-<p class="mt-3 leading-8 text-stone">Cost is set by size, material and the amount of detail, and the final figure comes after measuring and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p>""",
+<p class="mt-3 leading-8 text-stone">Cost is set by size, material and the amount of detail, and the final figure comes after measuring and taking off quantities. Manufacturing is in our factory in El Qanater El Khayreya, installation is by our own team, and after installation we review the work with you before final handover. Systems and prices are listed on our prices page.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/offices/">Office furniture</a> · <a href="/en/collections/complete-home/">Complete home</a> · <a href="/en/prices/">Price list</a></p>""",
 ),
   "complete-home": dict(
     t="فرش شقق كامل من المصنع | " + BRAND,
@@ -374,7 +394,8 @@ COLS = {
 <p class="mt-3 leading-8 text-stone">لما كل القطع بتتصنع في مصنع واحد، بيبقى فيه جدول واحد للتسليم ومرحلة تركيب واحدة، ومفيش تنسيق بين موردين بيتأخر واحد منهم ويوقف الباقي. وبنراجع كل قطعة بعد التركيب معاك قبل محضر التسليم النهائي.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">التكلفة</h3>
 <p class="mt-3 leading-8 text-stone">الفرش الكامل بيتحسب على حسب المساحة والأنظمة اللي تختارها لكل جزء، والرقم النهائي بيطلع بعد رفع المقاسات وحصر الكميات. تقدر تبدأ بالترتيب ده حتى لو هتنفّذ على مراحل، بس بشرط إن الخامات والألوان تتحدد من الأول. تفاصيل الأنظمة والأسعار في صفحة الأسعار.</p>
-<p class="mt-6 leading-8 text-stone">عندك مساحة شقة أو فيلا ومحتاج تعرف تبدأ منين؟ ابعت المساحة أو المخطط على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p>""",
+<p class="mt-6 leading-8 text-stone">عندك مساحة شقة أو فيلا ومحتاج تعرف تبدأ منين؟ ابعت المساحة أو المخطط على واتساب، وهنرجعلك بتصور مبدئي ونطاق سعر قبل أي التزام.</p><h2 class="h-section mt-10">اقرأ كمان</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/collections/kitchens/">مطابخ خشب تفصيل</a> · <a href="/collections/master-bedrooms/">غرف نوم ماستر</a> · <a href="/prices/">قائمة الأسعار</a></p>""",
     bodye="""<h2 class="h-section">The complete home guide: sequence before pieces</h2>
 <p class="lead">Furnishing a whole apartment is not a collection of nice pieces; it is a sequence. Start with the reception and leave the kitchen last, and you will be reworking the rough-in. So we follow an order that cuts rework and keeps the design coherent from the start.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">The order we work in</h3>
@@ -384,7 +405,8 @@ COLS = {
 <h3 class="font-display mt-8 text-2xl text-charcoal">One team, one schedule</h3>
 <p class="mt-3 leading-8 text-stone">When everything is made in one factory there is one delivery schedule and one installation phase, instead of several suppliers where one delay stops the rest. We review each piece with you after installation, before final handover.</p>
 <h3 class="font-display mt-8 text-2xl text-charcoal">Cost</h3>
-<p class="mt-3 leading-8 text-stone">A complete home is priced by area and by the systems you choose for each part, and the final figure comes after measuring and taking off quantities. You can follow the same order while fitting out in stages, provided materials and colours are settled up front. Systems and prices are listed on our prices page.</p>""",
+<p class="mt-3 leading-8 text-stone">A complete home is priced by area and by the systems you choose for each part, and the final figure comes after measuring and taking off quantities. You can follow the same order while fitting out in stages, provided materials and colours are settled up front. Systems and prices are listed on our prices page.</p><h2 class="h-section mt-10">Read next</h2>
+<p class="mt-3 leading-8 text-stone"><a href="/en/collections/kitchens/">Custom kitchens</a> · <a href="/en/collections/master-bedrooms/">Master bedrooms</a> · <a href="/en/prices/">Price list</a></p>""",
 ),
 
 }
