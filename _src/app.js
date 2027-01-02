@@ -2,6 +2,31 @@
 (function () {
   const D = DATA.dict;
   const C = Object.assign({}, DATA.contact, CONFIG.contact);
+
+  // ───────── زائر إعلان YouTube ─────────
+  // لينك الإعلان: ?src=yt&rep=neveen أو ?src=yt&rep=rehab، ومن غير rep = نيفين.
+  // بيشوف رقم سيلز واحد بس، وكود Google Ads بيشتغل له هو بس: كل ضغطة واتساب = تحويل "WhatsApp Click".
+  const YT_REPS = { neveen: "01100381235", rehab: "01133979020" };
+  const YT_REP = (() => {
+    const q = new URLSearchParams(location.search), ad = q.get("src") === "yt" || ["gclid", "gbraid", "wbraid"].some((k) => q.has(k));
+    let rep = ad ? (Object.hasOwn(YT_REPS, q.get("rep")) ? q.get("rep") : "") : null;
+    try {
+      const saved = sessionStorage.getItem("abf-yt-rep");
+      if (!rep && saved && Object.hasOwn(YT_REPS, saved)) rep = saved;
+      if (rep === "") rep = "neveen";
+      if (rep) sessionStorage.setItem("abf-yt-rep", rep);
+    } catch (e) {}
+    return rep === "" ? "neveen" : rep;
+  })();
+  if (YT_REP) {
+    const n = YT_REPS[YT_REP], intl = "20" + n.slice(1);
+    Object.assign(C, { whatsapp: intl, phone: "+" + intl, second_phone_display: "", second_phone_tel: "", second_phone_whatsapp: "" });
+    const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=AW-18660484911"; document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", "AW-18660484911");
+    document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest('a[href*="wa.me/"]')) waHit(); }, true);
+  }
+  function waHit() { if (YT_REP) gtag("event", "conversion", { send_to: "AW-18660484911/pyszCJPWy9odEK_OgcJF", value: 1, currency: "EGP" }); }
   const STYLES = ["modern", "classic", "neo-classic", "minimal", "contemporary", "industrial"].filter((s) => CONFIG.projects.some((p) => p.style === s));
   const ORDER = CONFIG.categoryOrder || ["kitchens", "dressing-rooms", "master-bedrooms", "dining-rooms", "living-rooms", "sofas", "kids-bedrooms", "tv-units", "home-offices", "offices", "custom-furniture", "complete-home"];
   const RENAME = { "living-rooms": { name_ar: "الريسبشن والمعيشة", name_en: "Reception & Living" } };
@@ -23,7 +48,7 @@
   const pad = (n) => String(n).padStart(2, "0");
   const plex = 'style="font-family:Inter,sans-serif"';
   const isVid = (u) => /\.(mp4|webm)(\?|$)/i.test(u || "");
-  const wa = (msg) => "https://wa.me/" + String(C.whatsapp).replace(/\D/g, "") + (msg ? "?text=" + encodeURIComponent(msg) : "");
+  const wa = (msg, tag = YT_REP ? "(من إعلان YouTube)" : "") => "https://wa.me/" + String(C.whatsapp).replace(/\D/g, "") + (msg || tag ? "?text=" + encodeURIComponent([msg, tag].filter(Boolean).join("\n")) : "");
   let EN = false;
   const go = (path) => { const [p, q] = path.replace(/^\//, "").split("?"); const c = p.replace(/\/$/, ""); return (EN ? "/en" : "") + "/" + (c ? c + "/" : "") + (q ? "?" + q : ""); };
   const arrow = '<span class="inline-block rtl:rotate-180" aria-hidden="true">→</span>';
@@ -42,7 +67,7 @@
     return `<li class="flex items-center justify-between gap-4 border-b ${borderClass} py-3 last:border-b-0">
       <span dir="ltr" class="font-display whitespace-nowrap text-lg ${dark ? "text-ivory" : "text-charcoal"}">${esc(p.display)}</span>
       <span class="flex shrink-0 items-center gap-4">
-        <a href="https://wa.me/${esc(String(p.whatsapp).replace(/\D/g, ""))}" target="_blank" rel="noopener" data-track="whatsapp_click" aria-label="${esc(waLabel)}" title="${esc(waLabel)}" class="${actionClass}">${WA_ICON}</a>
+        <a href="${YT_REP ? wa(d().contact.waDefault) : "https://wa.me/" + esc(String(p.whatsapp).replace(/\D/g, ""))}" target="_blank" rel="noopener" data-track="whatsapp_click" aria-label="${esc(waLabel)}" title="${esc(waLabel)}" class="${actionClass}">${WA_ICON}</a>
         <a href="tel:${esc(p.tel)}" aria-label="${esc(callLabel)}" title="${esc(callLabel)}" class="${actionClass}">${CALL_ICON}</a>
       </span>
     </li>`;
@@ -943,6 +968,7 @@
         form.dataset.ref && `${L === "ar" ? "المشروع" : "Project"}: ${location.origin}/projects/${form.dataset.ref}/`,
       ].filter(Boolean);
       track("lead_submit", { kind });
+      waHit();
       window.open(wa(lines.join("\n")), "_blank", "noopener");
       form.outerHTML = `<div class="border border-sand bg-ivory p-10 text-center"><span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-maroon text-2xl text-ivory">✓</span><h3 class="font-display mt-6 text-3xl text-charcoal">${esc(L === "ar" ? "تم تجهيز طلبك على واتساب" : "Your request is ready on WhatsApp")}</h3><p class="lead mx-auto mt-3 max-w-md">${esc(L === "ar" ? "اضغط إرسال في واتساب، وأرفق الصور أو الـ Layout في نفس المحادثة." : "Press send in WhatsApp and attach any images or layout in the same chat.")}</p><a href="${wa(lines.join("\n"))}" target="_blank" rel="noopener" class="btn-dark mt-8">${WA_ICON} ${esc(f.continueWa)}</a></div>`;
     });
